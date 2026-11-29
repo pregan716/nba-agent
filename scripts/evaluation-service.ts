@@ -1,3 +1,4 @@
+import { setDefaultAutoSelectFamilyAttemptTimeout } from "node:net";
 import {
   architectIteration,
   architectModels,
@@ -43,6 +44,9 @@ if (
   throw Error(
     "Usage: npm run evaluation -- MODE POOL_DIRECTORY PINNED_SANDBOX PINNED_PROJECTION [REQUEST_FILE | RUN_ID ... | --only=KIND,... --model=ID --terms=expertise] (seed-round-two requires SOURCE_POOL; final accepts RUN_ID [ROUND_ONE_FINAL])",
   );
+// Node tries each address of a hostname in turn and by default gives each
+// attempt 250 ms, which requests from a busy evaluation have missed (SPO-945).
+setDefaultAutoSelectFamilyAttemptTimeout(2000);
 // `architect ... --only=test` restricts what that iteration may submit;
 // `--model=ID` runs the architect on another permitted model.
 const option = (name: string) =>

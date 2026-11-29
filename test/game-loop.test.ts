@@ -1034,3 +1034,150 @@ test("Jev receives only the declared instructions, runtime team, task and sandbo
     [0, 2100],
   );
 });
+
+test("a Claude agent request that failed while connecting is sent again, and no other failure is", async (t) => {
+  const { createServer } = await import("node:http");
+  const { specialists } = await import("../src/game-loop/agents.js");
+  const { connectFailure } = await import("../src/runner/retry.js");
+  const server = createServer(async (req, res) => {
+    for await (const _ of req);
+    if (req.url?.includes("count_tokens")) {
+      res.writeHead(200, { "content-type": "application/json" });
+      res.end('{"input_tokens":10}');
+      return;
+    }
+    res.writeHead(200, { "content-type": "text/event-stream" });
+    for (const e of [
+      {
+        type: "message_start",
+        message: {
+          id: "fixture",
+          model: pkg.agents.reader.model,
+          type: "message",
+          role: "assistant",
+          content: [],
+          usage: { input_tokens: 10, output_tokens: 0 },
+          stop_reason: null,
+        },
+      },
+      {
+        type: "content_block_start",
+        index: 0,
+        content_block: { type: "text", text: "" },
+      },
+      {
+        type: "content_block_delta",
+        index: 0,
+        delta: { type: "text_delta", text: "done" },
+      },
+      { type: "content_block_stop", index: 0 },
+      {
+        type: "message_delta",
+        delta: { stop_reason: "end_turn" },
+        usage: { output_tokens: 3 },
+      },
+      { type: "message_stop" },
+    ])
+      res.write("event: " + e.type + "\ndata: " + JSON.stringify(e) + "\n\n");
+    res.end();
+  });
+  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+  t.after(() => server.close());
+  const address = server.address();
+  assert.ok(address && typeof address === "object");
+
+  // What Node reports when every address of a hostname timed out in turn, and
+  // what it reports when an open connection was reset.
+  const part = () =>
+    Object.assign(Error("connect ETIMEDOUT"), {
+      code: "ETIMEDOUT",
+      syscall: "connect",
+    });
+  const noConnection = () =>
+    new TypeError("fetch failed", {
+      cause: Object.assign(new AggregateError([part(), part()]), {
+        code: "ETIMEDOUT",
+      }),
+    });
+  const reset = () =>
+    new TypeError("fetch failed", {
+      cause: Object.assign(Error("read ECONNRESET"), {
+        code: "ECONNRESET",
+        syscall: "read",
+      }),
+    });
+  assert.ok(connectFailure(noConnection()));
+  assert.ok(connectFailure({ cause: noConnection() }));
+  assert.ok(connectFailure({ cause: { code: "UND_ERR_CONNECT_TIMEOUT" } }));
+  assert.ok(!connectFailure(reset()));
+  assert.ok(!connectFailure({ status: 500 }));
+  assert.ok(!connectFailure(Error("Insufficient model budget")));
+
+  // Each run plants failures by the kind of request, in order.
+  const run = async (plan: { count?: Error[]; message?: Error[] }) => {
+    const sent = { count: 0, message: 0 };
+    const agent = specialists({
+      anthropic: "fixture",
+      anthropicBaseURL: "http://127.0.0.1:" + address.port,
+      connectRetryWaits: [1, 1],
+      fetch: async (input, init) => {
+        const url = input instanceof Request ? input.url : String(input);
+        const kind = url.includes("count_tokens") ? "count" : "message";
+        sent[kind]++;
+        const failure = plan[kind]?.shift();
+        if (failure) throw failure;
+        return fetch(input, init);
+      },
+    });
+    const holds: (number | null)[] = [];
+    const transcript: any[] = [];
+    const result = await agent({
+      agent: pkg.agents.reader,
+      system: "Answer.",
+      input: { teamId: BOS, gameId: "fixture", task: {} },
+      signal: AbortSignal.timeout(10000),
+      remaining: () => 0.001,
+      reserve: () => {
+        const at = holds.push(null) - 1;
+        return (usd) => (holds[at] = usd);
+      },
+      transcript: (value) => transcript.push(value),
+      tool: async () => "unused",
+    }).catch((error) => error);
+    const notes = transcript.filter((v) => v.error).map((v) => v.error);
+    return { result, sent, holds, notes };
+  };
+
+  // The request could not connect once: it is sent again and its hold released.
+  const once = await run({ message: [noConnection()] });
+  assert.equal(once.result, "done");
+  assert.deepEqual(once.sent, { count: 2, message: 2 });
+  assert.equal(once.holds.length, 2);
+  assert.equal(once.holds[0], 0);
+  assert.ok(once.holds[1]! > 0);
+  assert.deepEqual(once.notes, ["Could not connect for the request"]);
+
+  // The token count could not connect once: nothing was held for it.
+  const counted = await run({ count: [noConnection()] });
+  assert.equal(counted.result, "done");
+  assert.deepEqual(counted.sent, { count: 2, message: 1 });
+  assert.equal(counted.holds.length, 1);
+  assert.deepEqual(counted.notes, ["Could not connect for the token count"]);
+
+  // Three failed connections end the call, with nothing held.
+  const never = await run({
+    message: [noConnection(), noConnection(), noConnection()],
+  });
+  assert.match(String(never.result), /Specialist failed/);
+  assert.equal(never.sent.message, 3);
+  assert.deepEqual(never.holds, [0, 0, 0]);
+  assert.equal(never.notes.length, 2);
+
+  // A connection that was made and then lost is not retried: the request may
+  // have been received, so its hold stands.
+  const lost = await run({ message: [reset()] });
+  assert.match(String(lost.result), /Specialist failed/);
+  assert.equal(lost.sent.message, 1);
+  assert.deepEqual(lost.holds, [null]);
+  assert.deepEqual(lost.notes, []);
+});

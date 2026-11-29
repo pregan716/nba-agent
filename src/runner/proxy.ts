@@ -32,8 +32,9 @@ export interface ModelProvider {
 export function anthropicProvider(
   apiKey: string,
   baseURL?: string,
+  fetch?: typeof globalThis.fetch,
 ): ModelProvider {
-  const client = new Anthropic({ apiKey, baseURL, maxRetries: 0 });
+  const client = new Anthropic({ apiKey, baseURL, maxRetries: 0, fetch });
   return {
     async count(r, signal) {
       const { max_tokens, stream, output_config, ...input } = r;
