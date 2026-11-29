@@ -1,3 +1,4 @@
+import { TrainingScriptFailure } from "../evaluation/service/training.js";
 import { Type } from "typebox";
 import { z } from "zod";
 import type { AgentTool } from "@earendil-works/pi-agent-core";
@@ -351,14 +352,16 @@ export function architectTools(
           }
         } catch (e) {
           const message =
-            e instanceof ReviewRejection || e instanceof ReviewerFailure
-              ? e.message
-              : e instanceof Error &&
-                  /^(Full evaluation cap exceeded|Evaluation dollar pool exceeded|Development closed after nomination|Unknown or duplicate development team-game|Nominate a full evaluation|Configuration ineligible for nomination|Test runs require games tipping before .*)$/.test(
-                    e.message,
-                  )
+            a.kind === "test" && e instanceof TrainingScriptFailure
+              ? e.architectMessage()
+              : e instanceof ReviewRejection || e instanceof ReviewerFailure
                 ? e.message
-                : "Development request failed";
+                : e instanceof Error &&
+                    /^(Full evaluation cap exceeded|Evaluation dollar pool exceeded|Development closed after nomination|Unknown or duplicate development team-game|Nominate a full evaluation|Configuration ineligible for nomination|Test runs require games tipping before .*)$/.test(
+                      e.message,
+                    )
+                  ? e.message
+                  : "Development request failed";
           if (e instanceof ReviewRejection) i.status = "rejected";
           i.record("decision", { kind: a.kind, error: message });
           throw Error(message);

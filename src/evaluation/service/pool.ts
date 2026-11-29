@@ -25,6 +25,7 @@ export class EvaluationPool {
     CREATE TABLE IF NOT EXISTS runs(id TEXT PRIMARY KEY,kind TEXT NOT NULL,parent TEXT,hash TEXT NOT NULL,pkg TEXT NOT NULL,games TEXT NOT NULL,full INTEGER NOT NULL,charge INTEGER NOT NULL,status TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS refusals(id INTEGER PRIMARY KEY,kind TEXT,hash TEXT,reason TEXT NOT NULL,at TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS models(hash TEXT PRIMARY KEY,weights TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS run_failures(id TEXT PRIMARY KEY,kind TEXT NOT NULL,reason TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS inherited_runs(id TEXT PRIMARY KEY,charge INTEGER NOT NULL,full INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS round_info(id INTEGER PRIMARY KEY CHECK(id=1),value TEXT NOT NULL);`);
       const value = canonicalJson({ profile, environment });
@@ -186,15 +187,31 @@ export class EvaluationPool {
     if (refusal) throw Error(refusal);
     return id;
   }
-  settle(id: string, usd: number, status: "complete" | "failed") {
+  settle(
+    id: string,
+    usd: number,
+    status: "complete" | "failed",
+    failure?: { kind: string; reason: string },
+  ) {
     if (!Number.isFinite(usd) || usd < 0)
       throw Error("Invalid evaluation charge");
-    const r = this.db
-      .prepare(
-        "UPDATE runs SET status=?,charge=? WHERE id=? AND status='running'",
-      )
-      .run(status, Math.round(usd * 1e9), id);
-    if (r.changes !== 1) throw Error("Unknown reservation");
+    this.db.exec("BEGIN IMMEDIATE");
+    try {
+      const r = this.db
+        .prepare(
+          "UPDATE runs SET status=?,charge=? WHERE id=? AND status='running'",
+        )
+        .run(status, Math.round(usd * 1e9), id);
+      if (r.changes !== 1) throw Error("Unknown reservation");
+      if (failure)
+        this.db
+          .prepare("INSERT INTO run_failures VALUES(?,?,?)")
+          .run(id, failure.kind, failure.reason);
+      this.db.exec("COMMIT");
+    } catch (error) {
+      this.db.exec("ROLLBACK");
+      throw error;
+    }
     this.unlock(id);
   }
   nominate(id: string) {

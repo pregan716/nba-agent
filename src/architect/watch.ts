@@ -3,8 +3,8 @@
 // team-game of a full-size evaluation with no forecast, on repeated agent
 // failures, on an evaluation that failed since the watcher started, or on
 // spend. A test run's missing forecasts are left alone: showing the architect
-// a failing configuration is what a test run is for. A failed run of any kind
-// is different: the replay itself threw, which is an infrastructure failure.
+// a failing configuration is what a test run is for. A test training-script
+// failure is also feedback; other failed runs still stop the watcher.
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
@@ -67,8 +67,9 @@ function runState(file: string) {
 }
 
 /** `known` holds the run ids that existed before this invocation started.
- * A run outside it that has failed stops the watcher, even if it started and
- * failed between two polls, and a full-size run outside it is checked for
+ * A run outside it that has failed stops the watcher, except a test whose
+ * package training failed. Failures are checked even between polls.
+ * A full-size run outside the snapshot is also checked for
  * missing forecasts and agent failures after it completes as well as while it
  * runs. Final modes use final/<nominee>/<mode> ids; only completed modes enter
  * the snapshot. Without `known`, every completed run is history. */
@@ -90,11 +91,19 @@ export function inspectPool(
       ),
     ) ?? 0;
   const runs =
-    read(join(root, "evaluations.sqlite"), (db) =>
-      db
-        .prepare("SELECT id,kind,games,charge,status FROM runs ORDER BY rowid")
-        .all(),
-    ) ?? [];
+    read(join(root, "evaluations.sqlite"), (db) => {
+      // Old pools have no failure details and retain the conservative stop rule.
+      const details = db
+        .prepare("SELECT 1 FROM sqlite_master WHERE name='run_failures'")
+        .get();
+      return db
+        .prepare(
+          details
+            ? "SELECT r.id,r.kind,r.games,r.charge,r.status,f.kind AS failureKind,f.reason FROM runs r LEFT JOIN run_failures f ON f.id=r.id ORDER BY r.rowid"
+            : "SELECT id,kind,games,charge,status,NULL AS failureKind,NULL AS reason FROM runs ORDER BY rowid",
+        )
+        .all();
+    }) ?? [];
   let evaluationUsd = 0,
     stop: string | null = null;
   const active: {
@@ -113,8 +122,12 @@ export function inspectPool(
       fresh = !!known && !known.has(id);
     if (!running) {
       evaluationUsd += usd(run.charge);
-      if (run.status === "failed" && fresh)
-        stop ??= `The ${kind} run ${id} failed`;
+      if (
+        run.status === "failed" &&
+        fresh &&
+        !(kind === "test" && run.failureKind === "training")
+      )
+        stop ??= `The ${kind} run ${id} failed${run.reason ? ": " + run.reason : ""}`;
       // A full-size run that finished since the snapshot is still read, so a
       // missing forecast on its last games is not lost between two polls.
       if (!fresh || kind === "test") continue;
