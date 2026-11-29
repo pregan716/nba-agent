@@ -70,6 +70,50 @@ export function transientModelFailure(
   );
 }
 
+/** Whether a request failed while its connection was being made, so that
+ * nothing was sent and nothing can have been billed. A hostname with several
+ * addresses reports one error for each address tried. */
+export function connectFailure(error: any): boolean {
+  const codes = [
+    "ETIMEDOUT",
+    "ECONNREFUSED",
+    "ENETUNREACH",
+    "EHOSTUNREACH",
+    "EADDRNOTAVAIL",
+  ];
+  for (let e = error, depth = 0; e && depth < 5; e = e.cause, depth++) {
+    if (e.code === "UND_ERR_CONNECT_TIMEOUT" || e.code === "EAI_AGAIN")
+      return true;
+    const parts: any[] = Array.isArray(e.errors) ? e.errors : [e];
+    if (
+      parts.length &&
+      parts.every((p) => p?.syscall === "connect" && codes.includes(p.code))
+    )
+      return true;
+  }
+  return false;
+}
+
+/** Runs a call again, at most twice, when it failed while connecting. */
+export async function retryConnect<T>(
+  call: () => Promise<T>,
+  signal: AbortSignal,
+  failed: (attempt: number) => void = () => {},
+  waits: readonly number[] = connectRetryWaits,
+): Promise<T> {
+  for (let attempt = 1; ; attempt++)
+    try {
+      signal.throwIfAborted();
+      return await call();
+    } catch (error) {
+      if (signal.aborted || !connectFailure(error) || attempt > waits.length)
+        throw error;
+      failed(attempt);
+      await delay(waits[attempt - 1], undefined, { signal });
+    }
+}
+export const connectRetryWaits: readonly number[] = [1000, 3000];
+
 export function unbilledProviderFailure(error: unknown) {
   const status = (error as { status?: unknown } | null)?.status;
   return (

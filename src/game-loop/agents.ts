@@ -6,6 +6,11 @@ import { Type, type TSchema } from "typebox";
 import { setTimeout as delay } from "node:timers/promises";
 import { z } from "zod";
 import { anthropicProvider } from "../runner/proxy.js";
+import {
+  connectFailure,
+  connectRetryWaits,
+  retryConnect,
+} from "../runner/retry.js";
 import type { Specialist } from "./package.js";
 
 export interface AgentSession {
@@ -24,7 +29,13 @@ export function specialists(keys: {
   anthropic?: string;
   typesafe?: string;
   anthropicBaseURL?: string;
+  /** In place of the global fetch, for the Claude requests. */
+  fetch?: typeof globalThis.fetch;
+  /** The waits before a request that failed to connect is sent again. */
+  connectRetryWaits?: readonly number[];
 }): AgentRunner {
+  const send = keys.fetch ?? fetch;
+  const waits = keys.connectRetryWaits ?? connectRetryWaits;
   return async (call) => {
     const { agent, system, input, signal } = call;
     if (agent.model === "jev-1.14.0") {
@@ -155,9 +166,15 @@ export function specialists(keys: {
       ...catalog,
       baseUrl: keys.anthropicBaseURL ?? catalog.baseUrl,
     };
-    const provider = anthropicProvider(keys.anthropic, model.baseUrl);
+    const provider = anthropicProvider(keys.anthropic, model.baseUrl, send);
     let settle: ((usd: number) => void) | undefined;
-    const stream: StreamFn = (_model, ctx, opts) =>
+    // A request that failed while connecting was never sent, so it is sent
+    // again, at most twice (SPO-945). Its hold is released and the attempt is
+    // written to the transcript. Any other failure ends the call as before.
+    const failedToConnect = (attempt: number, step: string) =>
+      call.transcript({ attempt, error: "Could not connect for the " + step });
+    let transport: unknown;
+    const attempt: StreamFn = (_model, ctx, opts) =>
       streamSimple(model, ctx, {
         ...opts,
         apiKey: keys.anthropic,
@@ -168,7 +185,12 @@ export function specialists(keys: {
         reasoning: agent.thinking,
         async onPayload(raw) {
           const req = raw as MessageCreateParamsNonStreaming;
-          const tokens = await provider.count(req, signal);
+          const tokens = await retryConnect(
+            () => provider.count(req, signal),
+            signal,
+            (n) => failedToConnect(n, "token count"),
+            waits,
+          );
           const max = Math.min(
             req.max_tokens,
             Math.floor(
@@ -193,7 +215,34 @@ export function specialists(keys: {
           call.transcript({ request: req });
           return req;
         },
+        async fetch(input, init) {
+          try {
+            return await send(input, init);
+          } catch (error) {
+            transport = error;
+            throw error;
+          }
+        },
       });
+    const stream: StreamFn = async (model, ctx, opts) => {
+      for (let n = 1; ; n++) {
+        transport = undefined;
+        const events = await attempt(model, ctx, opts);
+        const reply = await events.result();
+        if (
+          reply.stopReason !== "error" ||
+          signal.aborted ||
+          !connectFailure(transport)
+        )
+          return events;
+        // Nothing was sent, so nothing is owed, on the last attempt too.
+        settle?.(0);
+        settle = undefined;
+        if (n > waits.length) return events;
+        failedToConnect(n, "request");
+        await delay(waits[n - 1], undefined, { signal });
+      }
+    };
     const messages = await runAgentLoop(
       [{ role: "user", content: JSON.stringify(input), timestamp: Date.now() }],
       {
