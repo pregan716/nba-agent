@@ -76,7 +76,11 @@ export async function buildModels(
         return result.stdout.trim();
       }
       const program = [
-        "import hashlib,json,runpy,sys,pathlib",
+        "import hashlib,json,runpy,sys,pathlib,os",
+        // Keep fd 1 on stderr through process exit, including buffered native
+        // output. Only the wrapper writes metadata to the saved stdout pipe.
+        "metadata_fd=os.dup(1)",
+        "os.dup2(2,1)",
         "sys.path.insert(0,'/data/package')",
         "train=runpy.run_path(" +
           JSON.stringify("/data/package/" + file) +
@@ -85,7 +89,8 @@ export async function buildModels(
         "binary=isinstance(value,bytes)",
         "payload=value if binary else json.dumps(value,allow_nan=False).encode()",
         "pathlib.Path('/scratch/model').write_bytes(payload)",
-        "print(json.dumps(dict(bytes=len(payload),sha256=hashlib.sha256(payload).hexdigest(),format='binary' if binary else 'json')))",
+        "with os.fdopen(metadata_fd,'w') as metadata_output:",
+        " print(json.dumps(dict(bytes=len(payload),sha256=hashlib.sha256(payload).hexdigest(),format='binary' if binary else 'json')),file=metadata_output)",
       ].join("\n");
       const meta = z
         .strictObject({

@@ -719,6 +719,56 @@ test(
     const { buildModels, TrainingScriptFailure } =
       await import("../src/evaluation/service/training.js");
     const { review } = await import("../src/evaluation/review/index.js");
+    // Import-time output, Python prints, direct fd writes, and buffered C
+    // output must not share the wrapper's metadata channel.
+    const noisySource = `import os, ctypes
+print('IMPORT_PROGRESS')
+def train(path):
+    print('PYTHON_PROGRESS')
+    os.write(1,b'FD_PROGRESS\\n')
+    ctypes.CDLL(None).printf(b'NATIVE_PROGRESS\\n')
+`;
+    const noisy = await review(root, fixtureReview, {
+      ...trainingPackage,
+      files: {
+        ...trainingPackage.files,
+        "train.py": noisySource + "    return {'w': 1}\n",
+      },
+    });
+    const noisyModels = await buildModels(
+      host.config,
+      noisy,
+      host.training,
+      root,
+    );
+    assert.deepEqual(
+      JSON.parse(
+        Buffer.from(noisyModels["train.py"].base64, "base64").toString(),
+      ),
+      { w: 1 },
+    );
+    const noisyFailure = await review(root, fixtureReview, {
+      ...trainingPackage,
+      files: {
+        ...trainingPackage.files,
+        "train.py": noisySource + "    raise RuntimeError('noisy failure')\n",
+      },
+    });
+    await assert.rejects(
+      buildModels(host.config, noisyFailure, host.training, root),
+      (error: unknown) => {
+        assert.ok(error instanceof TrainingScriptFailure);
+        for (const output of [
+          "IMPORT_PROGRESS",
+          "PYTHON_PROGRESS",
+          "FD_PROGRESS",
+          "NATIVE_PROGRESS",
+          "RuntimeError: noisy failure",
+        ])
+          assert.ok(error.architectMessage().includes(output), output);
+        return true;
+      },
+    );
     const broken = await review(root, fixtureReview, {
       ...trainingPackage,
       files: {
