@@ -714,6 +714,47 @@ test(
         games: [{ teamId: game.teamId, gameId: game.gameId }],
       }),
     );
+    // A real Python failure is safe, bounded feedback; sandbox limits have
+    // the same classification, while host/export errors do not.
+    const { buildModels, TrainingScriptFailure } =
+      await import("../src/evaluation/service/training.js");
+    const { review } = await import("../src/evaluation/review/index.js");
+    const broken = await review(root, fixtureReview, {
+      ...trainingPackage,
+      files: {
+        ...trainingPackage.files,
+        "train.py":
+          "def train(path):\n    raise RuntimeError('BEGIN_ERROR' + 'x' * 4000 + 'END_ERROR')",
+      },
+    });
+    await assert.rejects(
+      buildModels(host.config, broken, host.training, root),
+      (error: unknown) => {
+        assert.ok(error instanceof TrainingScriptFailure);
+        assert.equal(error.file, "train.py");
+        assert.match(error.stderr, /BEGIN_ERROR/);
+        assert.match(error.architectMessage(), /END_ERROR/);
+        assert.ok(!error.architectMessage().includes("BEGIN_ERROR"));
+        return true;
+      },
+    );
+    const slow = await review(root, fixtureReview, {
+      ...trainingPackage,
+      files: {
+        ...trainingPackage.files,
+        "train.py": "def train(path):\n    import time\n    time.sleep(10)",
+      },
+    });
+    const short = structuredClone(host.config);
+    short.budget.pregame.wallSeconds = 1;
+    await assert.rejects(
+      buildModels(short, slow, host.training, root),
+      (error: unknown) => {
+        assert.ok(error instanceof TrainingScriptFailure, String(error));
+        assert.equal(error.detail, "wall_clock");
+        return true;
+      },
+    );
   },
 );
 

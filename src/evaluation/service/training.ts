@@ -11,6 +11,22 @@ import { viewBatches } from "../../data/architect-view.js";
 
 import { approvedPackage } from "../review/index.js";
 
+export class TrainingScriptFailure extends Error {
+  constructor(
+    readonly file: string,
+    readonly stderr: string,
+    readonly detail: string,
+  ) {
+    super(
+      `Training script failed or exceeded its limits: ${file} (${detail})\n${stderr}`,
+    );
+    this.name = "TrainingScriptFailure";
+  }
+  architectMessage() {
+    return `Training script failed or exceeded its limits: ${this.file} (${this.detail})\n${this.stderr.slice(-2000)}`;
+  }
+}
+
 export type TrainingData = Parameters<typeof viewBatches>[0];
 export async function buildModels(
   config: RunConfig,
@@ -40,17 +56,23 @@ export async function buildModels(
       wallSeconds: config.budget.pregame.wallSeconds,
       computeSeconds: config.budget.pregame.computeSeconds,
     };
+    // Prepare host data before starting the script clock. Let the supervisor
+    // report a wall limit before the outer cancellation tears down the box.
+    await box.prepare(limits);
     for (const file of pkg.training) {
-      const signal = AbortSignal.timeout(limits.wallSeconds * 1000);
-      async function execute(program: string) {
+      const signal = AbortSignal.timeout(limits.wallSeconds * 1000 + 2000);
+      async function execute(program: string, training = false) {
         const result = await box.execute(program, limits, signal, "json");
-        if (result.exitStatus !== 0 || result.limit || result.truncated)
+        if (result.exitStatus !== 0 || result.limit || result.truncated) {
+          const detail =
+            result.limit ??
+            (result.truncated ? "output limit" : `exit ${result.exitStatus}`);
+          if (training)
+            throw new TrainingScriptFailure(file, result.stderr, detail);
           throw Error(
-            "Training script failed or exceeded its limits: " +
-              file +
-              " " +
-              result.stderr,
+            `Model export failed: ${file} (${detail})\n${result.stderr}`,
           );
+        }
         return result.stdout.trim();
       }
       const program = [
@@ -71,7 +93,7 @@ export async function buildModels(
           sha256: z.string().regex(/^[0-9a-f]{64}$/),
           format: z.enum(["json", "binary"]),
         })
-        .parse(JSON.parse(await execute(program)));
+        .parse(JSON.parse(await execute(program, true)));
       const chunkSize = Math.floor((limits.stdoutBytes - 1) / 4) * 3;
       if (chunkSize < 1) throw Error("Training output buffer too small");
       const chunks: Buffer[] = [];

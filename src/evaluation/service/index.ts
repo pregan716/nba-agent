@@ -1,3 +1,4 @@
+import { inspect } from "node:util";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { existsSync, mkdirSync } from "node:fs";
@@ -23,7 +24,11 @@ import {
   lateStart,
 } from "./profile.js";
 import { before } from "../../data/time.js";
-import { buildModels, type TrainingData } from "./training.js";
+import {
+  buildModels,
+  TrainingScriptFailure,
+  type TrainingData,
+} from "./training.js";
 
 import {
   review,
@@ -159,48 +164,66 @@ export function developmentService(host: EvaluationHost) {
     pool.complete(id);
     return archiveRun(path(id));
   };
+  async function evaluate(
+    raw: unknown,
+    recorded?: (receipt: ReviewReceipt) => void,
+  ) {
+    const req = developmentRequest.parse(raw);
+    const parent = "runId" in req ? pool.complete(req.runId) : null;
+
+    const games = developmentGames(
+      host.source.schedule,
+      req,
+      pool.profile,
+      parent?.games,
+    );
+    const pkg = await review(
+      host.root,
+      host.review,
+      "package" in req ? req.package : parent!.pkg,
+      recorded,
+    );
+    const { hash } = readPackage(pkg);
+    const id = pool.reserve(
+      req.kind,
+      "runId" in req ? req.runId : null,
+      hash,
+      pkg,
+      games,
+    );
+    const root = path(id);
+    try {
+      mkdirSync(join(host.root, "development"), { recursive: true });
+      const run = await execute(host, pool, root, pkg, games, true);
+      const report = results(root);
+      const againstPrevious =
+        req.kind === "repeat"
+          ? pairedComparison(report.archive.scores, previous(req.runId).scores)
+          : null;
+      pool.settle(id, run.usd + run.unresolvedUsd, "complete");
+      return { id, ...report, againstPrevious };
+    } catch (e) {
+      pool.settle(id, accounting(root).usd, "failed", {
+        kind: e instanceof TrainingScriptFailure ? "training" : "environment",
+        reason: e instanceof Error ? e.message : String(e),
+      });
+      throw e;
+    }
+  }
   return {
     async evaluate(raw: unknown, recorded?: (receipt: ReviewReceipt) => void) {
-      const req = developmentRequest.parse(raw);
-      const parent = "runId" in req ? pool.complete(req.runId) : null;
-
-      const games = developmentGames(
-        host.source.schedule,
-        req,
-        pool.profile,
-        parent?.games,
-      );
-      const pkg = await review(
-        host.root,
-        host.review,
-        "package" in req ? req.package : parent!.pkg,
-        recorded,
-      );
-      const { hash } = readPackage(pkg);
-      const id = pool.reserve(
-        req.kind,
-        "runId" in req ? req.runId : null,
-        hash,
-        pkg,
-        games,
-      );
-      const root = path(id);
       try {
-        mkdirSync(join(host.root, "development"), { recursive: true });
-        const run = await execute(host, pool, root, pkg, games, true);
-        const report = results(root);
-        const againstPrevious =
-          req.kind === "repeat"
-            ? pairedComparison(
-                report.archive.scores,
-                previous(req.runId).scores,
-              )
-            : null;
-        pool.settle(id, run.usd + run.unresolvedUsd, "complete");
-        return { id, ...report, againstPrevious };
-      } catch (e) {
-        pool.settle(id, accounting(root).usd, "failed");
-        throw e;
+        return await evaluate(raw, recorded);
+      } catch (error) {
+        console.error(
+          "Development request failed:",
+          inspect(error, {
+            depth: null,
+            maxStringLength: null,
+            maxArrayLength: null,
+          }),
+        );
+        throw error;
       }
     },
     round: () => ({
