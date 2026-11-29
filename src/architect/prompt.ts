@@ -286,6 +286,31 @@ The target is a ratio of 0.75: your system's minutes loss at three quarters of t
   ],
 ];
 
+// The expertise terms (SPO-944, brief v5 "The expertise terms"; user decision,
+// Nov 28, 2026). The round-one text with the question restated as whether
+// agents add value by building knowledge of a team, the same 0.75 target with
+// a small gain called a failure, and agents named as the subject. There is no
+// required agent trial. Nothing here says that any other architect has run or
+// that the reference has been beaten.
+const expertiseEdits: [string, string][] = [
+  [
+    `The question this experiment asks is whether a system you design can beat a plain statistical projection on teams you have never seen.`,
+    `The question this experiment asks is whether agents can add value to a projection by building expertise and knowledge about a team: reading what is reported and said about it, following it from game to game, and keeping what they learn. The plain statistical projection described below, the reference, has no knowledge of that kind. Your purpose is to find out how far beyond the reference a system with that knowledge can go, on teams you have never seen. A system that beats the reference by a little does not answer the question.`,
+  ],
+  [
+    progress,
+    progress +
+      `
+
+The target is a ratio of 0.75: your system's minutes loss at three quarters of the reference's on the 43 evaluation games, as a full evaluation reports it. It is a goal and not a rule. The service does not check it. The target may be out of reach. Aim for it anyway. Be ambitious. A system a few percent better than the reference is what tuning produces, and in this experiment it counts as a failure, not as a modest success. Prefer the design that could move the ratio a long way and might fail over the one that is sure to gain a little. Before you commit a full evaluation to an idea, ask how far the ratio could move if the idea worked. If the honest answer is a percent or two, look for a larger idea. A large idea that fails, properly tested and written up, is a better use of an evaluation than a safe change too small to measure. Having a system that beats the reference is not a reason to stop. While budget remains and the target is not met, keep trying different kinds of systems. Do not chase the number by fitting the 43 games. A setting chosen because it scored well on them will not hold on the unseen teams, and that is where the experiment is judged.`,
+  ],
+  [
+    `Agents are permitted, not required. A system may be code alone, or code with one or more agents doing the parts that need reading and judgement.`,
+    `Agents are what this experiment is about. A system of code alone is a valid submission, but it leaves the experiment's question unanswered. Give agents the work code cannot do, the parts that need reading and judgement, and let what they learn about a team change the forecast.`,
+  ],
+  targetEdits[1],
+];
+
 const edited = (edits: [string, string][], name: string) =>
   edits.reduce((text, [from, to]) => {
     if (text.split(from).length !== 2)
@@ -296,8 +321,35 @@ const edited = (edits: [string, string][], name: string) =>
 export const ROUND_TWO_PROMPT = edited(roundTwoEdits, "Round-two");
 export const TARGET_PROMPT = edited(targetEdits, "Target");
 
-/** A round-two pool has round two's prompt whatever the model. Otherwise the
- * architects that are given the target have the target prompt, and the
- * architect of round one has the round-one text. */
-export const architectPrompt = (round: number, target = false) =>
-  round === 2 ? ROUND_TWO_PROMPT : target ? TARGET_PROMPT : ARCHITECT_PROMPT;
+export const EXPERTISE_PROMPT = edited(expertiseEdits, "Expertise");
+
+/** The prompt an iteration is given, by name. A round-two pool has round
+ * two's prompt whatever the model. Otherwise the operator may choose the
+ * expertise terms; without them the architects that are given the target have
+ * the target prompt, and the architect of round one has the round-one text. */
+export const architectPromptName = (
+  round: number,
+  target = false,
+  expertise = false,
+) => {
+  if (round === 2 && expertise)
+    throw Error("A round-two pool cannot take the expertise terms");
+  return round === 2
+    ? "round-two"
+    : expertise
+      ? "expertise"
+      : target
+        ? "target"
+        : "round-one";
+};
+const prompts = {
+  "round-one": ARCHITECT_PROMPT,
+  "round-two": ROUND_TWO_PROMPT,
+  target: TARGET_PROMPT,
+  expertise: EXPERTISE_PROMPT,
+};
+export const architectPrompt = (
+  round: number,
+  target = false,
+  expertise = false,
+) => prompts[architectPromptName(round, target, expertise)];

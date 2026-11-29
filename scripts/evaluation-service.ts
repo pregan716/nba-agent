@@ -41,7 +41,7 @@ if (
   )
 )
   throw Error(
-    "Usage: npm run evaluation -- MODE POOL_DIRECTORY PINNED_SANDBOX PINNED_PROJECTION [REQUEST_FILE | RUN_ID ... | --only=KIND,... --model=ID] (seed-round-two requires SOURCE_POOL; final accepts RUN_ID [ROUND_ONE_FINAL])",
+    "Usage: npm run evaluation -- MODE POOL_DIRECTORY PINNED_SANDBOX PINNED_PROJECTION [REQUEST_FILE | RUN_ID ... | --only=KIND,... --model=ID --terms=expertise] (seed-round-two requires SOURCE_POOL; final accepts RUN_ID [ROUND_ONE_FINAL])",
   );
 // `architect ... --only=test` restricts what that iteration may submit;
 // `--model=ID` runs the architect on another permitted model.
@@ -57,7 +57,9 @@ const only =
 const modelId = option("model");
 const model =
   modelId === undefined ? undefined : z.enum(architectModels).parse(modelId);
-if (mode === "architect" && args.some((a) => !/^--(only|model)=/.test(a)))
+// `--terms=expertise` gives the pool the expertise prompt (SPO-944).
+const terms = z.literal("expertise").optional().parse(option("terms"));
+if (mode === "architect" && args.some((a) => !/^--(only|model|terms)=/.test(a)))
   throw Error("Unknown architect option");
 const request =
   mode === "evaluate"
@@ -115,7 +117,13 @@ try {
     console.log(JSON.stringify(await seedRoundTwo(host, args[0])));
   } else if (mode === "architect")
     console.log(
-      JSON.stringify(await architectIteration(host, { only, model })),
+      JSON.stringify(
+        await architectIteration(host, {
+          only,
+          model,
+          expertise: terms === "expertise",
+        }),
+      ),
     );
   else if (mode === "final")
     console.log(JSON.stringify(await finalEvaluation(host, args[0])));

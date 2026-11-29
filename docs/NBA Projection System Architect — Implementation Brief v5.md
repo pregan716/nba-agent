@@ -206,6 +206,23 @@ Rounds one and two used one architect model, `claude-opus-5-5`, and a result des
 - **Human sample (Proposed).** Round one's selection rule named its own iterations. Each of these runs uses round two's rule, which names none: before the final evaluation a person reads up to five accepted configurations, the nominee first and then the other fully evaluated configurations from the lowest minutes ratio upward.
 - **Length of each run (Proposed).** The user decides how many iterations each architect runs and when its development ends, as each run goes, as for `claude-opus-5-5`. The limits on claims say what that allows.
 
+## The expertise terms
+
+Status: Agreed (Nov 28, 2026), except where marked Proposed.
+
+The user reframed the architect's instructions for new pools. The earlier prompts asked whether a designed system could beat the reference. These terms ask whether agents can add value by building expertise and knowledge about a team, and they ask the architect to find out how far beyond the reference such a system can go (SPO-944).
+
+- **The question.** The prompt states the experiment's question as whether agents can add value to a projection by building expertise and knowledge about a team: reading what is reported and said about it, following it from game to game, and keeping what they learn.
+- **Ambition.** The architect's stated purpose is to find out how far beyond the reference such a system can go. A system a few percent better than the reference is called a failure, not a modest success. The architect is told to prefer a design that could move the ratio a long way and might fail over one that is sure to gain a little.
+- **The target stays.** The architect is told to aim for a minutes ratio of 0.75 against the reference on the 43 evaluation team-games. It is a goal and not a pass mark, as for the other-provider architects.
+- **Agents.** The prompt says that agents are what the experiment is about, and that a system of code alone is a valid submission that leaves the question unanswered.
+- **No required agent trial.** There is no nomination gate. The user chose to see whether the wording is enough before adding one.
+- **The architect is not told that the reference has been beaten.** The prompt states no result of any run and does not say that any other architect has run.
+- **A new prompt for new pools.** The round-one, round-two and target prompts are unchanged and remain the record of what the earlier runs were given. Results under these terms are reported apart from every other run.
+- **Everything else is round one's.** The measure, the guardrails, the evaluation games, the reserved late stretch, the leakage rule, the review and the ablations in the final evaluation are unchanged.
+- **How a pool gets the terms (Proposed).** The operator passes `--terms=expertise` when a pool's first iteration starts. The pool keeps the prompt of its first iteration: an iteration under a different prompt is refused. A round-two pool cannot take the terms.
+- **Terms of a run (Proposed).** A run under these terms starts from nothing, has the budgets used for `claude-opus-5-5` and ends in a final evaluation on Denver and Memphis, as for the other-provider architects. The user decides which architect models run under the terms and how long each run lasts, as each run starts.
+
 ## Leakage
 
 The architect studies the results of the development games. The rules below keep those results, and anything else from the replayed season, out of the system it builds.
@@ -313,6 +330,7 @@ Carried in form. Added per iteration: the configuration and its hash, the review
 - **Round two was restarted after looking at development results.** Its first three iterations ran without a target. The user and the assistant read their results, judged the changes too small, added the target to the prompt and restarted the round from the round-one pool. The prompt the nominee was designed under was therefore chosen after seeing how the architect behaved under the earlier one, on the same development games.
 - **Round-two development was stopped by the user.** The prompt told the architect to continue until it reached the target or had nearly used the budgets. It had done neither. The user ended development after nine iterations because every one was a version of the same reading agent and the gains were small: by the comparison tool, 0.9858 (0.9639–1.0076) against the round-one nominee on the 43 mid-season team-games for the best system. The decision to stop and test was made knowing those results.
 - **The round-two architect looked at the late stretch.** It ran two late checks before nominating, one of its own system and one of the round-one nominee, and saw both headlines. Its choice of nominee is therefore partly made on the late stretch.
+- **The expertise terms push the architect toward agents and large changes.** An architect under them is told that agents are the subject of the experiment and that a small gain is a failure. Its result says what an architect builds when pushed that way. It differs from every earlier run in the prompt, so a difference from an earlier run on the same model cannot be put down to anything else, and a difference from a run on another model cannot be put down to the model alone. The terms were written after the user had read the results of rounds one and two and of the other-provider architects' development.
 - The v4 limits on DFS salaries, the single forecast time and the holdout record carry over.
 - Development games are never evidence.
 
@@ -396,6 +414,15 @@ Carried in form. Added per iteration: the configuration and its hash, the review
 | Terms of a run | Each new architect starts from nothing, has the budgets used for `claude-opus-5-5`, and ends in a final evaluation on Denver and Memphis (SPO-940).      |
 | Target         | Each is told to aim for a minutes ratio of 0.75 against the reference. Kimi K3.1 Pro restarts from nothing in a new pool (Agreed Nov 27, 2026; SPO-943). |
 
+### Agreed on Nov 28, 2026
+
+| Decision                   | Resolution                                                                                                                                                               |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| The expertise terms        | A new architect prompt for new pools. It asks whether agents can add value by building expertise and knowledge about a team, and calls a small gain a failure (SPO-944). |
+| What the architect is told | Not that the reference has been beaten, and nothing of any other run.                                                                                                    |
+| Agent trial                | Not required. There is no nomination gate under these terms.                                                                                                             |
+| Target                     | 0.75 on the minutes ratio against the reference, as a goal and not a pass mark.                                                                                          |
+
 ### Open
 
 None.
@@ -419,6 +446,7 @@ None.
 | Every budget number except the architect's $30 per iteration                                                                                                            | Budgets                    |
 | Round two: what carries over besides the nominee; what the architect is not told; what counts as an agent system's evaluation and the nomination gate; the human sample | Second development round   |
 | Architects on other models: a pool for each; the same harness; the human sample; the length of each run                                                                 | Architects on other models |
+| The expertise terms: how a pool gets them; the terms of a run                                                                                                           | The expertise terms        |
 
 ## Implementation projects
 
