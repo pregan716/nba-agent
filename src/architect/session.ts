@@ -14,7 +14,7 @@ import {
 } from "../evaluation/service/index.js";
 import { architectTools, type SubmissionKind } from "./tools.js";
 import { Iteration, architectWarnUsd } from "./iteration.js";
-import { architectPrompt } from "./prompt.js";
+import { architectPrompt, architectPromptName } from "./prompt.js";
 import {
   architectProvider,
   answeredBy,
@@ -35,6 +35,8 @@ interface ArchitectOptions {
   only?: readonly SubmissionKind[];
   /** Defaults to the experiment's architect model. */
   model?: ArchitectModel;
+  /** The expertise terms in place of the model's usual prompt (SPO-944). */
+  expertise?: boolean;
 }
 // Pi exposes Anthropic SSE error events as their JSON data in errorMessage.
 function streamFailureStatus(message: string | undefined) {
@@ -233,14 +235,28 @@ async function converse(
   const provider = architectProvider(options.model);
   const { model } = provider;
   // A pool has one architect model, so its iterations describe one architect.
-  for (const row of i.db
-    .prepare("SELECT DISTINCT data FROM events WHERE kind='model'")
-    .all())
-    if (JSON.parse(String(row.data)) !== model.id)
-      throw Error(
-        "This pool's architect model is " + JSON.parse(String(row.data)),
-      );
+  const earlier = (kind: string) =>
+    i.db
+      .prepare("SELECT DISTINCT data FROM events WHERE kind=?")
+      .all(kind)
+      .map((row) => JSON.parse(String(row.data)));
+  const models = earlier("model");
+  for (const id of models)
+    if (id !== model.id) throw Error("This pool's architect model is " + id);
+  // Nor does a pool change terms: every iteration has the first one's prompt.
+  // Iterations from before prompts were recorded had the model's usual one.
+  const prompt = architectPromptName(
+    round.round,
+    provider.target,
+    options.expertise,
+  );
+  const prompts = earlier("prompt");
+  if (models.length && !prompts.length)
+    prompts.push(architectPromptName(round.round, provider.target));
+  for (const name of prompts)
+    if (name !== prompt) throw Error("This pool's architect prompt is " + name);
   i.record("model", model.id);
+  i.record("prompt", prompt);
   const user = (content: string) => ({
     role: "user" as const,
     content,
@@ -248,7 +264,7 @@ async function converse(
   });
   const system = {
     role: "system" as const,
-    content: architectPrompt(round.round, provider.target),
+    content: architectPrompt(round.round, provider.target, options.expertise),
     timestamp: Date.now(),
   };
   i.record("system", system);

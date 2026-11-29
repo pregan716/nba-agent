@@ -4,9 +4,11 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   ARCHITECT_PROMPT,
+  EXPERTISE_PROMPT,
   ROUND_TWO_PROMPT,
   TARGET_PROMPT,
   architectPrompt,
+  architectPromptName,
 } from "../src/architect/prompt.js";
 import { architectLimits } from "../src/architect/iteration.js";
 import {
@@ -83,6 +85,7 @@ test("neither prompt names a result, a prop line or a market score", () => {
     ARCHITECT_PROMPT,
     ROUND_TWO_PROMPT,
     TARGET_PROMPT,
+    EXPERTISE_PROMPT,
     REVIEW_PROMPT,
   ]) {
     assert.doesNotMatch(prompt, /\bprops?\b|prop line|big.over|market/i);
@@ -255,6 +258,60 @@ test("the other providers' architects get the round-one prompt with a target aga
   // Only the two passages differ.
   assert.equal(
     TARGET_PROMPT.split("\n").length,
+    ARCHITECT_PROMPT.split("\n").length + 2,
+  );
+});
+
+test("the expertise terms restate the question, call a small gain a failure and keep agents optional", () => {
+  // The operator chooses them, for any model; a round-two pool cannot have them.
+  assert.equal(architectPrompt(1, false, true), EXPERTISE_PROMPT);
+  assert.equal(architectPrompt(1, true, true), EXPERTISE_PROMPT);
+  assert.equal(architectPromptName(1, true, true), "expertise");
+  assert.equal(architectPromptName(1, true), "target");
+  assert.equal(architectPromptName(1), "round-one");
+  assert.equal(architectPromptName(2, true), "round-two");
+  assert.throws(() => architectPrompt(2, false, true), /round-two pool/);
+  const count = evaluationProfile.windows.middle.count;
+  for (const part of [
+    "whether agents can add value to a projection by building expertise and knowledge about a team",
+    "how far beyond the reference a system with that knowledge can go",
+    "A system that beats the reference by a little does not answer the question.",
+    "The target is a ratio of 0.75",
+    `three quarters of the reference's on the ${count} evaluation games`,
+    "It is a goal and not a rule.",
+    "The target may be out of reach.",
+    "it counts as a failure, not as a modest success",
+    "A large idea that fails, properly tested and written up",
+    `Do not chase the number by fitting the ${count} games.`,
+    "Agents are what this experiment is about.",
+    "A system of code alone is a valid submission",
+    "must still produce a valid forecast when a reply comes back with",
+    "you have either reached the target or nearly used the budgets",
+    // The rest of round one's terms stand.
+    "A system that has learned how to learn about a team",
+    "It is a single system for every team and every date.",
+  ])
+    has(EXPERTISE_PROMPT, part);
+  // No required agent trial, nothing of any other run, and no claim that the
+  // reference has been beaten (user decision, Nov 28, 2026).
+  for (const part of [
+    "baseline",
+    "round",
+    "agentGate",
+    "Agents are permitted, not required.",
+    "further iterations are not worth their cost",
+  ])
+    assert.ok(!EXPERTISE_PROMPT.includes(part), "present: " + part);
+  assert.doesNotMatch(
+    EXPERTISE_PROMPT,
+    /established|been beaten|ha(s|ve) beaten|(other|earlier) architect/i,
+  );
+  const ratios = (text: string) =>
+    text.match(/\b0\.\d{2,}\b/g)?.filter((r) => r !== "0.75");
+  assert.deepEqual(ratios(EXPERTISE_PROMPT), ratios(ARCHITECT_PROMPT));
+  // Four passages differ, and one of them adds a paragraph.
+  assert.equal(
+    EXPERTISE_PROMPT.split("\n").length,
     ARCHITECT_PROMPT.split("\n").length + 2,
   );
 });

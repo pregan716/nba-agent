@@ -246,6 +246,15 @@ for (const c of cases)
         "This pool's architect model is " + c.model.replace(/[.]/g, "\\."),
       ),
     );
+    // And to the prompt of its first iteration.
+    await assert.rejects(
+      architectIteration(host(root), {
+        ...provider.options,
+        model: c.model,
+        expertise: true,
+      }),
+      /This pool's architect prompt is target/,
+    );
   });
 
 for (const c of cases)
