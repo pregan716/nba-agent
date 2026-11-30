@@ -1,0 +1,54 @@
+{
+  "version": "game-loop-v1",
+  "hypothesis": "A projection agent that is handed synthesised inputs projects minutes better than the reference. Two inputs are prepared for it. An availability agent reads the official injury report, the latest beat reporters' posts and the coach's latest media sessions and gives the chance that each doubtful player is available tonight. A role agent keeps a running list of players whose role in the rotation may be changing, with the evidence, what the role may become and the triggers that would bring more or fewer minutes; the projection agent is shown only the entries with a trigger met tonight. Production forecasts stay at the reference.",
+  "entry": "main.py",
+  "training": [],
+  "artifacts": {
+    "role_changes": "team"
+  },
+  "agents": {
+    "availability": {
+      "model": "claude-opus-4-6",
+      "prompt": "@prompts/availability.md",
+      "skills": [],
+      "thinking": "medium",
+      "tools": {}
+    },
+    "role_tracker": {
+      "model": "claude-opus-4-6",
+      "prompt": "@prompts/role_tracker.md",
+      "skills": [],
+      "thinking": "medium",
+      "tools": {
+        "search_evidence": {
+          "file": "evidence_tool.py",
+          "description": "Search this team's beat reporter posts and coach media sessions from before tonight's scheduled start, further back than the task shows. Returns matching posts and the passages of transcripts around each match.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "A word or name to look for, matched as written, such as a player's surname or 'minutes'."
+              },
+              "days_back": {
+                "type": "number",
+                "description": "How many days before tonight to search. Default 21, at most 60."
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    "projector": {
+      "model": "claude-opus-4-6",
+      "prompt": "@prompts/projector.md",
+      "skills": [],
+      "thinking": "high",
+      "tools": {}
+    }
+  }
+}
