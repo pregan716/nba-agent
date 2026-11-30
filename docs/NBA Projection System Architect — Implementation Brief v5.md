@@ -223,6 +223,20 @@ The user reframed the architect's instructions for new pools. The earlier prompt
 - **How a pool gets the terms (Proposed).** The operator passes `--terms=expertise` when a pool's first iteration starts. The pool keeps the prompt of its first iteration: an iteration under a different prompt is refused. A round-two pool cannot take the terms.
 - **Terms of a run (Proposed).** A run under these terms starts from nothing, has the budgets used for `claude-opus-5-5` and ends in a final evaluation on Denver and Memphis, as for the other-provider architects. The user decides which architect models run under the terms and how long each run lasts, as each run starts.
 
+## Human-directed systems
+
+Status: Agreed (Nov 29, 2026).
+
+Three architect trials under the expertise terms ended at or slightly worse than the reference. The user chose to try an architecture of their own: the user describes it, and Claude builds it as a package and fills in the details, as an architect would (SPO-947).
+
+- **A separate kind of run.** It does not answer whether an architect agent can design the system. It asks whether a design with a person's prior behind it, in which agents build knowledge about a team, can beat the reference.
+- **Only what an architect can see.** Claude builds the package from the tables, the documents and the test runs an architect has. It reads no Denver or Memphis game and nothing from the reserved late stretch.
+- **The same review.** Every submission passes the automated scan and the configuration reviewer, and the leakage rule applies unchanged.
+- **A pool of its own.** The package is submitted to the evaluation service directly, in a pool that holds no architect's runs.
+- **Reported apart.** Results are reported as human-directed, beside the architects' and not among them.
+- **The first architecture.** One projection agent makes the projection. Synthesis agents turn raw inputs into short pieces it can read, so it does no synthesis itself. The first synthesis agent keeps a running list of players who may be on a minutes restriction, stated or unstated, for health or rest, from injury reports, beat reporters' posts, coach media sessions and recent minutes. The projection agent treats the list as one input beside the reference. Both agents run on `claude-opus-4-6`. Production forecasts stay at the reference.
+- **Runs.** Each test run, full evaluation and final evaluation is started on the user's approval.
+
 ## Leakage
 
 The architect studies the results of the development games. The rules below keep those results, and anything else from the replayed season, out of the system it builds.
@@ -331,6 +345,7 @@ Carried in form. Added per iteration: the configuration and its hash, the review
 - **Round-two development was stopped by the user.** The prompt told the architect to continue until it reached the target or had nearly used the budgets. It had done neither. The user ended development after nine iterations because every one was a version of the same reading agent and the gains were small: by the comparison tool, 0.9858 (0.9639–1.0076) against the round-one nominee on the 43 mid-season team-games for the best system. The decision to stop and test was made knowing those results.
 - **The round-two architect looked at the late stretch.** It ran two late checks before nominating, one of its own system and one of the round-one nominee, and saw both headlines. Its choice of nominee is therefore partly made on the late stretch.
 - **The expertise terms push the architect toward agents and large changes.** An architect under them is told that agents are the subject of the experiment and that a small gain is a failure. Its result says what an architect builds when pushed that way. It differs from every earlier run in the prompt, so a difference from an earlier run on the same model cannot be put down to anything else, and a difference from a run on another model cannot be put down to the model alone. The terms were written after the user had read the results of rounds one and two and of the other-provider architects' development.
+- **A human-directed system is designed by people who have seen results.** The user chose its architecture after reading how the architects' systems scored on the development games, and Claude built it after reading those runs and after an analysis of late scratches in 2025–26 made outside the architect's view. The ground rules limit what goes into the package. They cannot remove what its designers know. Its development scores are therefore weaker evidence than an architect's, and only Denver and Memphis test it.
 - The v4 limits on DFS salaries, the single forecast time and the holdout record carry over.
 - Development games are never evidence.
 
@@ -422,6 +437,18 @@ Carried in form. Added per iteration: the configuration and its hash, the review
 | What the architect is told | Not that the reference has been beaten, and nothing of any other run.                                                                                                    |
 | Agent trial                | Not required. There is no nomination gate under these terms.                                                                                                             |
 | Target                     | 0.75 on the minutes ratio against the reference, as a goal and not a pass mark.                                                                                          |
+
+### Agreed on Nov 29, 2026
+
+| Decision                | Resolution                                                                                                                                   |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Human-directed systems  | The user gives an architecture and Claude builds it as a package, submitted to the evaluation service in a pool of its own (SPO-947).        |
+| What Claude may use     | Only what an architect can see.                                                                                                              |
+| Review                  | The same scan and reviewer as an architect's submission.                                                                                     |
+| Standing of the results | Reported as human-directed, apart from the architects'.                                                                                      |
+| First architecture      | A projection agent fed by synthesis agents, starting with one that keeps a list of possible minutes restrictions. Both on `claude-opus-4-6`. |
+| Unstated restrictions   | The restriction agent is given recent minutes as well as the text sources, so it can infer a restriction nobody announced.                   |
+| The reference           | Shown to the projection agent as one input. Production forecasts stay at the reference for now.                                              |
 
 ### Open
 

@@ -1,0 +1,43 @@
+{
+  "version": "game-loop-v1",
+  "hypothesis": "A projection agent that is handed synthesised inputs, starting with a running list of players who may be on a minutes restriction for health or rest, projects minutes better than the reference. A restriction agent reads injury reports, beat reporters' posts and coach media sessions to keep the list; the projection agent treats it as one input beside the reference, the injury report, the announced lineup and recent minutes. Production forecasts stay at the reference.",
+  "entry": "main.py",
+  "training": [],
+  "artifacts": { "minutes_restrictions": "team" },
+  "agents": {
+    "restriction_tracker": {
+      "model": "claude-opus-4-6",
+      "prompt": "@prompts/restriction_tracker.md",
+      "skills": [],
+      "thinking": "medium",
+      "tools": {
+        "search_evidence": {
+          "file": "evidence_tool.py",
+          "description": "Search this team's beat reporter posts and coach media sessions from before tonight's scheduled start, further back than the task shows. Returns matching posts and the passages of transcripts around each match.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "A word or name to look for, matched as written, such as a player's surname or 'minutes'."
+              },
+              "days_back": {
+                "type": "number",
+                "description": "How many days before tonight to search. Default 21, at most 60."
+              }
+            },
+            "required": ["query"],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    "projector": {
+      "model": "claude-opus-4-6",
+      "prompt": "@prompts/projector.md",
+      "skills": [],
+      "thinking": "high",
+      "tools": {}
+    }
+  }
+}
