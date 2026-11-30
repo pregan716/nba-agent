@@ -235,6 +235,8 @@ Three architect trials under the expertise terms ended at or slightly worse than
 - **A pool of its own.** The package is submitted to the evaluation service directly, in a pool that holds no architect's runs.
 - **Reported apart.** Results are reported as human-directed, beside the architects' and not among them.
 - **The first architecture.** One projection agent makes the projection. Synthesis agents turn raw inputs into short pieces it can read, so it does no synthesis itself. The first synthesis agent keeps a running list of players who may be on a minutes restriction, stated or unstated, for health or rest, from injury reports, beat reporters' posts, coach media sessions and recent minutes. The projection agent treats the list as one input beside the reference. Both agents run on `claude-opus-4-6`. Production forecasts stay at the reference.
+- **The first result.** On its full evaluation the first architecture (`minutes-v1`) was level with the reference: a minutes ratio of 0.991, with a 90% interval of 0.966 to 1.015, over 43 team-games. Players on the restriction list scored worse than the reference; the list named healthy regulars after one or two short games.
+- **The second architecture (Nov 30, 2026, SPO-948).** The restriction agent is removed. In its place a role agent keeps a running list of players whose role in the rotation may be changing, toward more minutes or fewer. Each entry gives the evidence, what the role may turn into, and the triggers that would lead to more minutes in upcoming games. The projection agent reads the list when it projects and checks the triggers against tonight. Both agents run on `claude-opus-4-6`, and production forecasts stay at the reference (`minutes-v2`).
 - **Runs.** Each test run, full evaluation and final evaluation is started on the user's approval.
 
 ## Leakage
@@ -449,6 +451,14 @@ Carried in form. Added per iteration: the configuration and its hash, the review
 | First architecture      | A projection agent fed by synthesis agents, starting with one that keeps a list of possible minutes restrictions. Both on `claude-opus-4-6`. |
 | Unstated restrictions   | The restriction agent is given recent minutes as well as the text sources, so it can infer a restriction nobody announced.                   |
 | The reference           | Shown to the projection agent as one input. Production forecasts stay at the reference for now.                                              |
+
+### Agreed on Nov 30, 2026
+
+| Decision             | Resolution                                                                                                            |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Second architecture  | The restriction agent is replaced by a role agent that keeps a list of players whose roles may be changing (SPO-948). |
+| What an entry holds  | The evidence, what the role may turn into, and the triggers that would lead to more minutes.                          |
+| The projection agent | Reads the role-change list as one input and checks its triggers against tonight.                                      |
 
 ### Open
 
