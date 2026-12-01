@@ -90,7 +90,7 @@ All variants receive the same feedback format and reflection opportunity. The fe
 
 ### 3.3 Data schedule and release policy
 
-Use a strictly chronological, *prequential* evaluation: predict Game N with only information available before Game N, score it, then release its feedback before preparing for Game N+1. An illustrative pilot uses the first ~20 games as historical warm-up, followed by a scored rolling sequence. The exact warm-up and evaluation windows should be fixed before running comparisons.
+Use a strictly chronological, _prequential_ evaluation: predict Game N with only information available before Game N, score it, then release its feedback before preparing for Game N+1. An illustrative pilot uses the first ~20 games as historical warm-up, followed by a scored rolling sequence. The exact warm-up and evaluation windows should be fixed before running comparisons.
 
 Reserve an **untouched final chronological holdout** for confirmation. Either freeze learning throughout that holdout or use a prespecified sequential reveal protocol; do not repeatedly tune experimental choices against it. Preserve all intermediate policy versions, memory snapshots, and cutoffs. Repeat complete runs where feasible to assess stochastic variability.
 
@@ -98,13 +98,13 @@ Reserve an **untouched final chronological holdout** for confirmation. Either fr
 
 Keep **ephemeral per-game artifacts** separate from **persistent cross-game knowledge**.
 
-| Artifact | Purpose | Persistence |
-|---|---|---|
-| Pregame policy package | Components and deterministic code Jev uses in one game | Frozen for that game; retained for audit, not automatically reusable by the next-game agent |
-| Replay feedback | What was assembled, what Jev predicted, what happened, and evaluation diagnostics | Previous game's trace supplied to every variant; older traces not retained as private memory unless an ablation permits it |
-| **Coach profile** | Reusable hypotheses, evidence, and conclusions about this coach/team's behavior | Only when coach-memory capability is enabled |
-| **Best-practices document** | General techniques for researching, coding, and prompting effective substitution policies | Only when procedural-memory capability is enabled |
-| **Custom skills** | Reusable agent-authored workflows, code, helpers, and instructions for doing the research/policy-authoring task | Only when skill-memory capability is enabled |
+| Artifact                    | Purpose                                                                                                         | Persistence                                                                                                                |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Pregame policy package      | Components and deterministic code Jev uses in one game                                                          | Frozen for that game; retained for audit, not automatically reusable by the next-game agent                                |
+| Replay feedback             | What was assembled, what Jev predicted, what happened, and evaluation diagnostics                               | Previous game's trace supplied to every variant; older traces not retained as private memory unless an ablation permits it |
+| **Coach profile**           | Reusable hypotheses, evidence, and conclusions about this coach/team's behavior                                 | Only when coach-memory capability is enabled                                                                               |
+| **Best-practices document** | General techniques for researching, coding, and prompting effective substitution policies                       | Only when procedural-memory capability is enabled                                                                          |
+| **Custom skills**           | Reusable agent-authored workflows, code, helpers, and instructions for doing the research/policy-authoring task | Only when skill-memory capability is enabled                                                                               |
 
 Examples of persistent workspace structure (capability-gated):
 
@@ -133,12 +133,12 @@ The first stage tests **memory permissions**, not static versus dynamic promptin
 
 ### 5.1 Primary 2 × 2 experiment: coach knowledge × best practices
 
-| Variant | Persistent coach profile | Persistent best practices | Persistent custom skills | Research question |
-|---|:---:|:---:|:---:|---|
-| **M0 — Feedback only** | No | No | No | How well can the agent prepare afresh and use the last replay's critique without long-term memory? |
-| **M1 — Coach profile** | Yes | No | No | Does accumulating team/coach-specific knowledge help? |
-| **M2 — Best practices** | No | Yes | No | Does learning *how to research and build the policy* help without retained coach-specific conclusions? |
-| **M3 — Both** | Yes | Yes | No | Are domain and procedural knowledge complementary? |
+| Variant                 | Persistent coach profile | Persistent best practices | Persistent custom skills | Research question                                                                                      |
+| ----------------------- | :----------------------: | :-----------------------: | :----------------------: | ------------------------------------------------------------------------------------------------------ |
+| **M0 — Feedback only**  |            No            |            No             |            No            | How well can the agent prepare afresh and use the last replay's critique without long-term memory?     |
+| **M1 — Coach profile**  |           Yes            |            No             |            No            | Does accumulating team/coach-specific knowledge help?                                                  |
+| **M2 — Best practices** |            No            |            Yes            |            No            | Does learning _how to research and build the policy_ help without retained coach-specific conclusions? |
+| **M3 — Both**           |           Yes            |            Yes            |            No            | Are domain and procedural knowledge complementary?                                                     |
 
 **Coach profile:** A versioned, editable record of observations, hypotheses, evidence, exceptions, and uncertainty about the Celtics coach's rotations and substitutions. In this stage, **do not force a particular schema**; free-form representation is the baseline for later representation ablations.
 
@@ -163,28 +163,28 @@ Custom skills can contain reusable data-analysis utilities, prompt-construction 
 
 ## 6. Second-stage ablations — representation and management
 
-Run these **after** first-stage results, not all at once. Hold the enabled *categories* of memory and the policy-authoring interface as constant as possible while varying how memory is represented, updated, or accessed. Prioritize hypotheses suggested by observed first-stage failure modes.
+Run these **after** first-stage results, not all at once. Hold the enabled _categories_ of memory and the policy-authoring interface as constant as possible while varying how memory is represented, updated, or accessed. Prioritize hypotheses suggested by observed first-stage failure modes.
 
 ### 6.1 Memory representation (early second stage)
 
-| Priority | Ablation | Contrasts / question |
-|---|---|---|
-| **1. Episodic memory** | Synthesized coach profile vs. stored game/decision examples vs. both | Does the agent benefit more from remembering **specific situations** or abstracting **general tendencies**? |
-| **2. Structured hypotheses** | Free-form coach profile vs. explicit hypothesis ledger | Does tracking predictions, evidence for/against, confidence, conditions, and retired beliefs improve the reliability of learning? |
-| **3. Player-specific profiles** | Coach-level knowledge vs. coach + separate player/rotation profiles | Does explicit organization by player/lineup improve relevance and prediction quality? |
+| Priority                        | Ablation                                                             | Contrasts / question                                                                                                              |
+| ------------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| **1. Episodic memory**          | Synthesized coach profile vs. stored game/decision examples vs. both | Does the agent benefit more from remembering **specific situations** or abstracting **general tendencies**?                       |
+| **2. Structured hypotheses**    | Free-form coach profile vs. explicit hypothesis ledger               | Does tracking predictions, evidence for/against, confidence, conditions, and retired beliefs improve the reliability of learning? |
+| **3. Player-specific profiles** | Coach-level knowledge vs. coach + separate player/rotation profiles  | Does explicit organization by player/lineup improve relevance and prediction quality?                                             |
 
 An **episode** may include the observed state, actual coach action, Jev's predicted probabilities, assembled component IDs, and the subsequent error analysis. Preserve provenance and timestamps; do not give any variant episodes from future games. When comparing episodic and synthesized memory, control for memory/context budget and, where useful, permit a combined condition to test complementarity.
 
-A **structured hypothesis ledger** is a *representation* ablation, not a requirement imposed during the first stage. Records might contain a claim, applicable conditions, supporting and contradicting evidence, calibrated confidence, predictive consequences, last update, and status (provisional/confirmed/retired). Judge its utility downstream, not by number of entries or elegance of prose.
+A **structured hypothesis ledger** is a _representation_ ablation, not a requirement imposed during the first stage. Records might contain a claim, applicable conditions, supporting and contradicting evidence, calibrated confidence, predictive consequences, last update, and status (provisional/confirmed/retired). Judge its utility downstream, not by number of entries or elegance of prose.
 
 **Player profiles** may store substitution/rotation tendencies for individual players, lineup pairings, and availability-dependent behavior. Compare against a coach profile with the same underlying historical access to isolate the value of organization.
 
 ### 6.2 Memory management (later second stage; trigger when memory grows)
 
-| Ablation | Conditions to compare | Question |
-|---|---|---|
-| **Consolidation and forgetting** | Append-only vs. continuous revision/retirement vs. periodic consolidation (e.g., every 5–10 games) | Can the agent remove stale, redundant, or contradicted knowledge while preserving predictive value? |
-| **Retrieval versus always-available memory** | Include the permitted memory in pregame context vs. agent-selective retrieval from the same store | Can the agent surface more relevant knowledge under context constraints? |
+| Ablation                                     | Conditions to compare                                                                              | Question                                                                                            |
+| -------------------------------------------- | -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| **Consolidation and forgetting**             | Append-only vs. continuous revision/retirement vs. periodic consolidation (e.g., every 5–10 games) | Can the agent remove stale, redundant, or contradicted knowledge while preserving predictive value? |
+| **Retrieval versus always-available memory** | Include the permitted memory in pregame context vs. agent-selective retrieval from the same store  | Can the agent surface more relevant knowledge under context constraints?                            |
 
 Defer these until the agent has accumulated enough memory for context pressure, conflicting evidence, or changing rotations to matter. Equalize available source knowledge and approximate **context/token budgets**; otherwise any retrieval advantage may simply reflect access to more total information.
 
@@ -211,7 +211,7 @@ Do **not** blindly stack each winner onto the next experiment. Preserve factoria
 
 **Primary metrics, reported separately:**
 
-1. **Substitution timing:** Brier score for `p_any_substitution` across *all* eligible windows; report calibration, log loss if numerically stable, and precision/recall as diagnostics. Raw accuracy is inadequate because no-substitution may dominate.
+1. **Substitution timing:** Brier score for `p_any_substitution` across _all_ eligible windows; report calibration, log loss if numerically stable, and precision/recall as diagnostics. Raw accuracy is inadequate because no-substitution may dominate.
 2. **Player selection:** Conditional entry/exit probability scores **at windows where the real coach substituted**, regardless of whether Jev predicted a substitution. Use a consistent normalization over eligible players/windows, and report top-choice accuracy.
 
 **Secondary metrics:** Exact multi-player action match, partial action overlap, false positive substitution rate, performance by quarter/score/fouls/availability, invalid outputs, latency, total research compute, skill/runtime costs, and memory token footprint.
@@ -263,7 +263,7 @@ Keep **replay substitution accuracy** and **simulation minutes accuracy** separa
 
 ## 10. Research outcomes
 
-The central claim is **not** that a more elaborate policy prompt necessarily works better. It is that certain forms of *accumulated and managed knowledge* may help an autonomous research agent progressively improve another model's predictions of a real, specialized decision-maker.
+The central claim is **not** that a more elaborate policy prompt necessarily works better. It is that certain forms of _accumulated and managed knowledge_ may help an autonomous research agent progressively improve another model's predictions of a real, specialized decision-maker.
 
 The project should answer, in order:
 

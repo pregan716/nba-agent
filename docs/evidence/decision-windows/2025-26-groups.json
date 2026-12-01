@@ -2,9 +2,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 542000,
-    "entries": [
-      "1630214"
-    ],
+    "entries": ["1630214"],
     "events": [
       {
         "description": "TEAM defensive REBOUND",
@@ -31,34 +29,17 @@
         "type": "jump_ball"
       }
     ],
-    "exits": [
-      "1629674"
-    ],
+    "exits": ["1629674"],
     "first_sequence": 25,
     "game_id": "0022500083",
     "last_sequence": 28,
-    "live_types": [
-      "jump_ball",
-      "rebound"
-    ],
+    "live_types": ["jump_ball", "rebound"],
     "marker_types": [],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1626162",
-      "1630178",
-      "1631230",
-      "1642845",
-      "203954"
-    ],
+    "opponent_before": ["1626162", "1630178", "1631230", "1642845", "203954"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1629674",
-      "1630202",
-      "1630573"
-    ],
+    "own_before": ["1627759", "1628401", "1629674", "1630202", "1630573"],
     "period": 1,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -67,10 +48,7 @@
   {
     "celtics_rows": 4,
     "clock_ms": 413000,
-    "entries": [
-      "1631169",
-      "1629014"
-    ],
+    "entries": ["1631169", "1629014"],
     "events": [
       {
         "description": "X. Tillman running Layup (2 PTS) (J. Brown 2 AST)",
@@ -133,36 +111,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1630573",
-      "1628401"
-    ],
+    "exits": ["1630573", "1628401"],
     "first_sequence": 47,
     "game_id": "0022500083",
     "last_sequence": 56,
-    "live_types": [
-      "field_goal"
-    ],
-    "marker_types": [
-      "timeout"
-    ],
+    "live_types": ["field_goal"],
+    "marker_types": ["timeout"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1626162",
-      "1630178",
-      "1631230",
-      "1642845",
-      "203954"
-    ],
+    "opponent_before": ["1626162", "1630178", "1631230", "1642845", "203954"],
     "opponent_rows_after": 4,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1630202",
-      "1630214",
-      "1630573"
-    ],
+    "own_before": ["1627759", "1628401", "1630202", "1630214", "1630573"],
     "period": 1,
     "sub_rows": 8,
     "timeout_after": 0,
@@ -171,10 +130,7 @@
   {
     "celtics_rows": 4,
     "clock_ms": 194000,
-    "entries": [
-      "1628401",
-      "1628449"
-    ],
+    "entries": ["1628401", "1628449"],
     "events": [
       {
         "description": "X. Tillman REBOUND (Off:1 Def:2)",
@@ -231,34 +187,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1627759",
-      "1630202"
-    ],
+    "exits": ["1627759", "1630202"],
     "first_sequence": 76,
     "game_id": "0022500083",
     "last_sequence": 84,
-    "live_types": [
-      "rebound"
-    ],
+    "live_types": ["rebound"],
     "marker_types": [],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629656",
-      "1630178",
-      "1631230",
-      "1641737",
-      "1642845"
-    ],
+    "opponent_before": ["1629656", "1630178", "1631230", "1641737", "1642845"],
     "opponent_rows_after": 4,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1629014",
-      "1630202",
-      "1630214",
-      "1631169"
-    ],
+    "own_before": ["1627759", "1629014", "1630202", "1630214", "1631169"],
     "period": 1,
     "sub_rows": 8,
     "timeout_after": 0,
@@ -267,10 +206,7 @@
   {
     "celtics_rows": 4,
     "clock_ms": 156000,
-    "entries": [
-      "1630568",
-      "1627759"
-    ],
+    "entries": ["1630568", "1627759"],
     "events": [
       {
         "description": "TEAM offensive REBOUND",
@@ -315,37 +251,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1631169",
-      "1630214"
-    ],
+    "exits": ["1631169", "1630214"],
     "first_sequence": 93,
     "game_id": "0022500083",
     "last_sequence": 99,
-    "live_types": [
-      "rebound"
-    ],
-    "marker_types": [
-      "foul",
-      "timeout"
-    ],
+    "live_types": ["rebound"],
+    "marker_types": ["foul", "timeout"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1626162",
-      "1629656",
-      "1631133",
-      "1641737",
-      "1642845"
-    ],
+    "opponent_before": ["1626162", "1629656", "1631133", "1641737", "1642845"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1628401",
-      "1628449",
-      "1629014",
-      "1630214",
-      "1631169"
-    ],
+    "own_before": ["1628401", "1628449", "1629014", "1630214", "1631169"],
     "period": 1,
     "sub_rows": 4,
     "timeout_after": 0,
@@ -354,9 +270,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 43600,
-    "entries": [
-      "1629674"
-    ],
+    "entries": ["1629674"],
     "events": [
       {
         "description": "A. Bona offensive FOUL (1 PF)",
@@ -395,36 +309,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1630568"
-    ],
+    "exits": ["1630568"],
     "first_sequence": 115,
     "game_id": "0022500083",
     "last_sequence": 120,
-    "live_types": [
-      "turnover"
-    ],
-    "marker_types": [
-      "dead_ball_turnover",
-      "foul"
-    ],
+    "live_types": ["turnover"],
+    "marker_types": ["dead_ball_turnover", "foul"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1626162",
-      "1629656",
-      "1631133",
-      "1641737",
-      "1642845"
-    ],
+    "opponent_before": ["1626162", "1629656", "1631133", "1641737", "1642845"],
     "opponent_rows_after": 2,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1628449",
-      "1629014",
-      "1630568"
-    ],
+    "own_before": ["1627759", "1628401", "1628449", "1629014", "1630568"],
     "period": 1,
     "sub_rows": 4,
     "timeout_after": 0,
@@ -476,13 +371,8 @@
     "first_sequence": 123,
     "game_id": "0022500083",
     "last_sequence": 128,
-    "live_types": [
-      "rebound"
-    ],
-    "marker_types": [
-      "foul",
-      "free_throw"
-    ],
+    "live_types": ["rebound"],
+    "marker_types": ["foul", "free_throw"],
     "non_sub_between_celtics": [],
     "opponent_before": null,
     "opponent_rows_after": 0,
@@ -496,9 +386,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 720000,
-    "entries": [
-      "1630573"
-    ],
+    "entries": ["1630573"],
     "events": [
       {
         "description": "SUB out: J. Brown",
@@ -531,33 +419,17 @@
         "type": "period_start"
       }
     ],
-    "exits": [
-      "1627759"
-    ],
+    "exits": ["1627759"],
     "first_sequence": 132,
     "game_id": "0022500083",
     "last_sequence": 136,
     "live_types": [],
-    "marker_types": [
-      "period_start"
-    ],
+    "marker_types": ["period_start"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1626162",
-      "1629656",
-      "1630178",
-      "1631133",
-      "1642348"
-    ],
+    "opponent_before": ["1626162", "1629656", "1630178", "1631133", "1642348"],
     "opponent_rows_after": 2,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1628449",
-      "1629014",
-      "1629674"
-    ],
+    "own_before": ["1627759", "1628401", "1628449", "1629014", "1629674"],
     "period": 2,
     "sub_rows": 4,
     "timeout_after": 0,
@@ -597,13 +469,8 @@
     "first_sequence": 158,
     "game_id": "0022500083",
     "last_sequence": 161,
-    "live_types": [
-      "turnover"
-    ],
-    "marker_types": [
-      "dead_ball_turnover",
-      "foul"
-    ],
+    "live_types": ["turnover"],
+    "marker_types": ["dead_ball_turnover", "foul"],
     "non_sub_between_celtics": [],
     "opponent_before": null,
     "opponent_rows_after": 0,
@@ -617,11 +484,7 @@
   {
     "celtics_rows": 6,
     "clock_ms": 536000,
-    "entries": [
-      "1630202",
-      "1627759",
-      "1630214"
-    ],
+    "entries": ["1630202", "1627759", "1630214"],
     "events": [
       {
         "description": "A. Simons 11' driving floating Jump Shot (5 PTS)",
@@ -690,38 +553,17 @@
         "type": "free_throw"
       }
     ],
-    "exits": [
-      "1628401",
-      "1629674",
-      "1628449"
-    ],
+    "exits": ["1628401", "1629674", "1628449"],
     "first_sequence": 163,
     "game_id": "0022500083",
     "last_sequence": 173,
-    "live_types": [
-      "field_goal"
-    ],
-    "marker_types": [
-      "foul",
-      "free_throw"
-    ],
+    "live_types": ["field_goal"],
+    "marker_types": ["foul", "free_throw"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1626162",
-      "1630178",
-      "1631133",
-      "1642845",
-      "203954"
-    ],
+    "opponent_before": ["1626162", "1630178", "1631133", "1642845", "203954"],
     "opponent_rows_after": 2,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1628401",
-      "1628449",
-      "1629014",
-      "1629674",
-      "1630573"
-    ],
+    "own_before": ["1628401", "1628449", "1629014", "1629674", "1630573"],
     "period": 2,
     "sub_rows": 8,
     "timeout_after": 0,
@@ -730,10 +572,7 @@
   {
     "celtics_rows": 4,
     "clock_ms": 415000,
-    "entries": [
-      "1631169",
-      "1630568"
-    ],
+    "entries": ["1631169", "1630568"],
     "events": [
       {
         "description": "X. Tillman shooting personal FOUL (3 PF) (Maxey 2 FT)",
@@ -796,37 +635,17 @@
         "type": "rebound"
       }
     ],
-    "exits": [
-      "1630214",
-      "1630573"
-    ],
+    "exits": ["1630214", "1630573"],
     "first_sequence": 189,
     "game_id": "0022500083",
     "last_sequence": 198,
-    "live_types": [
-      "rebound"
-    ],
-    "marker_types": [
-      "foul",
-      "free_throw"
-    ],
+    "live_types": ["rebound"],
+    "marker_types": ["foul", "free_throw"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1626162",
-      "1630178",
-      "1631230",
-      "1642845",
-      "203954"
-    ],
+    "opponent_before": ["1626162", "1630178", "1631230", "1642845", "203954"],
     "opponent_rows_after": 2,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1629014",
-      "1630202",
-      "1630214",
-      "1630573"
-    ],
+    "own_before": ["1627759", "1629014", "1630202", "1630214", "1630573"],
     "period": 2,
     "sub_rows": 6,
     "timeout_after": 0,
@@ -835,9 +654,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 391000,
-    "entries": [
-      "1628449"
-    ],
+    "entries": ["1628449"],
     "events": [
       {
         "description": "P. Pritchard shooting personal FOUL (1 PF) (Barlow 2 FT)",
@@ -870,34 +687,17 @@
         "type": "free_throw"
       }
     ],
-    "exits": [
-      "1627759"
-    ],
+    "exits": ["1627759"],
     "first_sequence": 201,
     "game_id": "0022500083",
     "last_sequence": 205,
     "live_types": [],
-    "marker_types": [
-      "foul",
-      "free_throw"
-    ],
+    "marker_types": ["foul", "free_throw"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1626162",
-      "1630178",
-      "1631230",
-      "1641737",
-      "1642845"
-    ],
+    "opponent_before": ["1626162", "1630178", "1631230", "1641737", "1642845"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1629014",
-      "1630202",
-      "1630568",
-      "1631169"
-    ],
+    "own_before": ["1627759", "1629014", "1630202", "1630568", "1631169"],
     "period": 2,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -906,9 +706,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 242000,
-    "entries": [
-      "1628401"
-    ],
+    "entries": ["1628401"],
     "events": [
       {
         "description": "P. Pritchard lost ball out-of-bounds TURNOVER (1 TO)",
@@ -941,35 +739,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1629014"
-    ],
+    "exits": ["1629014"],
     "first_sequence": 226,
     "game_id": "0022500083",
     "last_sequence": 230,
-    "live_types": [
-      "turnover"
-    ],
-    "marker_types": [
-      "dead_ball_turnover"
-    ],
+    "live_types": ["turnover"],
+    "marker_types": ["dead_ball_turnover"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1626162",
-      "1630178",
-      "1631230",
-      "1641737",
-      "1642845"
-    ],
+    "opponent_before": ["1626162", "1630178", "1631230", "1641737", "1642845"],
     "opponent_rows_after": 2,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1628449",
-      "1629014",
-      "1630202",
-      "1630568",
-      "1631169"
-    ],
+    "own_before": ["1628449", "1629014", "1630202", "1630568", "1631169"],
     "period": 2,
     "sub_rows": 4,
     "timeout_after": 0,
@@ -978,9 +758,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 183000,
-    "entries": [
-      "1627759"
-    ],
+    "entries": ["1627759"],
     "events": [
       {
         "description": "SUB out: L. Garza",
@@ -1007,31 +785,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1630568"
-    ],
+    "exits": ["1630568"],
     "first_sequence": 240,
     "game_id": "0022500083",
     "last_sequence": 243,
     "live_types": [],
     "marker_types": [],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629656",
-      "1630178",
-      "1631230",
-      "1641737",
-      "1642845"
-    ],
+    "opponent_before": ["1629656", "1630178", "1631230", "1641737", "1642845"],
     "opponent_rows_after": 2,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1628401",
-      "1628449",
-      "1630202",
-      "1630568",
-      "1631169"
-    ],
+    "own_before": ["1628401", "1628449", "1630202", "1630568", "1631169"],
     "period": 2,
     "sub_rows": 4,
     "timeout_after": 0,
@@ -1040,9 +804,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 106000,
-    "entries": [
-      "1629674"
-    ],
+    "entries": ["1629674"],
     "events": [
       {
         "description": "P. Pritchard traveling TURNOVER (2 TO)",
@@ -1069,36 +831,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1631169"
-    ],
+    "exits": ["1631169"],
     "first_sequence": 253,
     "game_id": "0022500083",
     "last_sequence": 256,
-    "live_types": [
-      "turnover"
-    ],
-    "marker_types": [
-      "dead_ball_turnover",
-      "timeout"
-    ],
+    "live_types": ["turnover"],
+    "marker_types": ["dead_ball_turnover", "timeout"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629656",
-      "1630178",
-      "1631230",
-      "1642845",
-      "203083"
-    ],
+    "opponent_before": ["1629656", "1630178", "1631230", "1642845", "203083"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1628449",
-      "1630202",
-      "1631169"
-    ],
+    "own_before": ["1627759", "1628401", "1628449", "1630202", "1631169"],
     "period": 2,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -1145,10 +888,7 @@
     "game_id": "0022500083",
     "last_sequence": 273,
     "live_types": [],
-    "marker_types": [
-      "foul",
-      "free_throw"
-    ],
+    "marker_types": ["foul", "free_throw"],
     "non_sub_between_celtics": [],
     "opponent_before": null,
     "opponent_rows_after": 0,
@@ -1162,9 +902,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 720000,
-    "entries": [
-      "1630573"
-    ],
+    "entries": ["1630573"],
     "events": [
       {
         "description": "SUB out: C. Boucher",
@@ -1197,33 +935,17 @@
         "type": "period_start"
       }
     ],
-    "exits": [
-      "1628449"
-    ],
+    "exits": ["1628449"],
     "first_sequence": 277,
     "game_id": "0022500083",
     "last_sequence": 281,
     "live_types": [],
-    "marker_types": [
-      "period_start"
-    ],
+    "marker_types": ["period_start"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1626162",
-      "1629656",
-      "1630178",
-      "1631230",
-      "1642845"
-    ],
+    "opponent_before": ["1626162", "1629656", "1630178", "1631230", "1642845"],
     "opponent_rows_after": 2,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1628449",
-      "1629674",
-      "1630202"
-    ],
+    "own_before": ["1627759", "1628401", "1628449", "1629674", "1630202"],
     "period": 3,
     "sub_rows": 4,
     "timeout_after": 0,
@@ -1232,9 +954,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 457000,
-    "entries": [
-      "1630214"
-    ],
+    "entries": ["1630214"],
     "events": [
       {
         "description": "PHI Timeout",
@@ -1255,33 +975,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1629674"
-    ],
+    "exits": ["1629674"],
     "first_sequence": 326,
     "game_id": "0022500083",
     "last_sequence": 328,
     "live_types": [],
-    "marker_types": [
-      "timeout"
-    ],
+    "marker_types": ["timeout"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1626162",
-      "1630178",
-      "1631230",
-      "1642845",
-      "203954"
-    ],
+    "opponent_before": ["1626162", "1630178", "1631230", "1642845", "203954"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1629674",
-      "1630202",
-      "1630573"
-    ],
+    "own_before": ["1627759", "1628401", "1629674", "1630202", "1630573"],
     "period": 3,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -1290,9 +994,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 381000,
-    "entries": [
-      "1629014"
-    ],
+    "entries": ["1629014"],
     "events": [
       {
         "description": "D. Barlow shooting personal FOUL (1 PF) (White 3 FT)",
@@ -1343,34 +1045,17 @@
         "type": "free_throw"
       }
     ],
-    "exits": [
-      "1630202"
-    ],
+    "exits": ["1630202"],
     "first_sequence": 336,
     "game_id": "0022500083",
     "last_sequence": 343,
     "live_types": [],
-    "marker_types": [
-      "foul",
-      "free_throw"
-    ],
+    "marker_types": ["foul", "free_throw"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1626162",
-      "1630178",
-      "1631230",
-      "1642845",
-      "203954"
-    ],
+    "opponent_before": ["1626162", "1630178", "1631230", "1642845", "203954"],
     "opponent_rows_after": 2,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1630202",
-      "1630214",
-      "1630573"
-    ],
+    "own_before": ["1627759", "1628401", "1630202", "1630214", "1630573"],
     "period": 3,
     "sub_rows": 4,
     "timeout_after": 0,
@@ -1379,9 +1064,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 352000,
-    "entries": [
-      "1630202"
-    ],
+    "entries": ["1630202"],
     "events": [
       {
         "description": "Q. Grimes shooting personal FOUL (3 PF) (White 2 FT)",
@@ -1414,34 +1097,17 @@
         "type": "free_throw"
       }
     ],
-    "exits": [
-      "1630573"
-    ],
+    "exits": ["1630573"],
     "first_sequence": 346,
     "game_id": "0022500083",
     "last_sequence": 350,
     "live_types": [],
-    "marker_types": [
-      "foul",
-      "free_throw"
-    ],
+    "marker_types": ["foul", "free_throw"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629656",
-      "1630178",
-      "1631230",
-      "1642845",
-      "203954"
-    ],
+    "opponent_before": ["1629656", "1630178", "1631230", "1642845", "203954"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1629014",
-      "1630214",
-      "1630573"
-    ],
+    "own_before": ["1627759", "1628401", "1629014", "1630214", "1630573"],
     "period": 3,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -1450,10 +1116,7 @@
   {
     "celtics_rows": 4,
     "clock_ms": 276000,
-    "entries": [
-      "1631169",
-      "1629674"
-    ],
+    "entries": ["1631169", "1629674"],
     "events": [
       {
         "description": "T. Maxey shooting personal FOUL (4 PF) (White 2 FT)",
@@ -1534,35 +1197,17 @@
         "type": "free_throw"
       }
     ],
-    "exits": [
-      "1627759",
-      "1630214"
-    ],
+    "exits": ["1627759", "1630214"],
     "first_sequence": 362,
     "game_id": "0022500083",
     "last_sequence": 374,
     "live_types": [],
-    "marker_types": [
-      "foul",
-      "free_throw"
-    ],
+    "marker_types": ["foul", "free_throw"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629656",
-      "1630178",
-      "1631230",
-      "1642845",
-      "203954"
-    ],
+    "opponent_before": ["1629656", "1630178", "1631230", "1642845", "203954"],
     "opponent_rows_after": 6,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1629014",
-      "1630202",
-      "1630214"
-    ],
+    "own_before": ["1627759", "1628401", "1629014", "1630202", "1630214"],
     "period": 3,
     "sub_rows": 10,
     "timeout_after": 0,
@@ -1571,9 +1216,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 242000,
-    "entries": [
-      "1630573"
-    ],
+    "entries": ["1630573"],
     "events": [
       {
         "description": "MISS D. White 12' Jump Shot",
@@ -1600,34 +1243,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1628401"
-    ],
+    "exits": ["1628401"],
     "first_sequence": 376,
     "game_id": "0022500083",
     "last_sequence": 379,
-    "live_types": [
-      "field_goal",
-      "rebound"
-    ],
+    "live_types": ["field_goal", "rebound"],
     "marker_types": [],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1626162",
-      "1629656",
-      "1631133",
-      "1641737",
-      "1642845"
-    ],
+    "opponent_before": ["1626162", "1629656", "1631133", "1641737", "1642845"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1628401",
-      "1629014",
-      "1629674",
-      "1630202",
-      "1631169"
-    ],
+    "own_before": ["1628401", "1629014", "1629674", "1630202", "1631169"],
     "period": 3,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -1636,9 +1262,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 151000,
-    "entries": [
-      "1628449"
-    ],
+    "entries": ["1628449"],
     "events": [
       {
         "description": "TEAM offensive REBOUND",
@@ -1665,35 +1289,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1630573"
-    ],
+    "exits": ["1630573"],
     "first_sequence": 394,
     "game_id": "0022500083",
     "last_sequence": 397,
-    "live_types": [
-      "rebound"
-    ],
-    "marker_types": [
-      "foul"
-    ],
+    "live_types": ["rebound"],
+    "marker_types": ["foul"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1626162",
-      "1629656",
-      "1631133",
-      "1641737",
-      "1642845"
-    ],
+    "opponent_before": ["1626162", "1629656", "1631133", "1641737", "1642845"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1629014",
-      "1629674",
-      "1630202",
-      "1630573",
-      "1631169"
-    ],
+    "own_before": ["1629014", "1629674", "1630202", "1630573", "1631169"],
     "period": 3,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -1751,13 +1357,8 @@
     "first_sequence": 417,
     "game_id": "0022500083",
     "last_sequence": 423,
-    "live_types": [
-      "rebound"
-    ],
-    "marker_types": [
-      "foul",
-      "free_throw"
-    ],
+    "live_types": ["rebound"],
+    "marker_types": ["foul", "free_throw"],
     "non_sub_between_celtics": [],
     "opponent_before": null,
     "opponent_rows_after": 0,
@@ -1771,11 +1372,7 @@
   {
     "celtics_rows": 6,
     "clock_ms": 720000,
-    "entries": [
-      "1628401",
-      "1627759",
-      "1630214"
-    ],
+    "entries": ["1628401", "1627759", "1630214"],
     "events": [
       {
         "description": "SUB out: J. Minott",
@@ -1832,35 +1429,17 @@
         "type": "period_start"
       }
     ],
-    "exits": [
-      "1631169",
-      "1630202",
-      "1629674"
-    ],
+    "exits": ["1631169", "1630202", "1629674"],
     "first_sequence": 428,
     "game_id": "0022500083",
     "last_sequence": 436,
     "live_types": [],
-    "marker_types": [
-      "period_start"
-    ],
+    "marker_types": ["period_start"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1626162",
-      "1629656",
-      "1630178",
-      "1631133",
-      "1642845"
-    ],
+    "opponent_before": ["1626162", "1629656", "1630178", "1631133", "1642845"],
     "opponent_rows_after": 2,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1628449",
-      "1629014",
-      "1629674",
-      "1630202",
-      "1631169"
-    ],
+    "own_before": ["1628449", "1629014", "1629674", "1630202", "1631169"],
     "period": 4,
     "sub_rows": 8,
     "timeout_after": 0,
@@ -1869,9 +1448,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 690000,
-    "entries": [
-      "1630573"
-    ],
+    "entries": ["1630573"],
     "events": [
       {
         "description": "J. Brown personal FOUL (2 PF)",
@@ -1892,33 +1469,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1628449"
-    ],
+    "exits": ["1628449"],
     "first_sequence": 439,
     "game_id": "0022500083",
     "last_sequence": 441,
     "live_types": [],
-    "marker_types": [
-      "foul"
-    ],
+    "marker_types": ["foul"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1626162",
-      "1629656",
-      "1630178",
-      "1631133",
-      "203954"
-    ],
+    "opponent_before": ["1626162", "1629656", "1630178", "1631133", "203954"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1628449",
-      "1629014",
-      "1630214"
-    ],
+    "own_before": ["1627759", "1628401", "1628449", "1629014", "1630214"],
     "period": 4,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -1927,9 +1488,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 558000,
-    "entries": [
-      "1629674"
-    ],
+    "entries": ["1629674"],
     "events": [
       {
         "description": "A. Simons driving DUNK (13 PTS)",
@@ -1980,35 +1539,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1630214"
-    ],
+    "exits": ["1630214"],
     "first_sequence": 455,
     "game_id": "0022500083",
     "last_sequence": 462,
-    "live_types": [
-      "field_goal"
-    ],
-    "marker_types": [
-      "timeout"
-    ],
+    "live_types": ["field_goal"],
+    "marker_types": ["timeout"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1626162",
-      "1629656",
-      "1630178",
-      "1631133",
-      "203954"
-    ],
+    "opponent_before": ["1626162", "1629656", "1630178", "1631133", "203954"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 4,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1629014",
-      "1630214",
-      "1630573"
-    ],
+    "own_before": ["1627759", "1628401", "1629014", "1630214", "1630573"],
     "period": 4,
     "sub_rows": 6,
     "timeout_after": 0,
@@ -2017,9 +1558,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 476000,
-    "entries": [
-      "1630202"
-    ],
+    "entries": ["1630202"],
     "events": [
       {
         "description": "V. Edgecombe running Layup (30 PTS)",
@@ -2046,35 +1585,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1630573"
-    ],
+    "exits": ["1630573"],
     "first_sequence": 476,
     "game_id": "0022500083",
     "last_sequence": 479,
-    "live_types": [
-      "field_goal"
-    ],
-    "marker_types": [
-      "timeout"
-    ],
+    "live_types": ["field_goal"],
+    "marker_types": ["timeout"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629656",
-      "1630178",
-      "1631133",
-      "1631230",
-      "1642845"
-    ],
+    "opponent_before": ["1629656", "1630178", "1631133", "1631230", "1642845"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1629014",
-      "1629674",
-      "1630573"
-    ],
+    "own_before": ["1627759", "1628401", "1629014", "1629674", "1630573"],
     "period": 4,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -2108,12 +1629,8 @@
     "first_sequence": 507,
     "game_id": "0022500083",
     "last_sequence": 509,
-    "live_types": [
-      "turnover"
-    ],
-    "marker_types": [
-      "dead_ball_turnover"
-    ],
+    "live_types": ["turnover"],
+    "marker_types": ["dead_ball_turnover"],
     "non_sub_between_celtics": [],
     "opponent_before": null,
     "opponent_rows_after": 0,
@@ -2127,10 +1644,7 @@
   {
     "celtics_rows": 4,
     "clock_ms": 102000,
-    "entries": [
-      "1630214",
-      "1630573"
-    ],
+    "entries": ["1630214", "1630573"],
     "events": [
       {
         "description": "N. Queta shooting personal FOUL (6 PF) (Maxey 2 FT)",
@@ -2175,35 +1689,17 @@
         "type": "free_throw"
       }
     ],
-    "exits": [
-      "1629014",
-      "1629674"
-    ],
+    "exits": ["1629014", "1629674"],
     "first_sequence": 529,
     "game_id": "0022500083",
     "last_sequence": 535,
     "live_types": [],
-    "marker_types": [
-      "foul",
-      "free_throw"
-    ],
+    "marker_types": ["foul", "free_throw"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1626162",
-      "1629656",
-      "1630178",
-      "1631230",
-      "1642845"
-    ],
+    "opponent_before": ["1626162", "1629656", "1630178", "1631230", "1642845"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1629014",
-      "1629674",
-      "1630202"
-    ],
+    "own_before": ["1627759", "1628401", "1629014", "1629674", "1630202"],
     "period": 4,
     "sub_rows": 4,
     "timeout_after": 0,
@@ -2212,9 +1708,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 55800,
-    "entries": [
-      "1629014"
-    ],
+    "entries": ["1629014"],
     "events": [
       {
         "description": "X. Tillman shooting personal FOUL (4 PF) (Grimes 2 FT)",
@@ -2253,36 +1747,17 @@
         "type": "free_throw"
       }
     ],
-    "exits": [
-      "1630573"
-    ],
+    "exits": ["1630573"],
     "first_sequence": 541,
     "game_id": "0022500083",
     "last_sequence": 546,
-    "live_types": [
-      "rebound"
-    ],
-    "marker_types": [
-      "foul",
-      "free_throw"
-    ],
+    "live_types": ["rebound"],
+    "marker_types": ["foul", "free_throw"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1626162",
-      "1629656",
-      "1630178",
-      "1631230",
-      "1642845"
-    ],
+    "opponent_before": ["1626162", "1629656", "1630178", "1631230", "1642845"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1630202",
-      "1630214",
-      "1630573"
-    ],
+    "own_before": ["1627759", "1628401", "1630202", "1630214", "1630573"],
     "period": 4,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -2291,9 +1766,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 14100,
-    "entries": [
-      "1630573"
-    ],
+    "entries": ["1630573"],
     "events": [
       {
         "description": "A. Simons take personal FOUL (2 PF) (Edgecombe 2 FT)",
@@ -2326,34 +1799,17 @@
         "type": "free_throw"
       }
     ],
-    "exits": [
-      "1630214"
-    ],
+    "exits": ["1630214"],
     "first_sequence": 561,
     "game_id": "0022500083",
     "last_sequence": 565,
     "live_types": [],
-    "marker_types": [
-      "foul",
-      "free_throw"
-    ],
+    "marker_types": ["foul", "free_throw"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1626162",
-      "1629656",
-      "1630178",
-      "1631230",
-      "1642845"
-    ],
+    "opponent_before": ["1626162", "1629656", "1630178", "1631230", "1642845"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1629014",
-      "1630202",
-      "1630214"
-    ],
+    "own_before": ["1627759", "1628401", "1629014", "1630202", "1630214"],
     "period": 4,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -2362,9 +1818,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 9100,
-    "entries": [
-      "1631169"
-    ],
+    "entries": ["1631169"],
     "events": [
       {
         "description": "P. Pritchard driving Layup (16 PTS)",
@@ -2391,35 +1845,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1630573"
-    ],
+    "exits": ["1630573"],
     "first_sequence": 566,
     "game_id": "0022500083",
     "last_sequence": 569,
-    "live_types": [
-      "field_goal"
-    ],
-    "marker_types": [
-      "timeout"
-    ],
+    "live_types": ["field_goal"],
+    "marker_types": ["timeout"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1626162",
-      "1629656",
-      "1630178",
-      "1631230",
-      "1642845"
-    ],
+    "opponent_before": ["1626162", "1629656", "1630178", "1631230", "1642845"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1629014",
-      "1630202",
-      "1630573"
-    ],
+    "own_before": ["1627759", "1628401", "1629014", "1630202", "1630573"],
     "period": 4,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -2428,9 +1864,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 8500,
-    "entries": [
-      "1630214"
-    ],
+    "entries": ["1630214"],
     "events": [
       {
         "description": "J. Minott take personal FOUL (4 PF) (Edgecombe 2 FT)",
@@ -2469,36 +1903,17 @@
         "type": "free_throw"
       }
     ],
-    "exits": [
-      "1629014"
-    ],
+    "exits": ["1629014"],
     "first_sequence": 570,
     "game_id": "0022500083",
     "last_sequence": 575,
-    "live_types": [
-      "rebound"
-    ],
-    "marker_types": [
-      "foul",
-      "free_throw"
-    ],
+    "live_types": ["rebound"],
+    "marker_types": ["foul", "free_throw"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1626162",
-      "1629656",
-      "1630178",
-      "1631230",
-      "1642845"
-    ],
+    "opponent_before": ["1626162", "1629656", "1630178", "1631230", "1642845"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1629014",
-      "1630202",
-      "1631169"
-    ],
+    "own_before": ["1627759", "1628401", "1629014", "1630202", "1631169"],
     "period": 4,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -2507,9 +1922,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 7800,
-    "entries": [
-      "1630573"
-    ],
+    "entries": ["1630573"],
     "events": [
       {
         "description": "J. Brown REBOUND (Off:0 Def:6)",
@@ -2536,35 +1949,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1630214"
-    ],
+    "exits": ["1630214"],
     "first_sequence": 576,
     "game_id": "0022500083",
     "last_sequence": 579,
-    "live_types": [
-      "rebound"
-    ],
-    "marker_types": [
-      "timeout"
-    ],
+    "live_types": ["rebound"],
+    "marker_types": ["timeout"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1626162",
-      "1629656",
-      "1630178",
-      "1631230",
-      "1642845"
-    ],
+    "opponent_before": ["1626162", "1629656", "1630178", "1631230", "1642845"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1630202",
-      "1630214",
-      "1631169"
-    ],
+    "own_before": ["1627759", "1628401", "1630202", "1630214", "1631169"],
     "period": 4,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -2573,10 +1968,7 @@
   {
     "celtics_rows": 4,
     "clock_ms": 600,
-    "entries": [
-      "1629014",
-      "1629674"
-    ],
+    "entries": ["1629014", "1629674"],
     "events": [
       {
         "description": "J. Nurki\u0107 REBOUND (Off:4 Def:7)",
@@ -2693,45 +2085,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1629674",
-      "1629014"
-    ],
+    "exits": ["1629674", "1629014"],
     "first_sequence": 606,
     "game_id": "0022500158",
     "last_sequence": 624,
-    "live_types": [
-      "field_goal",
-      "rebound",
-      "turnover"
-    ],
-    "marker_types": [
-      "dead_ball_turnover",
-      "foul",
-      "timeout"
-    ],
-    "non_sub_between_celtics": [
-      "foul",
-      "turnover",
-      "timeout",
-      "timeout"
-    ],
-    "opponent_before": [
-      "1628374",
-      "1629004",
-      "1641718",
-      "1642271",
-      "203994"
-    ],
+    "live_types": ["field_goal", "rebound", "turnover"],
+    "marker_types": ["dead_ball_turnover", "foul", "timeout"],
+    "non_sub_between_celtics": ["foul", "turnover", "timeout", "timeout"],
+    "opponent_before": ["1628374", "1629004", "1641718", "1642271", "203994"],
     "opponent_rows_after": 8,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1629674",
-      "1630202",
-      "1630573"
-    ],
+    "own_before": ["1627759", "1628401", "1629674", "1630202", "1630573"],
     "period": 4,
     "sub_rows": 12,
     "timeout_after": 2,
@@ -2740,11 +2104,7 @@
   {
     "celtics_rows": 6,
     "clock_ms": 328000,
-    "entries": [
-      "1630568",
-      "1641775",
-      "1627759"
-    ],
+    "entries": ["1630568", "1641775", "1627759"],
     "events": [
       {
         "description": "D. Bane shooting personal FOUL (3 PF) (White 2 FT)",
@@ -2813,36 +2173,17 @@
         "type": "free_throw"
       }
     ],
-    "exits": [
-      "1627759",
-      "1629674",
-      "1630573"
-    ],
+    "exits": ["1627759", "1629674", "1630573"],
     "first_sequence": 358,
     "game_id": "0022500193",
     "last_sequence": 368,
     "live_types": [],
-    "marker_types": [
-      "foul",
-      "free_throw"
-    ],
+    "marker_types": ["foul", "free_throw"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1628976",
-      "1630217",
-      "1631094",
-      "1641710",
-      "1641783"
-    ],
+    "opponent_before": ["1628976", "1630217", "1631094", "1641710", "1641783"],
     "opponent_rows_after": 2,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1629014",
-      "1629674",
-      "1630573"
-    ],
+    "own_before": ["1627759", "1628401", "1629014", "1629674", "1630573"],
     "period": 3,
     "sub_rows": 8,
     "timeout_after": 0,
@@ -2851,10 +2192,7 @@
   {
     "celtics_rows": 4,
     "clock_ms": 354000,
-    "entries": [
-      "1642864",
-      "1641775"
-    ],
+    "entries": ["1642864", "1641775"],
     "events": [
       {
         "description": "G. Jackson shooting personal FOUL (1 PF) (Pritchard 2 FT)",
@@ -2917,38 +2255,17 @@
         "type": "free_throw"
       }
     ],
-    "exits": [
-      "1629014",
-      "1631248"
-    ],
+    "exits": ["1629014", "1631248"],
     "first_sequence": 518,
     "game_id": "0022500216",
     "last_sequence": 527,
     "live_types": [],
-    "marker_types": [
-      "foul",
-      "free_throw",
-      "timeout"
-    ],
-    "non_sub_between_celtics": [
-      "free_throw"
-    ],
-    "opponent_before": [
-      "1641713",
-      "1641765",
-      "1641790",
-      "1642285",
-      "1642907"
-    ],
+    "marker_types": ["foul", "free_throw", "timeout"],
+    "non_sub_between_celtics": ["free_throw"],
+    "opponent_before": ["1641713", "1641765", "1641790", "1642285", "1642907"],
     "opponent_rows_after": 2,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1628449",
-      "1629014",
-      "1630202",
-      "1631169",
-      "1631248"
-    ],
+    "own_before": ["1628449", "1629014", "1630202", "1631169", "1631248"],
     "period": 4,
     "sub_rows": 6,
     "timeout_after": 0,
@@ -2957,12 +2274,7 @@
   {
     "celtics_rows": 8,
     "clock_ms": 9100,
-    "entries": [
-      "1642873",
-      "1629014",
-      "1630202",
-      "1630573"
-    ],
+    "entries": ["1642873", "1629014", "1630202", "1630573"],
     "events": [
       {
         "description": "B. Scheierman take personal FOUL (6 PF) (Cunningham 2 FT)",
@@ -3067,42 +2379,17 @@
         "type": "timeout"
       }
     ],
-    "exits": [
-      "1631248",
-      "1631169",
-      "1641775",
-      "1642873"
-    ],
+    "exits": ["1631248", "1631169", "1641775", "1642873"],
     "first_sequence": 611,
     "game_id": "0022500060",
     "last_sequence": 627,
     "live_types": [],
-    "marker_types": [
-      "foul",
-      "free_throw",
-      "timeout"
-    ],
-    "non_sub_between_celtics": [
-      "free_throw",
-      "free_throw",
-      "timeout"
-    ],
-    "opponent_before": [
-      "1627747",
-      "1629130",
-      "1630595",
-      "1631105",
-      "202699"
-    ],
+    "marker_types": ["foul", "free_throw", "timeout"],
+    "non_sub_between_celtics": ["free_throw", "free_throw", "timeout"],
+    "opponent_before": ["1627747", "1629130", "1630595", "1631105", "202699"],
     "opponent_rows_after": 4,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1631169",
-      "1631248",
-      "1641775"
-    ],
+    "own_before": ["1627759", "1628401", "1631169", "1631248", "1641775"],
     "period": 4,
     "sub_rows": 12,
     "timeout_after": 2,
@@ -3111,10 +2398,7 @@
   {
     "celtics_rows": 4,
     "clock_ms": 5900,
-    "entries": [
-      "1630214",
-      "1631248"
-    ],
+    "entries": ["1630214", "1631248"],
     "events": [
       {
         "description": "D. Mitchell personal FOUL (4 PF) (Pritchard 2 FT)",
@@ -3177,39 +2461,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1629014",
-      "1630202"
-    ],
+    "exits": ["1629014", "1630202"],
     "first_sequence": 551,
     "game_id": "0022500302",
     "last_sequence": 560,
     "live_types": [],
-    "marker_types": [
-      "foul",
-      "free_throw",
-      "timeout"
-    ],
-    "non_sub_between_celtics": [
-      "free_throw",
-      "timeout"
-    ],
-    "opponent_before": [
-      "1628378",
-      "1629636",
-      "1630596",
-      "1641772",
-      "1642281"
-    ],
+    "marker_types": ["foul", "free_throw", "timeout"],
+    "non_sub_between_celtics": ["free_throw", "timeout"],
+    "opponent_before": ["1628378", "1629636", "1630596", "1641772", "1642281"],
     "opponent_rows_after": 2,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1629014",
-      "1630202",
-      "1630573",
-      "1641775"
-    ],
+    "own_before": ["1627759", "1629014", "1630202", "1630573", "1641775"],
     "period": 4,
     "sub_rows": 6,
     "timeout_after": 1,
@@ -3218,12 +2480,7 @@
   {
     "celtics_rows": 8,
     "clock_ms": 12800,
-    "entries": [
-      "1629674",
-      "1629014",
-      "1630202",
-      "1630573"
-    ],
+    "entries": ["1629674", "1629014", "1630202", "1630573"],
     "events": [
       {
         "description": "SUB out: S. Hauser",
@@ -3286,41 +2543,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1630573",
-      "1631169",
-      "1641775",
-      "1629674"
-    ],
+    "exits": ["1630573", "1631169", "1641775", "1629674"],
     "first_sequence": 495,
     "game_id": "0022500320",
     "last_sequence": 504,
-    "live_types": [
-      "jump_ball"
-    ],
-    "marker_types": [
-      "timeout"
-    ],
-    "non_sub_between_celtics": [
-      "jump_ball",
-      "timeout"
-    ],
-    "opponent_before": [
-      "1626157",
-      "1628404",
-      "1628969",
-      "1628973",
-      "1630540"
-    ],
+    "live_types": ["jump_ball"],
+    "marker_types": ["timeout"],
+    "non_sub_between_celtics": ["jump_ball", "timeout"],
+    "opponent_before": ["1626157", "1628404", "1628969", "1628973", "1630540"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1630573",
-      "1631169",
-      "1641775"
-    ],
+    "own_before": ["1627759", "1628401", "1630573", "1631169", "1641775"],
     "period": 4,
     "sub_rows": 8,
     "timeout_after": 1,
@@ -3384,14 +2617,8 @@
     "first_sequence": 40,
     "game_id": "0022500338",
     "last_sequence": 47,
-    "live_types": [
-      "field_goal"
-    ],
-    "marker_types": [
-      "foul",
-      "free_throw",
-      "timeout"
-    ],
+    "live_types": ["field_goal"],
+    "marker_types": ["foul", "free_throw", "timeout"],
     "non_sub_between_celtics": [],
     "opponent_before": null,
     "opponent_rows_after": 0,
@@ -3405,9 +2632,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 343000,
-    "entries": [
-      "1629014"
-    ],
+    "entries": ["1629014"],
     "events": [
       {
         "description": "A. Thiero personal FOUL (1 PF)",
@@ -3428,33 +2653,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1630202"
-    ],
+    "exits": ["1630202"],
     "first_sequence": 57,
     "game_id": "0022500338",
     "last_sequence": 59,
     "live_types": [],
-    "marker_types": [
-      "foul"
-    ],
+    "marker_types": ["foul"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629028",
-      "1629060",
-      "1630559",
-      "1641733",
-      "1642876"
-    ],
+    "opponent_before": ["1629028", "1629060", "1630559", "1641733", "1642876"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1629674",
-      "1630202",
-      "1641775"
-    ],
+    "own_before": ["1627759", "1628401", "1629674", "1630202", "1641775"],
     "period": 1,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -3463,10 +2672,7 @@
   {
     "celtics_rows": 4,
     "clock_ms": 185000,
-    "entries": [
-      "1630573",
-      "1631169"
-    ],
+    "entries": ["1630573", "1631169"],
     "events": [
       {
         "description": "J. Brown 8' pullup bank Jump Shot (4 PTS)",
@@ -3541,38 +2747,17 @@
         "type": "rebound"
       }
     ],
-    "exits": [
-      "1641775",
-      "1629674"
-    ],
+    "exits": ["1641775", "1629674"],
     "first_sequence": 82,
     "game_id": "0022500338",
     "last_sequence": 93,
-    "live_types": [
-      "field_goal",
-      "rebound"
-    ],
-    "marker_types": [
-      "foul",
-      "free_throw"
-    ],
+    "live_types": ["field_goal", "rebound"],
+    "marker_types": ["foul", "free_throw"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629028",
-      "1629060",
-      "1630559",
-      "1641733",
-      "1642876"
-    ],
+    "opponent_before": ["1629028", "1629060", "1630559", "1641733", "1642876"],
     "opponent_rows_after": 4,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1629014",
-      "1629674",
-      "1641775"
-    ],
+    "own_before": ["1627759", "1628401", "1629014", "1629674", "1641775"],
     "period": 1,
     "sub_rows": 8,
     "timeout_after": 0,
@@ -3581,9 +2766,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 119000,
-    "entries": [
-      "1630202"
-    ],
+    "entries": ["1630202"],
     "events": [
       {
         "description": "J. Brown bad pass out-of-bounds TURNOVER (1 TO)",
@@ -3628,35 +2811,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1628401"
-    ],
+    "exits": ["1628401"],
     "first_sequence": 100,
     "game_id": "0022500338",
     "last_sequence": 106,
-    "live_types": [
-      "turnover"
-    ],
-    "marker_types": [
-      "dead_ball_turnover"
-    ],
+    "live_types": ["turnover"],
+    "marker_types": ["dead_ball_turnover"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629060",
-      "1629216",
-      "1629637",
-      "1641733",
-      "1642876"
-    ],
+    "opponent_before": ["1629060", "1629216", "1629637", "1641733", "1642876"],
     "opponent_rows_after": 4,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1629014",
-      "1630573",
-      "1631169"
-    ],
+    "own_before": ["1627759", "1628401", "1629014", "1630573", "1631169"],
     "period": 1,
     "sub_rows": 6,
     "timeout_after": 0,
@@ -3665,9 +2830,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 720000,
-    "entries": [
-      "1631248"
-    ],
+    "entries": ["1631248"],
     "events": [
       {
         "description": "SUB out: J. Brown",
@@ -3700,33 +2863,17 @@
         "type": "period_start"
       }
     ],
-    "exits": [
-      "1627759"
-    ],
+    "exits": ["1627759"],
     "first_sequence": 129,
     "game_id": "0022500338",
     "last_sequence": 133,
     "live_types": [],
-    "marker_types": [
-      "period_start"
-    ],
+    "marker_types": ["period_start"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629216",
-      "1629637",
-      "1631222",
-      "1641733",
-      "1642261"
-    ],
+    "opponent_before": ["1629216", "1629637", "1631222", "1641733", "1642261"],
     "opponent_rows_after": 2,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1629014",
-      "1630202",
-      "1630573",
-      "1631169"
-    ],
+    "own_before": ["1627759", "1629014", "1630202", "1630573", "1631169"],
     "period": 2,
     "sub_rows": 4,
     "timeout_after": 0,
@@ -3735,9 +2882,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 604000,
-    "entries": [
-      "1629674"
-    ],
+    "entries": ["1629674"],
     "events": [
       {
         "description": "LAL Timeout",
@@ -3782,33 +2927,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1631248"
-    ],
+    "exits": ["1631248"],
     "first_sequence": 148,
     "game_id": "0022500338",
     "last_sequence": 154,
     "live_types": [],
-    "marker_types": [
-      "timeout"
-    ],
+    "marker_types": ["timeout"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629216",
-      "1629637",
-      "1630559",
-      "1631222",
-      "1642261"
-    ],
+    "opponent_before": ["1629216", "1629637", "1630559", "1631222", "1642261"],
     "opponent_rows_after": 4,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1629014",
-      "1630202",
-      "1630573",
-      "1631169",
-      "1631248"
-    ],
+    "own_before": ["1629014", "1630202", "1630573", "1631169", "1631248"],
     "period": 2,
     "sub_rows": 6,
     "timeout_after": 0,
@@ -3817,9 +2946,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 513000,
-    "entries": [
-      "1641775"
-    ],
+    "entries": ["1641775"],
     "events": [
       {
         "description": "P. Pritchard shooting personal FOUL (1 PF) (Knecht 2 FT)",
@@ -3864,34 +2991,17 @@
         "type": "free_throw"
       }
     ],
-    "exits": [
-      "1631169"
-    ],
+    "exits": ["1631169"],
     "first_sequence": 162,
     "game_id": "0022500338",
     "last_sequence": 168,
     "live_types": [],
-    "marker_types": [
-      "foul",
-      "free_throw"
-    ],
+    "marker_types": ["foul", "free_throw"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1628467",
-      "1629028",
-      "1630559",
-      "1631222",
-      "1642261"
-    ],
+    "opponent_before": ["1628467", "1629028", "1630559", "1631222", "1642261"],
     "opponent_rows_after": 2,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1629014",
-      "1629674",
-      "1630202",
-      "1630573",
-      "1631169"
-    ],
+    "own_before": ["1629014", "1629674", "1630202", "1630573", "1631169"],
     "period": 2,
     "sub_rows": 4,
     "timeout_after": 0,
@@ -3900,9 +3010,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 407000,
-    "entries": [
-      "1627759"
-    ],
+    "entries": ["1627759"],
     "events": [
       {
         "description": "J. Walsh personal FOUL (1 PF)",
@@ -3947,33 +3055,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1629014"
-    ],
+    "exits": ["1629014"],
     "first_sequence": 180,
     "game_id": "0022500338",
     "last_sequence": 186,
     "live_types": [],
-    "marker_types": [
-      "foul"
-    ],
+    "marker_types": ["foul"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1628467",
-      "1629028",
-      "1629060",
-      "1630559",
-      "1642261"
-    ],
+    "opponent_before": ["1628467", "1629028", "1629060", "1630559", "1642261"],
     "opponent_rows_after": 4,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1629014",
-      "1629674",
-      "1630202",
-      "1630573",
-      "1641775"
-    ],
+    "own_before": ["1629014", "1629674", "1630202", "1630573", "1641775"],
     "period": 2,
     "sub_rows": 6,
     "timeout_after": 0,
@@ -3982,9 +3074,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 352000,
-    "entries": [
-      "1628401"
-    ],
+    "entries": ["1628401"],
     "events": [
       {
         "description": "J. Walsh personal FOUL (2 PF) (Reaves 2 FT)",
@@ -4017,34 +3107,17 @@
         "type": "free_throw"
       }
     ],
-    "exits": [
-      "1630202"
-    ],
+    "exits": ["1630202"],
     "first_sequence": 198,
     "game_id": "0022500338",
     "last_sequence": 202,
     "live_types": [],
-    "marker_types": [
-      "foul",
-      "free_throw"
-    ],
+    "marker_types": ["foul", "free_throw"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629028",
-      "1629060",
-      "1629216",
-      "1630559",
-      "1642876"
-    ],
+    "opponent_before": ["1629028", "1629060", "1629216", "1630559", "1642876"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1629674",
-      "1630202",
-      "1630573",
-      "1641775"
-    ],
+    "own_before": ["1627759", "1629674", "1630202", "1630573", "1641775"],
     "period": 2,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -4053,9 +3126,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 309000,
-    "entries": [
-      "1631248"
-    ],
+    "entries": ["1631248"],
     "events": [
       {
         "description": "BOS Timeout",
@@ -4088,33 +3159,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1641775"
-    ],
+    "exits": ["1641775"],
     "first_sequence": 207,
     "game_id": "0022500338",
     "last_sequence": 211,
     "live_types": [],
-    "marker_types": [
-      "timeout"
-    ],
+    "marker_types": ["timeout"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629028",
-      "1629060",
-      "1629216",
-      "1630559",
-      "1642876"
-    ],
+    "opponent_before": ["1629028", "1629060", "1629216", "1630559", "1642876"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 2,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1629674",
-      "1630573",
-      "1641775"
-    ],
+    "own_before": ["1627759", "1628401", "1629674", "1630573", "1641775"],
     "period": 2,
     "sub_rows": 4,
     "timeout_after": 0,
@@ -4123,11 +3178,7 @@
   {
     "celtics_rows": 6,
     "clock_ms": 136000,
-    "entries": [
-      "1631169",
-      "1630202",
-      "1641775"
-    ],
+    "entries": ["1631169", "1630202", "1641775"],
     "events": [
       {
         "description": "D. White personal FOUL (1 PF) (Vincent 2 FT)",
@@ -4208,36 +3259,17 @@
         "type": "free_throw"
       }
     ],
-    "exits": [
-      "1630573",
-      "1629674",
-      "1631248"
-    ],
+    "exits": ["1630573", "1629674", "1631248"],
     "first_sequence": 234,
     "game_id": "0022500338",
     "last_sequence": 246,
     "live_types": [],
-    "marker_types": [
-      "foul",
-      "free_throw"
-    ],
+    "marker_types": ["foul", "free_throw"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629028",
-      "1629060",
-      "1629216",
-      "1641733",
-      "1642876"
-    ],
+    "opponent_before": ["1629028", "1629060", "1629216", "1641733", "1642876"],
     "opponent_rows_after": 4,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1629674",
-      "1630573",
-      "1631248"
-    ],
+    "own_before": ["1627759", "1628401", "1629674", "1630573", "1631248"],
     "period": 2,
     "sub_rows": 10,
     "timeout_after": 0,
@@ -4246,9 +3278,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 100000,
-    "entries": [
-      "1631248"
-    ],
+    "entries": ["1631248"],
     "events": [
       {
         "description": "J. Walsh shooting personal FOUL (3 PF) (Reaves 2 FT)",
@@ -4287,36 +3317,17 @@
         "type": "free_throw"
       }
     ],
-    "exits": [
-      "1641775"
-    ],
+    "exits": ["1641775"],
     "first_sequence": 248,
     "game_id": "0022500338",
     "last_sequence": 253,
-    "live_types": [
-      "rebound"
-    ],
-    "marker_types": [
-      "foul",
-      "free_throw"
-    ],
+    "live_types": ["rebound"],
+    "marker_types": ["foul", "free_throw"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629060",
-      "1629216",
-      "1629637",
-      "1630559",
-      "1642876"
-    ],
+    "opponent_before": ["1629060", "1629216", "1629637", "1630559", "1642876"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1630202",
-      "1631169",
-      "1641775"
-    ],
+    "own_before": ["1627759", "1628401", "1630202", "1631169", "1641775"],
     "period": 2,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -4325,10 +3336,7 @@
   {
     "celtics_rows": 4,
     "clock_ms": 720000,
-    "entries": [
-      "1641775",
-      "1629674"
-    ],
+    "entries": ["1641775", "1629674"],
     "events": [
       {
         "description": "SUB out: J. Minott",
@@ -4385,34 +3393,17 @@
         "type": "period_start"
       }
     ],
-    "exits": [
-      "1631169",
-      "1631248"
-    ],
+    "exits": ["1631169", "1631248"],
     "first_sequence": 274,
     "game_id": "0022500338",
     "last_sequence": 282,
     "live_types": [],
-    "marker_types": [
-      "period_start"
-    ],
+    "marker_types": ["period_start"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629060",
-      "1629216",
-      "1629637",
-      "1630559",
-      "1642876"
-    ],
+    "opponent_before": ["1629060", "1629216", "1629637", "1630559", "1642876"],
     "opponent_rows_after": 4,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1630202",
-      "1631169",
-      "1631248"
-    ],
+    "own_before": ["1627759", "1628401", "1630202", "1631169", "1631248"],
     "period": 3,
     "sub_rows": 8,
     "timeout_after": 0,
@@ -4421,9 +3412,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 498000,
-    "entries": [
-      "1642864"
-    ],
+    "entries": ["1642864"],
     "events": [
       {
         "description": "J. Walsh personal FOUL (4 PF)",
@@ -4444,33 +3433,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1641775"
-    ],
+    "exits": ["1641775"],
     "first_sequence": 306,
     "game_id": "0022500338",
     "last_sequence": 308,
     "live_types": [],
-    "marker_types": [
-      "foul"
-    ],
+    "marker_types": ["foul"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629028",
-      "1629060",
-      "1629216",
-      "1630559",
-      "1631222"
-    ],
+    "opponent_before": ["1629028", "1629060", "1629216", "1630559", "1631222"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1629674",
-      "1630202",
-      "1641775"
-    ],
+    "own_before": ["1627759", "1628401", "1629674", "1630202", "1641775"],
     "period": 3,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -4517,10 +3490,7 @@
     "game_id": "0022500338",
     "last_sequence": 325,
     "live_types": [],
-    "marker_types": [
-      "foul",
-      "free_throw"
-    ],
+    "marker_types": ["foul", "free_throw"],
     "non_sub_between_celtics": [],
     "opponent_before": null,
     "opponent_rows_after": 0,
@@ -4534,9 +3504,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 396000,
-    "entries": [
-      "1630573"
-    ],
+    "entries": ["1630573"],
     "events": [
       {
         "description": "R. Hachimura 17' pullup Jump Shot (13 PTS)",
@@ -4563,35 +3531,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1630202"
-    ],
+    "exits": ["1630202"],
     "first_sequence": 328,
     "game_id": "0022500338",
     "last_sequence": 331,
-    "live_types": [
-      "field_goal"
-    ],
-    "marker_types": [
-      "timeout"
-    ],
+    "live_types": ["field_goal"],
+    "marker_types": ["timeout"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629028",
-      "1629060",
-      "1630559",
-      "1631222",
-      "1642876"
-    ],
+    "opponent_before": ["1629028", "1629060", "1630559", "1631222", "1642876"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1629674",
-      "1630202",
-      "1642864"
-    ],
+    "own_before": ["1627759", "1628401", "1629674", "1630202", "1642864"],
     "period": 3,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -4600,9 +3550,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 366000,
-    "entries": [
-      "1630202"
-    ],
+    "entries": ["1630202"],
     "events": [
       {
         "description": "J. LaRavia personal FOUL (3 PF)",
@@ -4623,33 +3571,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1628401"
-    ],
+    "exits": ["1628401"],
     "first_sequence": 335,
     "game_id": "0022500338",
     "last_sequence": 337,
     "live_types": [],
-    "marker_types": [
-      "foul"
-    ],
+    "marker_types": ["foul"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629028",
-      "1629060",
-      "1630559",
-      "1631222",
-      "1642876"
-    ],
+    "opponent_before": ["1629028", "1629060", "1630559", "1631222", "1642876"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1629674",
-      "1630573",
-      "1642864"
-    ],
+    "own_before": ["1627759", "1628401", "1629674", "1630573", "1642864"],
     "period": 3,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -4658,10 +3590,7 @@
   {
     "celtics_rows": 4,
     "clock_ms": 268000,
-    "entries": [
-      "1631248",
-      "1631169"
-    ],
+    "entries": ["1631248", "1631169"],
     "events": [
       {
         "description": "A. Reaves driving finger roll Layup (22 PTS)",
@@ -4730,37 +3659,17 @@
         "type": "free_throw"
       }
     ],
-    "exits": [
-      "1642864",
-      "1629674"
-    ],
+    "exits": ["1642864", "1629674"],
     "first_sequence": 345,
     "game_id": "0022500338",
     "last_sequence": 355,
-    "live_types": [
-      "field_goal"
-    ],
-    "marker_types": [
-      "foul",
-      "free_throw"
-    ],
+    "live_types": ["field_goal"],
+    "marker_types": ["foul", "free_throw"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629028",
-      "1629060",
-      "1630559",
-      "1631222",
-      "1642876"
-    ],
+    "opponent_before": ["1629028", "1629060", "1630559", "1631222", "1642876"],
     "opponent_rows_after": 4,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1629674",
-      "1630202",
-      "1630573",
-      "1642864"
-    ],
+    "own_before": ["1627759", "1629674", "1630202", "1630573", "1642864"],
     "period": 3,
     "sub_rows": 8,
     "timeout_after": 0,
@@ -4794,12 +3703,8 @@
     "first_sequence": 360,
     "game_id": "0022500338",
     "last_sequence": 362,
-    "live_types": [
-      "turnover"
-    ],
-    "marker_types": [
-      "dead_ball_turnover"
-    ],
+    "live_types": ["turnover"],
+    "marker_types": ["dead_ball_turnover"],
     "non_sub_between_celtics": [],
     "opponent_before": null,
     "opponent_rows_after": 0,
@@ -4856,13 +3761,8 @@
     "first_sequence": 370,
     "game_id": "0022500338",
     "last_sequence": 375,
-    "live_types": [
-      "rebound"
-    ],
-    "marker_types": [
-      "foul",
-      "free_throw"
-    ],
+    "live_types": ["rebound"],
+    "marker_types": ["foul", "free_throw"],
     "non_sub_between_celtics": [],
     "opponent_before": null,
     "opponent_rows_after": 0,
@@ -4876,11 +3776,7 @@
   {
     "celtics_rows": 6,
     "clock_ms": 720000,
-    "entries": [
-      "1629014",
-      "1628401",
-      "1641775"
-    ],
+    "entries": ["1629014", "1628401", "1641775"],
     "events": [
       {
         "description": "SUB out: J. Brown",
@@ -4937,35 +3833,17 @@
         "type": "period_start"
       }
     ],
-    "exits": [
-      "1627759",
-      "1630202",
-      "1631248"
-    ],
+    "exits": ["1627759", "1630202", "1631248"],
     "first_sequence": 395,
     "game_id": "0022500338",
     "last_sequence": 403,
     "live_types": [],
-    "marker_types": [
-      "period_start"
-    ],
+    "marker_types": ["period_start"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1628467",
-      "1629216",
-      "1629637",
-      "1630559",
-      "1641733"
-    ],
+    "opponent_before": ["1628467", "1629216", "1629637", "1630559", "1641733"],
     "opponent_rows_after": 2,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1630202",
-      "1630573",
-      "1631169",
-      "1631248"
-    ],
+    "own_before": ["1627759", "1630202", "1630573", "1631169", "1631248"],
     "period": 4,
     "sub_rows": 8,
     "timeout_after": 0,
@@ -5024,9 +3902,7 @@
     "game_id": "0022500338",
     "last_sequence": 423,
     "live_types": [],
-    "marker_types": [
-      "timeout"
-    ],
+    "marker_types": ["timeout"],
     "non_sub_between_celtics": [],
     "opponent_before": null,
     "opponent_rows_after": 0,
@@ -5090,10 +3966,7 @@
     "game_id": "0022500338",
     "last_sequence": 442,
     "live_types": [],
-    "marker_types": [
-      "foul",
-      "free_throw"
-    ],
+    "marker_types": ["foul", "free_throw"],
     "non_sub_between_celtics": [],
     "opponent_before": null,
     "opponent_rows_after": 0,
@@ -5107,10 +3980,7 @@
   {
     "celtics_rows": 4,
     "clock_ms": 424000,
-    "entries": [
-      "1627759",
-      "1629674"
-    ],
+    "entries": ["1627759", "1629674"],
     "events": [
       {
         "description": "D. White REBOUND (Off:2 Def:3)",
@@ -5143,34 +4013,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1629014",
-      "1630573"
-    ],
+    "exits": ["1629014", "1630573"],
     "first_sequence": 445,
     "game_id": "0022500338",
     "last_sequence": 449,
-    "live_types": [
-      "rebound"
-    ],
+    "live_types": ["rebound"],
     "marker_types": [],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629028",
-      "1629060",
-      "1629216",
-      "1630559",
-      "1641733"
-    ],
+    "opponent_before": ["1629028", "1629060", "1629216", "1630559", "1641733"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1628401",
-      "1629014",
-      "1630573",
-      "1631169",
-      "1641775"
-    ],
+    "own_before": ["1628401", "1629014", "1630573", "1631169", "1641775"],
     "period": 4,
     "sub_rows": 4,
     "timeout_after": 0,
@@ -5252,13 +4105,8 @@
     "first_sequence": 457,
     "game_id": "0022500338",
     "last_sequence": 467,
-    "live_types": [
-      "field_goal",
-      "rebound"
-    ],
-    "marker_types": [
-      "timeout"
-    ],
+    "live_types": ["field_goal", "rebound"],
+    "marker_types": ["timeout"],
     "non_sub_between_celtics": [],
     "opponent_before": null,
     "opponent_rows_after": 0,
@@ -5272,9 +4120,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 317000,
-    "entries": [
-      "1630202"
-    ],
+    "entries": ["1630202"],
     "events": [
       {
         "description": "D. Knecht shooting personal FOUL (1 PF) (Brown 2 FT)",
@@ -5307,34 +4153,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1629674"
-    ],
+    "exits": ["1629674"],
     "first_sequence": 481,
     "game_id": "0022500338",
     "last_sequence": 485,
     "live_types": [],
-    "marker_types": [
-      "foul",
-      "free_throw"
-    ],
+    "marker_types": ["foul", "free_throw"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1628467",
-      "1631166",
-      "1641733",
-      "1642261",
-      "1642355"
-    ],
+    "opponent_before": ["1628467", "1631166", "1641733", "1642261", "1642355"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1629674",
-      "1631169",
-      "1641775"
-    ],
+    "own_before": ["1627759", "1628401", "1629674", "1631169", "1641775"],
     "period": 4,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -5343,10 +4172,7 @@
   {
     "celtics_rows": 4,
     "clock_ms": 250000,
-    "entries": [
-      "1631248",
-      "1642864"
-    ],
+    "entries": ["1631248", "1642864"],
     "events": [
       {
         "description": "N. Smith Jr. lost ball out-of-bounds TURNOVER (1 TO)",
@@ -5379,36 +4205,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1627759",
-      "1628401"
-    ],
+    "exits": ["1627759", "1628401"],
     "first_sequence": 493,
     "game_id": "0022500338",
     "last_sequence": 497,
-    "live_types": [
-      "turnover"
-    ],
-    "marker_types": [
-      "dead_ball_turnover"
-    ],
+    "live_types": ["turnover"],
+    "marker_types": ["dead_ball_turnover"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1628467",
-      "1631166",
-      "1641733",
-      "1642261",
-      "1642355"
-    ],
+    "opponent_before": ["1628467", "1631166", "1641733", "1642261", "1642355"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1630202",
-      "1631169",
-      "1641775"
-    ],
+    "own_before": ["1627759", "1628401", "1630202", "1631169", "1641775"],
     "period": 4,
     "sub_rows": 4,
     "timeout_after": 0,
@@ -5417,9 +4224,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 198000,
-    "entries": [
-      "1630214"
-    ],
+    "entries": ["1630214"],
     "events": [
       {
         "description": "TEAM offensive REBOUND",
@@ -5440,33 +4245,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1630202"
-    ],
+    "exits": ["1630202"],
     "first_sequence": 501,
     "game_id": "0022500338",
     "last_sequence": 503,
-    "live_types": [
-      "rebound"
-    ],
+    "live_types": ["rebound"],
     "marker_types": [],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1628467",
-      "1631166",
-      "1641733",
-      "1642261",
-      "1642355"
-    ],
+    "opponent_before": ["1628467", "1631166", "1641733", "1642261", "1642355"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1630202",
-      "1631169",
-      "1631248",
-      "1641775",
-      "1642864"
-    ],
+    "own_before": ["1630202", "1631169", "1631248", "1641775", "1642864"],
     "period": 4,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -5475,10 +4264,7 @@
   {
     "celtics_rows": 4,
     "clock_ms": 140000,
-    "entries": [
-      "1630568",
-      "1642873"
-    ],
+    "entries": ["1630568", "1642873"],
     "events": [
       {
         "description": "H. Gonz\u00e1lez personal FOUL (1 PF)",
@@ -5511,34 +4297,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1641775",
-      "1631169"
-    ],
+    "exits": ["1641775", "1631169"],
     "first_sequence": 509,
     "game_id": "0022500338",
     "last_sequence": 513,
     "live_types": [],
-    "marker_types": [
-      "foul"
-    ],
+    "marker_types": ["foul"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1628467",
-      "1631166",
-      "1641733",
-      "1642261",
-      "1642355"
-    ],
+    "opponent_before": ["1628467", "1631166", "1641733", "1642261", "1642355"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1630214",
-      "1631169",
-      "1631248",
-      "1641775",
-      "1642864"
-    ],
+    "own_before": ["1630214", "1631169", "1631248", "1641775", "1642864"],
     "period": 4,
     "sub_rows": 4,
     "timeout_after": 0,
@@ -5547,11 +4316,7 @@
   {
     "celtics_rows": 6,
     "clock_ms": 220000,
-    "entries": [
-      "1631169",
-      "1631248",
-      "1628401"
-    ],
+    "entries": ["1631169", "1631248", "1628401"],
     "events": [
       {
         "description": "D. White charge offensive FOUL (1 PF)",
@@ -5620,41 +4385,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1628401",
-      "1629674",
-      "1627759"
-    ],
+    "exits": ["1628401", "1629674", "1627759"],
     "first_sequence": 82,
     "game_id": "0022500358",
     "last_sequence": 92,
-    "live_types": [
-      "turnover"
-    ],
-    "marker_types": [
-      "dead_ball_turnover",
-      "foul",
-      "timeout"
-    ],
-    "non_sub_between_celtics": [
-      "timeout"
-    ],
-    "opponent_before": [
-      "1627742",
-      "1627751",
-      "1630534",
-      "1641711",
-      "1642347"
-    ],
+    "live_types": ["turnover"],
+    "marker_types": ["dead_ball_turnover", "foul", "timeout"],
+    "non_sub_between_celtics": ["timeout"],
+    "opponent_before": ["1627742", "1627751", "1630534", "1641711", "1642347"],
     "opponent_rows_after": 1,
     "opponent_rows_before": 1,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1629014",
-      "1629674",
-      "1630573"
-    ],
+    "own_before": ["1627759", "1628401", "1629014", "1629674", "1630573"],
     "period": 1,
     "sub_rows": 8,
     "timeout_after": 1,
@@ -5663,10 +4404,7 @@
   {
     "celtics_rows": 4,
     "clock_ms": 18900,
-    "entries": [
-      "1629674",
-      "1631248"
-    ],
+    "entries": ["1629674", "1631248"],
     "events": [
       {
         "description": "S. Barnes personal FOUL (4 PF) (Brown 2 FT)",
@@ -5753,39 +4491,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1629014",
-      "1630202"
-    ],
+    "exits": ["1629014", "1630202"],
     "first_sequence": 534,
     "game_id": "0022500358",
     "last_sequence": 547,
     "live_types": [],
-    "marker_types": [
-      "foul",
-      "free_throw",
-      "timeout"
-    ],
-    "non_sub_between_celtics": [
-      "free_throw",
-      "timeout"
-    ],
-    "opponent_before": [
-      "1627742",
-      "1630193",
-      "1630567",
-      "1630572",
-      "1642347"
-    ],
+    "marker_types": ["foul", "free_throw", "timeout"],
+    "non_sub_between_celtics": ["free_throw", "timeout"],
+    "opponent_before": ["1627742", "1630193", "1630567", "1630572", "1642347"],
     "opponent_rows_after": 6,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1629014",
-      "1630202",
-      "1630573"
-    ],
+    "own_before": ["1627759", "1628401", "1629014", "1630202", "1630573"],
     "period": 4,
     "sub_rows": 10,
     "timeout_after": 1,
@@ -5794,10 +4510,7 @@
   {
     "celtics_rows": 4,
     "clock_ms": 207000,
-    "entries": [
-      "1628401",
-      "1642864"
-    ],
+    "entries": ["1628401", "1642864"],
     "events": [
       {
         "description": "S. Hauser offensive FOUL (1 PF)",
@@ -5884,41 +4597,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1630202",
-      "1627759"
-    ],
+    "exits": ["1630202", "1627759"],
     "first_sequence": 101,
     "game_id": "0022500381",
     "last_sequence": 114,
-    "live_types": [
-      "turnover"
-    ],
-    "marker_types": [
-      "dead_ball_turnover",
-      "foul",
-      "free_throw"
-    ],
-    "non_sub_between_celtics": [
-      "foul",
-      "free_throw"
-    ],
-    "opponent_before": [
-      "1626181",
-      "1630696",
-      "1631323",
-      "1642276",
-      "1642857"
-    ],
+    "live_types": ["turnover"],
+    "marker_types": ["dead_ball_turnover", "foul", "free_throw"],
+    "non_sub_between_celtics": ["foul", "free_throw"],
+    "opponent_before": ["1626181", "1630696", "1631323", "1642276", "1642857"],
     "opponent_rows_after": 6,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1629014",
-      "1630202",
-      "1630573",
-      "1631169"
-    ],
+    "own_before": ["1627759", "1629014", "1630202", "1630573", "1631169"],
     "period": 1,
     "sub_rows": 10,
     "timeout_after": 0,
@@ -5927,10 +4616,7 @@
   {
     "celtics_rows": 4,
     "clock_ms": 141000,
-    "entries": [
-      "1630568",
-      "1628401"
-    ],
+    "entries": ["1630568", "1628401"],
     "events": [
       {
         "description": "S. Barnes Layup (2 PTS) (C. Murray-Boyles 4 AST)",
@@ -5987,39 +4673,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1629674",
-      "1629014"
-    ],
+    "exits": ["1629674", "1629014"],
     "first_sequence": 239,
     "game_id": "0022500388",
     "last_sequence": 247,
-    "live_types": [
-      "field_goal"
-    ],
-    "marker_types": [
-      "foul",
-      "free_throw"
-    ],
-    "non_sub_between_celtics": [
-      "free_throw"
-    ],
-    "opponent_before": [
-      "1627742",
-      "1630534",
-      "1630567",
-      "1642347",
-      "1642867"
-    ],
+    "live_types": ["field_goal"],
+    "marker_types": ["foul", "free_throw"],
+    "non_sub_between_celtics": ["free_throw"],
+    "opponent_before": ["1627742", "1630534", "1630567", "1642347", "1642867"],
     "opponent_rows_after": 1,
     "opponent_rows_before": 1,
-    "own_before": [
-      "1629014",
-      "1629674",
-      "1630202",
-      "1630573",
-      "1641775"
-    ],
+    "own_before": ["1629014", "1629674", "1630202", "1630573", "1641775"],
     "period": 2,
     "sub_rows": 6,
     "timeout_after": 0,
@@ -6028,10 +4692,7 @@
   {
     "celtics_rows": 4,
     "clock_ms": 129000,
-    "entries": [
-      "1642864",
-      "1629674"
-    ],
+    "entries": ["1642864", "1629674"],
     "events": [
       {
         "description": "J. Brown personal FOUL (6 PF) (DeRozan 2 FT)",
@@ -6094,38 +4755,17 @@
         "type": "free_throw"
       }
     ],
-    "exits": [
-      "1627759",
-      "1630568"
-    ],
+    "exits": ["1627759", "1630568"],
     "first_sequence": 464,
     "game_id": "0022500474",
     "last_sequence": 473,
     "live_types": [],
-    "marker_types": [
-      "foul",
-      "free_throw",
-      "timeout"
-    ],
-    "non_sub_between_celtics": [
-      "free_throw"
-    ],
-    "opponent_before": [
-      "1631099",
-      "1642875",
-      "201566",
-      "201942",
-      "203471"
-    ],
+    "marker_types": ["foul", "free_throw", "timeout"],
+    "non_sub_between_celtics": ["free_throw"],
+    "opponent_before": ["1631099", "1642875", "201566", "201942", "203471"],
     "opponent_rows_after": 1,
     "opponent_rows_before": 1,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1630202",
-      "1630568",
-      "1630573"
-    ],
+    "own_before": ["1627759", "1628401", "1630202", "1630568", "1630573"],
     "period": 4,
     "sub_rows": 6,
     "timeout_after": 0,
@@ -6134,11 +4774,7 @@
   {
     "celtics_rows": 6,
     "clock_ms": 13700,
-    "entries": [
-      "1641775",
-      "1630568",
-      "1642864"
-    ],
+    "entries": ["1641775", "1630568", "1642864"],
     "events": [
       {
         "description": "P. Watson personal FOUL (4 PF) (Scheierman 2 FT)",
@@ -6225,41 +4861,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1629674",
-      "1642864",
-      "1630568"
-    ],
+    "exits": ["1629674", "1642864", "1630568"],
     "first_sequence": 526,
     "game_id": "0022500520",
     "last_sequence": 539,
-    "live_types": [
-      "rebound"
-    ],
-    "marker_types": [
-      "foul",
-      "free_throw"
-    ],
-    "non_sub_between_celtics": [
-      "free_throw",
-      "rebound"
-    ],
-    "opponent_before": [
-      "1627750",
-      "1629618",
-      "1630192",
-      "1631128",
-      "1631212"
-    ],
+    "live_types": ["rebound"],
+    "marker_types": ["foul", "free_throw"],
+    "non_sub_between_celtics": ["free_throw", "rebound"],
+    "opponent_before": ["1627750", "1629618", "1630192", "1631128", "1631212"],
     "opponent_rows_after": 4,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1629674",
-      "1630202",
-      "1630573",
-      "1631248",
-      "1642864"
-    ],
+    "own_before": ["1629674", "1630202", "1630573", "1631248", "1642864"],
     "period": 4,
     "sub_rows": 10,
     "timeout_after": 0,
@@ -6268,10 +4880,7 @@
   {
     "celtics_rows": 4,
     "clock_ms": 13700,
-    "entries": [
-      "1641775",
-      "1631248"
-    ],
+    "entries": ["1641775", "1631248"],
     "events": [
       {
         "description": "K. Jaku\u010dionis take personal FOUL (5 PF) (Simons 2 FT)",
@@ -6334,39 +4943,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1630202",
-      "1629014"
-    ],
+    "exits": ["1630202", "1629014"],
     "first_sequence": 544,
     "game_id": "0022500580",
     "last_sequence": 553,
     "live_types": [],
-    "marker_types": [
-      "foul",
-      "free_throw",
-      "timeout"
-    ],
-    "non_sub_between_celtics": [
-      "free_throw",
-      "timeout"
-    ],
-    "opponent_before": [
-      "1626181",
-      "1628389",
-      "1641796",
-      "1642857",
-      "203952"
-    ],
+    "marker_types": ["foul", "free_throw", "timeout"],
+    "non_sub_between_celtics": ["free_throw", "timeout"],
+    "opponent_before": ["1626181", "1628389", "1641796", "1642857", "203952"],
     "opponent_rows_after": 2,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1629014",
-      "1630202",
-      "1630573"
-    ],
+    "own_before": ["1627759", "1628401", "1629014", "1630202", "1630573"],
     "period": 4,
     "sub_rows": 6,
     "timeout_after": 1,
@@ -6375,10 +4962,7 @@
   {
     "celtics_rows": 4,
     "clock_ms": 432000,
-    "entries": [
-      "1630568",
-      "1642864"
-    ],
+    "entries": ["1630568", "1642864"],
     "events": [
       {
         "description": "D. White personal FOUL (1 PF)",
@@ -6429,37 +5013,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1629674",
-      "1630573"
-    ],
+    "exits": ["1629674", "1630573"],
     "first_sequence": 316,
     "game_id": "0022500594",
     "last_sequence": 323,
     "live_types": [],
-    "marker_types": [
-      "foul",
-      "timeout"
-    ],
-    "non_sub_between_celtics": [
-      "timeout"
-    ],
-    "opponent_before": [
-      "1629638",
-      "1630168",
-      "1630249",
-      "1630552",
-      "203468"
-    ],
+    "marker_types": ["foul", "timeout"],
+    "non_sub_between_celtics": ["timeout"],
+    "opponent_before": ["1629638", "1630168", "1630249", "1630552", "203468"],
     "opponent_rows_after": 1,
     "opponent_rows_before": 1,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1629674",
-      "1630573",
-      "1631248"
-    ],
+    "own_before": ["1627759", "1628401", "1629674", "1630573", "1631248"],
     "period": 3,
     "sub_rows": 6,
     "timeout_after": 1,
@@ -6468,10 +5032,7 @@
   {
     "celtics_rows": 4,
     "clock_ms": 407000,
-    "entries": [
-      "1642864",
-      "1629014"
-    ],
+    "entries": ["1642864", "1629014"],
     "events": [
       {
         "description": "D. Powell 14' fadeaway Jump Shot (5 PTS) (M. Porter Jr. 2 AST)",
@@ -6522,38 +5083,17 @@
         "type": "free_throw"
       }
     ],
-    "exits": [
-      "1630573",
-      "1631248"
-    ],
+    "exits": ["1630573", "1631248"],
     "first_sequence": 36,
     "game_id": "0022500637",
     "last_sequence": 43,
-    "live_types": [
-      "field_goal"
-    ],
-    "marker_types": [
-      "foul",
-      "free_throw",
-      "timeout"
-    ],
+    "live_types": ["field_goal"],
+    "marker_types": ["foul", "free_throw", "timeout"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629008",
-      "1629651",
-      "1641730",
-      "1642856",
-      "1642962"
-    ],
+    "opponent_before": ["1629008", "1629651", "1641730", "1642856", "1642962"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1629674",
-      "1630202",
-      "1630573",
-      "1631248"
-    ],
+    "own_before": ["1627759", "1629674", "1630202", "1630573", "1631248"],
     "period": 1,
     "sub_rows": 4,
     "timeout_after": 0,
@@ -6617,13 +5157,8 @@
     "first_sequence": 44,
     "game_id": "0022500637",
     "last_sequence": 51,
-    "live_types": [
-      "rebound"
-    ],
-    "marker_types": [
-      "foul",
-      "free_throw"
-    ],
+    "live_types": ["rebound"],
+    "marker_types": ["foul", "free_throw"],
     "non_sub_between_celtics": [],
     "opponent_before": null,
     "opponent_rows_after": 0,
@@ -6637,10 +5172,7 @@
   {
     "celtics_rows": 4,
     "clock_ms": 282000,
-    "entries": [
-      "1630568",
-      "1641775"
-    ],
+    "entries": ["1630568", "1641775"],
     "events": [
       {
         "description": "J. Brown shooting personal FOUL (1 PF) (Williams 2 FT)",
@@ -6715,37 +5247,17 @@
         "type": "free_throw"
       }
     ],
-    "exits": [
-      "1630202",
-      "1629674"
-    ],
+    "exits": ["1630202", "1629674"],
     "first_sequence": 64,
     "game_id": "0022500637",
     "last_sequence": 75,
-    "live_types": [
-      "rebound"
-    ],
-    "marker_types": [
-      "foul",
-      "free_throw"
-    ],
+    "live_types": ["rebound"],
+    "marker_types": ["foul", "free_throw"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629008",
-      "1629651",
-      "1630533",
-      "1641730",
-      "1642849"
-    ],
+    "opponent_before": ["1629008", "1629651", "1630533", "1641730", "1642849"],
     "opponent_rows_after": 2,
     "opponent_rows_before": 2,
-    "own_before": [
-      "1627759",
-      "1629014",
-      "1629674",
-      "1630202",
-      "1642864"
-    ],
+    "own_before": ["1627759", "1629014", "1629674", "1630202", "1642864"],
     "period": 1,
     "sub_rows": 8,
     "timeout_after": 0,
@@ -6754,9 +5266,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 257000,
-    "entries": [
-      "1631199"
-    ],
+    "entries": ["1631199"],
     "events": [
       {
         "description": "BOS Timeout",
@@ -6777,33 +5287,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1642864"
-    ],
+    "exits": ["1642864"],
     "first_sequence": 78,
     "game_id": "0022500637",
     "last_sequence": 80,
     "live_types": [],
-    "marker_types": [
-      "timeout"
-    ],
+    "marker_types": ["timeout"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629008",
-      "1630533",
-      "1630549",
-      "1630560",
-      "1642849"
-    ],
+    "opponent_before": ["1629008", "1630533", "1630549", "1630560", "1642849"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1629014",
-      "1630568",
-      "1641775",
-      "1642864"
-    ],
+    "own_before": ["1627759", "1629014", "1630568", "1641775", "1642864"],
     "period": 1,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -6838,9 +5332,7 @@
     "game_id": "0022500637",
     "last_sequence": 94,
     "live_types": [],
-    "marker_types": [
-      "foul"
-    ],
+    "marker_types": ["foul"],
     "non_sub_between_celtics": [],
     "opponent_before": null,
     "opponent_rows_after": 0,
@@ -6854,9 +5346,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 131000,
-    "entries": [
-      "1642864"
-    ],
+    "entries": ["1642864"],
     "events": [
       {
         "description": "J. Walsh shooting personal FOUL (1 PF) (Sharpe 2 FT)",
@@ -6889,34 +5379,17 @@
         "type": "free_throw"
       }
     ],
-    "exits": [
-      "1641775"
-    ],
+    "exits": ["1641775"],
     "first_sequence": 97,
     "game_id": "0022500637",
     "last_sequence": 101,
     "live_types": [],
-    "marker_types": [
-      "foul",
-      "free_throw"
-    ],
+    "marker_types": ["foul", "free_throw"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1630533",
-      "1630549",
-      "1630560",
-      "1642849",
-      "1642874"
-    ],
+    "opponent_before": ["1630533", "1630549", "1630560", "1642849", "1642874"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1629014",
-      "1630568",
-      "1631199",
-      "1641775"
-    ],
+    "own_before": ["1627759", "1629014", "1630568", "1631199", "1641775"],
     "period": 1,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -6968,14 +5441,8 @@
     "first_sequence": 110,
     "game_id": "0022500637",
     "last_sequence": 115,
-    "live_types": [
-      "field_goal",
-      "rebound",
-      "turnover"
-    ],
-    "marker_types": [
-      "dead_ball_turnover"
-    ],
+    "live_types": ["field_goal", "rebound", "turnover"],
+    "marker_types": ["dead_ball_turnover"],
     "non_sub_between_celtics": [],
     "opponent_before": null,
     "opponent_rows_after": 0,
@@ -6989,9 +5456,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 9800,
-    "entries": [
-      "1630573"
-    ],
+    "entries": ["1630573"],
     "events": [
       {
         "description": "D. Sharpe offensive FOUL (2 PF)",
@@ -7018,36 +5483,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1642864"
-    ],
+    "exits": ["1642864"],
     "first_sequence": 123,
     "game_id": "0022500637",
     "last_sequence": 126,
-    "live_types": [
-      "turnover"
-    ],
-    "marker_types": [
-      "dead_ball_turnover",
-      "foul"
-    ],
+    "live_types": ["turnover"],
+    "marker_types": ["dead_ball_turnover", "foul"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1630533",
-      "1630549",
-      "1641730",
-      "1642849",
-      "1642874"
-    ],
+    "opponent_before": ["1630533", "1630549", "1641730", "1642849", "1642874"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1629014",
-      "1630568",
-      "1631199",
-      "1642864"
-    ],
+    "own_before": ["1627759", "1629014", "1630568", "1631199", "1642864"],
     "period": 1,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -7056,11 +5502,7 @@
   {
     "celtics_rows": 6,
     "clock_ms": 720000,
-    "entries": [
-      "1630202",
-      "1642864",
-      "1631248"
-    ],
+    "entries": ["1630202", "1642864", "1631248"],
     "events": [
       {
         "description": "SUB out: N. Clowney",
@@ -7117,35 +5559,17 @@
         "type": "period_start"
       }
     ],
-    "exits": [
-      "1629014",
-      "1627759",
-      "1631199"
-    ],
+    "exits": ["1629014", "1627759", "1631199"],
     "first_sequence": 132,
     "game_id": "0022500637",
     "last_sequence": 140,
     "live_types": [],
-    "marker_types": [
-      "period_start"
-    ],
+    "marker_types": ["period_start"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1630533",
-      "1630549",
-      "1641730",
-      "1642849",
-      "1642874"
-    ],
+    "opponent_before": ["1630533", "1630549", "1641730", "1642849", "1642874"],
     "opponent_rows_after": 1,
     "opponent_rows_before": 1,
-    "own_before": [
-      "1627759",
-      "1629014",
-      "1630568",
-      "1630573",
-      "1631199"
-    ],
+    "own_before": ["1627759", "1629014", "1630568", "1630573", "1631199"],
     "period": 2,
     "sub_rows": 8,
     "timeout_after": 0,
@@ -7154,9 +5578,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 537000,
-    "entries": [
-      "1629674"
-    ],
+    "entries": ["1629674"],
     "events": [
       {
         "description": "SUB out: L. Garza",
@@ -7171,31 +5593,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1630568"
-    ],
+    "exits": ["1630568"],
     "first_sequence": 158,
     "game_id": "0022500637",
     "last_sequence": 159,
     "live_types": [],
     "marker_types": [],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1630533",
-      "1630549",
-      "1630560",
-      "1642849",
-      "1642874"
-    ],
+    "opponent_before": ["1630533", "1630549", "1630560", "1642849", "1642874"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1630202",
-      "1630568",
-      "1630573",
-      "1631248",
-      "1642864"
-    ],
+    "own_before": ["1630202", "1630568", "1630573", "1631248", "1642864"],
     "period": 2,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -7204,9 +5612,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 486000,
-    "entries": [
-      "1629014"
-    ],
+    "entries": ["1629014"],
     "events": [
       {
         "description": "H. Gonz\u00e1lez shooting personal FOUL (1 PF) (Thomas 2 FT)",
@@ -7239,34 +5645,17 @@
         "type": "free_throw"
       }
     ],
-    "exits": [
-      "1642864"
-    ],
+    "exits": ["1642864"],
     "first_sequence": 169,
     "game_id": "0022500637",
     "last_sequence": 173,
     "live_types": [],
-    "marker_types": [
-      "foul",
-      "free_throw"
-    ],
+    "marker_types": ["foul", "free_throw"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1630533",
-      "1630549",
-      "1630560",
-      "1642849",
-      "1642874"
-    ],
+    "opponent_before": ["1630533", "1630549", "1630560", "1642849", "1642874"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1629674",
-      "1630202",
-      "1630573",
-      "1631248",
-      "1642864"
-    ],
+    "own_before": ["1629674", "1630202", "1630573", "1631248", "1642864"],
     "period": 2,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -7330,12 +5719,8 @@
     "first_sequence": 185,
     "game_id": "0022500637",
     "last_sequence": 192,
-    "live_types": [
-      "field_goal"
-    ],
-    "marker_types": [
-      "timeout"
-    ],
+    "live_types": ["field_goal"],
+    "marker_types": ["timeout"],
     "non_sub_between_celtics": [],
     "opponent_before": null,
     "opponent_rows_after": 0,
@@ -7349,9 +5734,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 347000,
-    "entries": [
-      "1627759"
-    ],
+    "entries": ["1627759"],
     "events": [
       {
         "description": "TEAM defensive REBOUND",
@@ -7402,34 +5785,17 @@
         "type": "jump_ball"
       }
     ],
-    "exits": [
-      "1630202"
-    ],
+    "exits": ["1630202"],
     "first_sequence": 199,
     "game_id": "0022500637",
     "last_sequence": 206,
-    "live_types": [
-      "jump_ball",
-      "rebound"
-    ],
+    "live_types": ["jump_ball", "rebound"],
     "marker_types": [],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629008",
-      "1629651",
-      "1630560",
-      "1641730",
-      "1642849"
-    ],
+    "opponent_before": ["1629008", "1629651", "1630560", "1641730", "1642849"],
     "opponent_rows_after": 2,
     "opponent_rows_before": 2,
-    "own_before": [
-      "1629014",
-      "1629674",
-      "1630202",
-      "1630573",
-      "1631248"
-    ],
+    "own_before": ["1629014", "1629674", "1630202", "1630573", "1631248"],
     "period": 2,
     "sub_rows": 6,
     "timeout_after": 0,
@@ -7438,9 +5804,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 250000,
-    "entries": [
-      "1641775"
-    ],
+    "entries": ["1641775"],
     "events": [
       {
         "description": "A. Simons shooting personal FOUL (1 PF) (Porter Jr. 2 FT)",
@@ -7479,36 +5843,17 @@
         "type": "free_throw"
       }
     ],
-    "exits": [
-      "1631248"
-    ],
+    "exits": ["1631248"],
     "first_sequence": 222,
     "game_id": "0022500637",
     "last_sequence": 227,
-    "live_types": [
-      "rebound"
-    ],
-    "marker_types": [
-      "foul",
-      "free_throw"
-    ],
+    "live_types": ["rebound"],
+    "marker_types": ["foul", "free_throw"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629008",
-      "1629651",
-      "1641730",
-      "1642856",
-      "1642962"
-    ],
+    "opponent_before": ["1629008", "1629651", "1641730", "1642856", "1642962"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1629014",
-      "1629674",
-      "1630573",
-      "1631248"
-    ],
+    "own_before": ["1627759", "1629014", "1629674", "1630573", "1631248"],
     "period": 2,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -7517,9 +5862,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 144000,
-    "entries": [
-      "1631199"
-    ],
+    "entries": ["1631199"],
     "events": [
       {
         "description": "TEAM offensive REBOUND",
@@ -7546,35 +5889,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1641775"
-    ],
+    "exits": ["1641775"],
     "first_sequence": 240,
     "game_id": "0022500637",
     "last_sequence": 243,
-    "live_types": [
-      "rebound"
-    ],
-    "marker_types": [
-      "foul"
-    ],
+    "live_types": ["rebound"],
+    "marker_types": ["foul"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629008",
-      "1629651",
-      "1641730",
-      "1642856",
-      "1642962"
-    ],
+    "opponent_before": ["1629008", "1629651", "1641730", "1642856", "1642962"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1629014",
-      "1629674",
-      "1630573",
-      "1641775"
-    ],
+    "own_before": ["1627759", "1629014", "1629674", "1630573", "1641775"],
     "period": 2,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -7583,10 +5908,7 @@
   {
     "celtics_rows": 4,
     "clock_ms": 720000,
-    "entries": [
-      "1631248",
-      "1630202"
-    ],
+    "entries": ["1631248", "1630202"],
     "events": [
       {
         "description": "SUB out: A. Simons",
@@ -7619,34 +5941,17 @@
         "type": "period_start"
       }
     ],
-    "exits": [
-      "1629014",
-      "1631199"
-    ],
+    "exits": ["1629014", "1631199"],
     "first_sequence": 263,
     "game_id": "0022500637",
     "last_sequence": 267,
     "live_types": [],
-    "marker_types": [
-      "period_start"
-    ],
+    "marker_types": ["period_start"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629008",
-      "1629651",
-      "1641730",
-      "1642856",
-      "1642962"
-    ],
+    "opponent_before": ["1629008", "1629651", "1641730", "1642856", "1642962"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1629014",
-      "1629674",
-      "1630573",
-      "1631199"
-    ],
+    "own_before": ["1627759", "1629014", "1629674", "1630573", "1631199"],
     "period": 3,
     "sub_rows": 4,
     "timeout_after": 0,
@@ -7655,9 +5960,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 509000,
-    "entries": [
-      "1641775"
-    ],
+    "entries": ["1641775"],
     "events": [
       {
         "description": "E. D\u00ebmin shooting personal FOUL (2 PF) (Brown 3 FT)",
@@ -7708,37 +6011,17 @@
         "type": "free_throw"
       }
     ],
-    "exits": [
-      "1630573"
-    ],
+    "exits": ["1630573"],
     "first_sequence": 291,
     "game_id": "0022500637",
     "last_sequence": 298,
-    "live_types": [
-      "rebound"
-    ],
-    "marker_types": [
-      "foul",
-      "free_throw",
-      "timeout"
-    ],
+    "live_types": ["rebound"],
+    "marker_types": ["foul", "free_throw", "timeout"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629008",
-      "1629651",
-      "1641730",
-      "1642856",
-      "1642962"
-    ],
+    "opponent_before": ["1629008", "1629651", "1641730", "1642856", "1642962"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1629674",
-      "1630202",
-      "1630573",
-      "1631248"
-    ],
+    "own_before": ["1627759", "1629674", "1630202", "1630573", "1631248"],
     "period": 3,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -7747,9 +6030,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 343000,
-    "entries": [
-      "1629014"
-    ],
+    "entries": ["1629014"],
     "events": [
       {
         "description": "M. Porter Jr. offensive FOUL (1 PF)",
@@ -7788,36 +6069,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1631248"
-    ],
+    "exits": ["1631248"],
     "first_sequence": 322,
     "game_id": "0022500637",
     "last_sequence": 327,
-    "live_types": [
-      "turnover"
-    ],
-    "marker_types": [
-      "dead_ball_turnover",
-      "foul"
-    ],
+    "live_types": ["turnover"],
+    "marker_types": ["dead_ball_turnover", "foul"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629008",
-      "1629651",
-      "1641730",
-      "1642856",
-      "1642962"
-    ],
+    "opponent_before": ["1629008", "1629651", "1641730", "1642856", "1642962"],
     "opponent_rows_after": 1,
     "opponent_rows_before": 1,
-    "own_before": [
-      "1627759",
-      "1629674",
-      "1630202",
-      "1631248",
-      "1641775"
-    ],
+    "own_before": ["1627759", "1629674", "1630202", "1631248", "1641775"],
     "period": 3,
     "sub_rows": 4,
     "timeout_after": 0,
@@ -7826,10 +6088,7 @@
   {
     "celtics_rows": 4,
     "clock_ms": 240000,
-    "entries": [
-      "1642864",
-      "1630568"
-    ],
+    "entries": ["1642864", "1630568"],
     "events": [
       {
         "description": "J. Walsh loose ball personal FOUL (2 PF)",
@@ -7898,34 +6157,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1641775",
-      "1629674"
-    ],
+    "exits": ["1641775", "1629674"],
     "first_sequence": 337,
     "game_id": "0022500637",
     "last_sequence": 347,
     "live_types": [],
-    "marker_types": [
-      "foul"
-    ],
+    "marker_types": ["foul"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629008",
-      "1629651",
-      "1630533",
-      "1641730",
-      "1642856"
-    ],
+    "opponent_before": ["1629008", "1629651", "1630533", "1641730", "1642856"],
     "opponent_rows_after": 3,
     "opponent_rows_before": 3,
-    "own_before": [
-      "1627759",
-      "1629014",
-      "1629674",
-      "1630202",
-      "1641775"
-    ],
+    "own_before": ["1627759", "1629014", "1629674", "1630202", "1641775"],
     "period": 3,
     "sub_rows": 10,
     "timeout_after": 0,
@@ -7959,12 +6201,8 @@
     "first_sequence": 354,
     "game_id": "0022500637",
     "last_sequence": 356,
-    "live_types": [
-      "turnover"
-    ],
-    "marker_types": [
-      "dead_ball_turnover"
-    ],
+    "live_types": ["turnover"],
+    "marker_types": ["dead_ball_turnover"],
     "non_sub_between_celtics": [],
     "opponent_before": null,
     "opponent_rows_after": 0,
@@ -7978,9 +6216,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 152000,
-    "entries": [
-      "1641775"
-    ],
+    "entries": ["1641775"],
     "events": [
       {
         "description": "BKN Timeout",
@@ -8001,33 +6237,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1627759"
-    ],
+    "exits": ["1627759"],
     "first_sequence": 361,
     "game_id": "0022500637",
     "last_sequence": 363,
     "live_types": [],
-    "marker_types": [
-      "timeout"
-    ],
+    "marker_types": ["timeout"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1630533",
-      "1630549",
-      "1630560",
-      "1642849",
-      "1642874"
-    ],
+    "opponent_before": ["1630533", "1630549", "1630560", "1642849", "1642874"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1629014",
-      "1630202",
-      "1630568",
-      "1642864"
-    ],
+    "own_before": ["1627759", "1629014", "1630202", "1630568", "1642864"],
     "period": 3,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -8036,9 +6256,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 720000,
-    "entries": [
-      "1630573"
-    ],
+    "entries": ["1630573"],
     "events": [
       {
         "description": "SUB out: P. Pritchard",
@@ -8059,33 +6277,17 @@
         "type": "period_start"
       }
     ],
-    "exits": [
-      "1630202"
-    ],
+    "exits": ["1630202"],
     "first_sequence": 389,
     "game_id": "0022500637",
     "last_sequence": 391,
     "live_types": [],
-    "marker_types": [
-      "period_start"
-    ],
+    "marker_types": ["period_start"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1630533",
-      "1630549",
-      "1630560",
-      "1642849",
-      "1642874"
-    ],
+    "opponent_before": ["1630533", "1630549", "1630560", "1642849", "1642874"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1629014",
-      "1630202",
-      "1630568",
-      "1641775",
-      "1642864"
-    ],
+    "own_before": ["1629014", "1630202", "1630568", "1641775", "1642864"],
     "period": 4,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -8131,13 +6333,8 @@
     "first_sequence": 407,
     "game_id": "0022500637",
     "last_sequence": 411,
-    "live_types": [
-      "field_goal"
-    ],
-    "marker_types": [
-      "foul",
-      "free_throw"
-    ],
+    "live_types": ["field_goal"],
+    "marker_types": ["foul", "free_throw"],
     "non_sub_between_celtics": [],
     "opponent_before": null,
     "opponent_rows_after": 0,
@@ -8151,10 +6348,7 @@
   {
     "celtics_rows": 4,
     "clock_ms": 503000,
-    "entries": [
-      "1627759",
-      "1631248"
-    ],
+    "entries": ["1627759", "1631248"],
     "events": [
       {
         "description": "TEAM defensive REBOUND",
@@ -8187,34 +6381,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1641775",
-      "1642864"
-    ],
+    "exits": ["1641775", "1642864"],
     "first_sequence": 418,
     "game_id": "0022500637",
     "last_sequence": 422,
-    "live_types": [
-      "rebound"
-    ],
+    "live_types": ["rebound"],
     "marker_types": [],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1630549",
-      "1630560",
-      "1641730",
-      "1642849",
-      "1642874"
-    ],
+    "opponent_before": ["1630549", "1630560", "1641730", "1642849", "1642874"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1629014",
-      "1630568",
-      "1630573",
-      "1641775",
-      "1642864"
-    ],
+    "own_before": ["1629014", "1630568", "1630573", "1641775", "1642864"],
     "period": 4,
     "sub_rows": 4,
     "timeout_after": 0,
@@ -8223,9 +6400,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 416000,
-    "entries": [
-      "1629674"
-    ],
+    "entries": ["1629674"],
     "events": [
       {
         "description": "N. Clowney REBOUND (Off:1 Def:3)",
@@ -8294,36 +6469,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1630568"
-    ],
+    "exits": ["1630568"],
     "first_sequence": 427,
     "game_id": "0022500637",
     "last_sequence": 437,
-    "live_types": [
-      "field_goal",
-      "rebound"
-    ],
-    "marker_types": [
-      "timeout"
-    ],
+    "live_types": ["field_goal", "rebound"],
+    "marker_types": ["timeout"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1630549",
-      "1630560",
-      "1641730",
-      "1642849",
-      "1642874"
-    ],
+    "opponent_before": ["1630549", "1630560", "1641730", "1642849", "1642874"],
     "opponent_rows_after": 2,
     "opponent_rows_before": 2,
-    "own_before": [
-      "1627759",
-      "1629014",
-      "1630568",
-      "1630573",
-      "1631248"
-    ],
+    "own_before": ["1627759", "1629014", "1630568", "1630573", "1631248"],
     "period": 4,
     "sub_rows": 6,
     "timeout_after": 0,
@@ -8332,9 +6488,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 287000,
-    "entries": [
-      "1630202"
-    ],
+    "entries": ["1630202"],
     "events": [
       {
         "description": "SUB out: D. Wolf",
@@ -8373,31 +6527,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1630573"
-    ],
+    "exits": ["1630573"],
     "first_sequence": 451,
     "game_id": "0022500637",
     "last_sequence": 456,
     "live_types": [],
     "marker_types": [],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629008",
-      "1629651",
-      "1641730",
-      "1642849",
-      "1642874"
-    ],
+    "opponent_before": ["1629008", "1629651", "1641730", "1642849", "1642874"],
     "opponent_rows_after": 2,
     "opponent_rows_before": 2,
-    "own_before": [
-      "1627759",
-      "1629014",
-      "1629674",
-      "1630573",
-      "1631248"
-    ],
+    "own_before": ["1627759", "1629014", "1629674", "1630573", "1631248"],
     "period": 4,
     "sub_rows": 6,
     "timeout_after": 0,
@@ -8406,9 +6546,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 219000,
-    "entries": [
-      "1630573"
-    ],
+    "entries": ["1630573"],
     "events": [
       {
         "description": "SUB out: N. Claxton",
@@ -8435,31 +6573,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1629674"
-    ],
+    "exits": ["1629674"],
     "first_sequence": 465,
     "game_id": "0022500637",
     "last_sequence": 468,
     "live_types": [],
     "marker_types": [],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629008",
-      "1629651",
-      "1641730",
-      "1642856",
-      "1642962"
-    ],
+    "opponent_before": ["1629008", "1629651", "1641730", "1642856", "1642962"],
     "opponent_rows_after": 1,
     "opponent_rows_before": 1,
-    "own_before": [
-      "1627759",
-      "1629014",
-      "1629674",
-      "1630202",
-      "1631248"
-    ],
+    "own_before": ["1627759", "1629014", "1629674", "1630202", "1631248"],
     "period": 4,
     "sub_rows": 4,
     "timeout_after": 0,
@@ -8518,9 +6642,7 @@
     "game_id": "0022500637",
     "last_sequence": 478,
     "live_types": [],
-    "marker_types": [
-      "timeout"
-    ],
+    "marker_types": ["timeout"],
     "non_sub_between_celtics": [],
     "opponent_before": null,
     "opponent_rows_after": 0,
@@ -8534,9 +6656,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 159000,
-    "entries": [
-      "1629674"
-    ],
+    "entries": ["1629674"],
     "events": [
       {
         "description": "N. Traore personal FOUL (1 PF)",
@@ -8557,33 +6677,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1631248"
-    ],
+    "exits": ["1631248"],
     "first_sequence": 480,
     "game_id": "0022500637",
     "last_sequence": 482,
     "live_types": [],
-    "marker_types": [
-      "foul"
-    ],
+    "marker_types": ["foul"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629008",
-      "1629651",
-      "1630533",
-      "1641730",
-      "1642849"
-    ],
+    "opponent_before": ["1629008", "1629651", "1630533", "1641730", "1642849"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1629014",
-      "1630202",
-      "1630573",
-      "1631248"
-    ],
+    "own_before": ["1627759", "1629014", "1630202", "1630573", "1631248"],
     "period": 4,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -8592,9 +6696,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 110000,
-    "entries": [
-      "1630568"
-    ],
+    "entries": ["1630568"],
     "events": [
       {
         "description": "MISS P. Pritchard 7' fadeaway Shot - blocked",
@@ -8633,36 +6735,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1629674"
-    ],
+    "exits": ["1629674"],
     "first_sequence": 485,
     "game_id": "0022500637",
     "last_sequence": 490,
-    "live_types": [
-      "field_goal",
-      "rebound"
-    ],
-    "marker_types": [
-      "foul"
-    ],
+    "live_types": ["field_goal", "rebound"],
+    "marker_types": ["foul"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629008",
-      "1629651",
-      "1630533",
-      "1641730",
-      "1642849"
-    ],
+    "opponent_before": ["1629008", "1629651", "1630533", "1641730", "1642849"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1629014",
-      "1629674",
-      "1630202",
-      "1630573"
-    ],
+    "own_before": ["1627759", "1629014", "1629674", "1630202", "1630573"],
     "period": 4,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -8671,9 +6754,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 11000,
-    "entries": [
-      "1642864"
-    ],
+    "entries": ["1642864"],
     "events": [
       {
         "description": "M. Porter Jr. personal FOUL (3 PF) (Simons 2 FT)",
@@ -8712,36 +6793,17 @@
         "type": "free_throw"
       }
     ],
-    "exits": [
-      "1630568"
-    ],
+    "exits": ["1630568"],
     "first_sequence": 509,
     "game_id": "0022500637",
     "last_sequence": 514,
-    "live_types": [
-      "rebound"
-    ],
-    "marker_types": [
-      "foul",
-      "free_throw"
-    ],
+    "live_types": ["rebound"],
+    "marker_types": ["foul", "free_throw"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629008",
-      "1629651",
-      "1630533",
-      "1641730",
-      "1642849"
-    ],
+    "opponent_before": ["1629008", "1629651", "1630533", "1641730", "1642849"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1629014",
-      "1630202",
-      "1630568",
-      "1630573"
-    ],
+    "own_before": ["1627759", "1629014", "1630202", "1630568", "1630573"],
     "period": 4,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -8750,9 +6812,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 1900,
-    "entries": [
-      "1631248"
-    ],
+    "entries": ["1631248"],
     "events": [
       {
         "description": "N. Claxton REBOUND (Off:3 Def:3)",
@@ -8797,36 +6857,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1642864"
-    ],
+    "exits": ["1642864"],
     "first_sequence": 516,
     "game_id": "0022500637",
     "last_sequence": 522,
-    "live_types": [
-      "field_goal",
-      "rebound"
-    ],
-    "marker_types": [
-      "timeout"
-    ],
+    "live_types": ["field_goal", "rebound"],
+    "marker_types": ["timeout"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629008",
-      "1629651",
-      "1630533",
-      "1641730",
-      "1642849"
-    ],
+    "opponent_before": ["1629008", "1629651", "1630533", "1641730", "1642849"],
     "opponent_rows_after": 1,
     "opponent_rows_before": 1,
-    "own_before": [
-      "1627759",
-      "1629014",
-      "1630202",
-      "1630573",
-      "1642864"
-    ],
+    "own_before": ["1627759", "1629014", "1630202", "1630573", "1642864"],
     "period": 4,
     "sub_rows": 4,
     "timeout_after": 0,
@@ -8835,9 +6876,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 300000,
-    "entries": [
-      "1630568"
-    ],
+    "entries": ["1630568"],
     "events": [
       {
         "description": "SUB out: D. Powell",
@@ -8870,33 +6909,17 @@
         "type": "period_start"
       }
     ],
-    "exits": [
-      "1631248"
-    ],
+    "exits": ["1631248"],
     "first_sequence": 526,
     "game_id": "0022500637",
     "last_sequence": 530,
     "live_types": [],
-    "marker_types": [
-      "period_start"
-    ],
+    "marker_types": ["period_start"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629008",
-      "1629651",
-      "1630533",
-      "1641730",
-      "1642962"
-    ],
+    "opponent_before": ["1629008", "1629651", "1630533", "1641730", "1642962"],
     "opponent_rows_after": 1,
     "opponent_rows_before": 1,
-    "own_before": [
-      "1627759",
-      "1629014",
-      "1630202",
-      "1630573",
-      "1631248"
-    ],
+    "own_before": ["1627759", "1629014", "1630202", "1630573", "1631248"],
     "period": 5,
     "sub_rows": 4,
     "timeout_after": 0,
@@ -8905,9 +6928,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 223000,
-    "entries": [
-      "1631248"
-    ],
+    "entries": ["1631248"],
     "events": [
       {
         "description": "L. Garza personal FOUL (4 PF)",
@@ -8928,33 +6949,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1629014"
-    ],
+    "exits": ["1629014"],
     "first_sequence": 540,
     "game_id": "0022500637",
     "last_sequence": 542,
     "live_types": [],
-    "marker_types": [
-      "foul"
-    ],
+    "marker_types": ["foul"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629008",
-      "1629651",
-      "1630533",
-      "1641730",
-      "1642849"
-    ],
+    "opponent_before": ["1629008", "1629651", "1630533", "1641730", "1642849"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1629014",
-      "1630202",
-      "1630568",
-      "1630573"
-    ],
+    "own_before": ["1627759", "1629014", "1630202", "1630568", "1630573"],
     "period": 5,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -8963,9 +6968,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 179000,
-    "entries": [
-      "1642864"
-    ],
+    "entries": ["1642864"],
     "events": [
       {
         "description": "L. Garza shooting personal FOUL (6 PF) (Traore 2 FT)",
@@ -8998,34 +7001,17 @@
         "type": "free_throw"
       }
     ],
-    "exits": [
-      "1630568"
-    ],
+    "exits": ["1630568"],
     "first_sequence": 547,
     "game_id": "0022500637",
     "last_sequence": 551,
     "live_types": [],
-    "marker_types": [
-      "foul",
-      "free_throw"
-    ],
+    "marker_types": ["foul", "free_throw"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629008",
-      "1629651",
-      "1630533",
-      "1641730",
-      "1642849"
-    ],
+    "opponent_before": ["1629008", "1629651", "1630533", "1641730", "1642849"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1630202",
-      "1630568",
-      "1630573",
-      "1631248"
-    ],
+    "own_before": ["1627759", "1630202", "1630568", "1630573", "1631248"],
     "period": 5,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -9034,9 +7020,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 40800,
-    "entries": [
-      "1629014"
-    ],
+    "entries": ["1629014"],
     "events": [
       {
         "description": "BOS Timeout",
@@ -9057,33 +7041,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1642864"
-    ],
+    "exits": ["1642864"],
     "first_sequence": 574,
     "game_id": "0022500637",
     "last_sequence": 576,
     "live_types": [],
-    "marker_types": [
-      "timeout"
-    ],
+    "marker_types": ["timeout"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629008",
-      "1629651",
-      "1630533",
-      "1641730",
-      "1642849"
-    ],
+    "opponent_before": ["1629008", "1629651", "1630533", "1641730", "1642849"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1630202",
-      "1630573",
-      "1631248",
-      "1642864"
-    ],
+    "own_before": ["1627759", "1630202", "1630573", "1631248", "1642864"],
     "period": 5,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -9130,10 +7098,7 @@
     "game_id": "0022500637",
     "last_sequence": 583,
     "live_types": [],
-    "marker_types": [
-      "foul",
-      "free_throw"
-    ],
+    "marker_types": ["foul", "free_throw"],
     "non_sub_between_celtics": [],
     "opponent_before": null,
     "opponent_rows_after": 0,
@@ -9147,9 +7112,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 7900,
-    "entries": [
-      "1642873"
-    ],
+    "entries": ["1642873"],
     "events": [
       {
         "description": "Z. Williams REBOUND (Off:1 Def:5)",
@@ -9188,36 +7151,17 @@
         "type": "free_throw"
       }
     ],
-    "exits": [
-      "1631248"
-    ],
+    "exits": ["1631248"],
     "first_sequence": 586,
     "game_id": "0022500637",
     "last_sequence": 591,
-    "live_types": [
-      "rebound"
-    ],
-    "marker_types": [
-      "foul",
-      "free_throw"
-    ],
+    "live_types": ["rebound"],
+    "marker_types": ["foul", "free_throw"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629651",
-      "1630533",
-      "1641730",
-      "1642849",
-      "1642962"
-    ],
+    "opponent_before": ["1629651", "1630533", "1641730", "1642849", "1642962"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1629014",
-      "1630202",
-      "1630573",
-      "1631248"
-    ],
+    "own_before": ["1627759", "1629014", "1630202", "1630573", "1631248"],
     "period": 5,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -9226,10 +7170,7 @@
   {
     "celtics_rows": 4,
     "clock_ms": 3900,
-    "entries": [
-      "1631248",
-      "1642864"
-    ],
+    "entries": ["1631248", "1642864"],
     "events": [
       {
         "description": "BKN Timeout",
@@ -9274,34 +7215,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1629014",
-      "1642873"
-    ],
+    "exits": ["1629014", "1642873"],
     "first_sequence": 593,
     "game_id": "0022500637",
     "last_sequence": 599,
     "live_types": [],
-    "marker_types": [
-      "timeout"
-    ],
+    "marker_types": ["timeout"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629651",
-      "1630533",
-      "1641730",
-      "1642849",
-      "1642962"
-    ],
+    "opponent_before": ["1629651", "1630533", "1641730", "1642849", "1642962"],
     "opponent_rows_after": 1,
     "opponent_rows_before": 1,
-    "own_before": [
-      "1627759",
-      "1629014",
-      "1630202",
-      "1630573",
-      "1642873"
-    ],
+    "own_before": ["1627759", "1629014", "1630202", "1630573", "1642873"],
     "period": 5,
     "sub_rows": 6,
     "timeout_after": 0,
@@ -9310,9 +7234,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 2800,
-    "entries": [
-      "1642873"
-    ],
+    "entries": ["1642873"],
     "events": [
       {
         "description": "P. Pritchard take personal FOUL (2 PF) (Traore 2 FT)",
@@ -9357,34 +7279,17 @@
         "type": "free_throw"
       }
     ],
-    "exits": [
-      "1642864"
-    ],
+    "exits": ["1642864"],
     "first_sequence": 600,
     "game_id": "0022500637",
     "last_sequence": 606,
     "live_types": [],
-    "marker_types": [
-      "foul",
-      "free_throw"
-    ],
+    "marker_types": ["foul", "free_throw"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629008",
-      "1630533",
-      "1641730",
-      "1642849",
-      "1642962"
-    ],
+    "opponent_before": ["1629008", "1630533", "1641730", "1642849", "1642962"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 2,
-    "own_before": [
-      "1627759",
-      "1630202",
-      "1630573",
-      "1631248",
-      "1642864"
-    ],
+    "own_before": ["1627759", "1630202", "1630573", "1631248", "1642864"],
     "period": 5,
     "sub_rows": 4,
     "timeout_after": 0,
@@ -9393,9 +7298,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 2500,
-    "entries": [
-      "1642864"
-    ],
+    "entries": ["1642864"],
     "events": [
       {
         "description": "B. Scheierman REBOUND (Off:1 Def:6)",
@@ -9434,35 +7337,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1642873"
-    ],
+    "exits": ["1642873"],
     "first_sequence": 607,
     "game_id": "0022500637",
     "last_sequence": 612,
-    "live_types": [
-      "rebound"
-    ],
-    "marker_types": [
-      "timeout"
-    ],
+    "live_types": ["rebound"],
+    "marker_types": ["timeout"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629651",
-      "1630533",
-      "1641730",
-      "1642849",
-      "1642962"
-    ],
+    "opponent_before": ["1629651", "1630533", "1641730", "1642849", "1642962"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 2,
-    "own_before": [
-      "1627759",
-      "1630202",
-      "1630573",
-      "1631248",
-      "1642873"
-    ],
+    "own_before": ["1627759", "1630202", "1630573", "1631248", "1642873"],
     "period": 5,
     "sub_rows": 4,
     "timeout_after": 0,
@@ -9471,9 +7356,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 400,
-    "entries": [
-      "1642873"
-    ],
+    "entries": ["1642873"],
     "events": [
       {
         "description": "H. Gonz\u00e1lez 3PT  (10 PTS) (B. Scheierman 3 AST)",
@@ -9500,35 +7383,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1630202"
-    ],
+    "exits": ["1630202"],
     "first_sequence": 613,
     "game_id": "0022500637",
     "last_sequence": 616,
-    "live_types": [
-      "field_goal"
-    ],
-    "marker_types": [
-      "timeout"
-    ],
+    "live_types": ["field_goal"],
+    "marker_types": ["timeout"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629008",
-      "1629651",
-      "1630533",
-      "1641730",
-      "1642962"
-    ],
+    "opponent_before": ["1629008", "1629651", "1630533", "1641730", "1642962"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1630202",
-      "1630573",
-      "1631248",
-      "1642864"
-    ],
+    "own_before": ["1627759", "1630202", "1630573", "1631248", "1642864"],
     "period": 5,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -9537,10 +7402,7 @@
   {
     "celtics_rows": 4,
     "clock_ms": 300000,
-    "entries": [
-      "1630202",
-      "1629014"
-    ],
+    "entries": ["1630202", "1629014"],
     "events": [
       {
         "description": "SUB out: D. Powell",
@@ -9585,34 +7447,17 @@
         "type": "period_start"
       }
     ],
-    "exits": [
-      "1642864",
-      "1630573"
-    ],
+    "exits": ["1642864", "1630573"],
     "first_sequence": 620,
     "game_id": "0022500637",
     "last_sequence": 626,
     "live_types": [],
-    "marker_types": [
-      "period_start"
-    ],
+    "marker_types": ["period_start"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629008",
-      "1629651",
-      "1630533",
-      "1641730",
-      "1642962"
-    ],
+    "opponent_before": ["1629008", "1629651", "1630533", "1641730", "1642962"],
     "opponent_rows_after": 1,
     "opponent_rows_before": 1,
-    "own_before": [
-      "1627759",
-      "1630573",
-      "1631248",
-      "1642864",
-      "1642873"
-    ],
+    "own_before": ["1627759", "1630573", "1631248", "1642864", "1642873"],
     "period": 6,
     "sub_rows": 6,
     "timeout_after": 0,
@@ -9621,9 +7466,7 @@
   {
     "celtics_rows": 2,
     "clock_ms": 155000,
-    "entries": [
-      "1630573"
-    ],
+    "entries": ["1630573"],
     "events": [
       {
         "description": "N. Traore shooting personal FOUL (3 PF) (Brown 2 FT)",
@@ -9656,34 +7499,17 @@
         "type": "free_throw"
       }
     ],
-    "exits": [
-      "1629014"
-    ],
+    "exits": ["1629014"],
     "first_sequence": 647,
     "game_id": "0022500637",
     "last_sequence": 651,
     "live_types": [],
-    "marker_types": [
-      "foul",
-      "free_throw"
-    ],
+    "marker_types": ["foul", "free_throw"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1629008",
-      "1629651",
-      "1630533",
-      "1641730",
-      "1642849"
-    ],
+    "opponent_before": ["1629008", "1629651", "1630533", "1641730", "1642849"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1629014",
-      "1630202",
-      "1631248",
-      "1642873"
-    ],
+    "own_before": ["1627759", "1629014", "1630202", "1631248", "1642873"],
     "period": 6,
     "sub_rows": 2,
     "timeout_after": 0,
@@ -9692,10 +7518,7 @@
   {
     "celtics_rows": 4,
     "clock_ms": 472000,
-    "entries": [
-      "1631248",
-      "1642873"
-    ],
+    "entries": ["1631248", "1642873"],
     "events": [
       {
         "description": "T. Camara personal FOUL (1 PF)",
@@ -9734,37 +7557,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1630573",
-      "1629674"
-    ],
+    "exits": ["1630573", "1629674"],
     "first_sequence": 346,
     "game_id": "0022500660",
     "last_sequence": 351,
     "live_types": [],
-    "marker_types": [
-      "foul",
-      "timeout"
-    ],
-    "non_sub_between_celtics": [
-      "timeout"
-    ],
-    "opponent_before": [
-      "1629057",
-      "1631101",
-      "1631321",
-      "1641739",
-      "201950"
-    ],
+    "marker_types": ["foul", "timeout"],
+    "non_sub_between_celtics": ["timeout"],
+    "opponent_before": ["1629057", "1631101", "1631321", "1641739", "201950"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1628401",
-      "1629674",
-      "1630202",
-      "1630573"
-    ],
+    "own_before": ["1627759", "1628401", "1629674", "1630202", "1630573"],
     "period": 3,
     "sub_rows": 4,
     "timeout_after": 1,
@@ -9773,10 +7576,7 @@
   {
     "celtics_rows": 4,
     "clock_ms": 800,
-    "entries": [
-      "1629674",
-      "1631199"
-    ],
+    "entries": ["1629674", "1631199"],
     "events": [
       {
         "description": "C. Holmgren REBOUND (Off:3 Def:6)",
@@ -9833,41 +7633,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1631199",
-      "1629674"
-    ],
+    "exits": ["1631199", "1629674"],
     "first_sequence": 530,
     "game_id": "0022500959",
     "last_sequence": 538,
-    "live_types": [
-      "rebound"
-    ],
-    "marker_types": [
-      "foul",
-      "free_throw",
-      "timeout"
-    ],
-    "non_sub_between_celtics": [
-      "free_throw",
-      "timeout"
-    ],
-    "opponent_before": [
-      "1627936",
-      "1628983",
-      "1629652",
-      "1631096",
-      "1641717"
-    ],
+    "live_types": ["rebound"],
+    "marker_types": ["foul", "free_throw", "timeout"],
+    "non_sub_between_celtics": ["free_throw", "timeout"],
+    "opponent_before": ["1627936", "1628983", "1629652", "1631096", "1641717"],
     "opponent_rows_after": 0,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1630202",
-      "1630573",
-      "1631199",
-      "1631248"
-    ],
+    "own_before": ["1627759", "1630202", "1630573", "1631199", "1631248"],
     "period": 4,
     "sub_rows": 4,
     "timeout_after": 1,
@@ -9876,10 +7652,7 @@
   {
     "celtics_rows": 4,
     "clock_ms": 8700,
-    "entries": [
-      "1630573",
-      "1631248"
-    ],
+    "entries": ["1630573", "1631248"],
     "events": [
       {
         "description": "H. Highsmith take personal FOUL (3 PF) (Pritchard 2 FT)",
@@ -9990,39 +7763,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1628401",
-      "1630202"
-    ],
+    "exits": ["1628401", "1630202"],
     "first_sequence": 544,
     "game_id": "0022500986",
     "last_sequence": 561,
     "live_types": [],
-    "marker_types": [
-      "foul",
-      "free_throw",
-      "timeout"
-    ],
-    "non_sub_between_celtics": [
-      "free_throw",
-      "timeout"
-    ],
-    "opponent_before": [
-      "1626164",
-      "1628960",
-      "1629312",
-      "1630692",
-      "1642345"
-    ],
+    "marker_types": ["foul", "free_throw", "timeout"],
+    "non_sub_between_celtics": ["free_throw", "timeout"],
+    "opponent_before": ["1626164", "1628960", "1629312", "1630692", "1642345"],
     "opponent_rows_after": 10,
     "opponent_rows_before": 0,
-    "own_before": [
-      "1627759",
-      "1628369",
-      "1628401",
-      "1629674",
-      "1630202"
-    ],
+    "own_before": ["1627759", "1628369", "1628401", "1629674", "1630202"],
     "period": 4,
     "sub_rows": 14,
     "timeout_after": 1,
@@ -10031,10 +7782,7 @@
   {
     "celtics_rows": 4,
     "clock_ms": 357000,
-    "entries": [
-      "1631248",
-      "1641775"
-    ],
+    "entries": ["1631248", "1641775"],
     "events": [
       {
         "description": "J. Tatum 26' 3PT  (32 PTS)",
@@ -10097,36 +7845,17 @@
         "type": "substitution"
       }
     ],
-    "exits": [
-      "1641775",
-      "1628369"
-    ],
+    "exits": ["1641775", "1628369"],
     "first_sequence": 455,
     "game_id": "0022501085",
     "last_sequence": 464,
-    "live_types": [
-      "field_goal"
-    ],
-    "marker_types": [
-      "timeout"
-    ],
+    "live_types": ["field_goal"],
+    "marker_types": ["timeout"],
     "non_sub_between_celtics": [],
-    "opponent_before": [
-      "1628970",
-      "1630163",
-      "1641706",
-      "1642851",
-      "1642883"
-    ],
+    "opponent_before": ["1628970", "1630163", "1641706", "1642851", "1642883"],
     "opponent_rows_after": 2,
     "opponent_rows_before": 2,
-    "own_before": [
-      "1628369",
-      "1629674",
-      "1630202",
-      "1630573",
-      "1641775"
-    ],
+    "own_before": ["1628369", "1629674", "1630202", "1630573", "1641775"],
     "period": 4,
     "sub_rows": 8,
     "timeout_after": 0,

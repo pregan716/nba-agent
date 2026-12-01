@@ -37,13 +37,13 @@ nba/
 └── player-reference/2025-26-opening/    separate player-reference dataset
 ```
 
-| Prefix | Objects | Size | What it is |
-| --- | ---: | ---: | --- |
-| `releases/` | 38,147 | 16.7 GB | Published play-by-play datasets: Parquet tables, coverage and validation, plus copies of the raw bytes each release was built from. |
-| `raw/` | 44,348 | 2.65 GB | Everything collected from sources, exactly as received, with records of how and when it was collected. |
-| `injury-reports/` | 10,532 | 1.09 GB | Official NBA injury report PDFs and tables extracted from them. See the [injury report bucket guide](sports-nba-data-injuries.md). |
-| `player-reference/` | 3,035 | 41 MB | Historical player profiles and statistics through 2024–25. See [player reference](player-reference.md). |
-| `quality/` | 6 | 4.5 MB | Hash-named quality reports on the third-party rotation evidence. |
+| Prefix              | Objects |    Size | What it is                                                                                                                          |
+| ------------------- | ------: | ------: | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `releases/`         |  38,147 | 16.7 GB | Published play-by-play datasets: Parquet tables, coverage and validation, plus copies of the raw bytes each release was built from. |
+| `raw/`              |  44,348 | 2.65 GB | Everything collected from sources, exactly as received, with records of how and when it was collected.                              |
+| `injury-reports/`   |  10,532 | 1.09 GB | Official NBA injury report PDFs and tables extracted from them. See the [injury report bucket guide](sports-nba-data-injuries.md).  |
+| `player-reference/` |   3,035 |   41 MB | Historical player profiles and statistics through 2024–25. See [player reference](player-reference.md).                             |
+| `quality/`          |       6 |  4.5 MB | Hash-named quality reports on the third-party rotation evidence.                                                                    |
 
 `nba/_checks/` is used only by the credential check. It writes one disposable object and deletes it, so the prefix is normally empty.
 
@@ -58,11 +58,11 @@ They are the accepted two-season backfill, pinned in `config/datasets.json` sinc
 
 The other versions are kept for reproducibility. Don't use them for new work.
 
-| Versions | What they are |
-| --- | --- |
+| Versions                                                                                                      | What they are                                                 |
+| ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
 | `spo-771-full-v1-*`, `spo-768-full-v1-*`, `spo-767-full-v1-*`, `spo-763-full-v1-2025-26`, `spo-761-full-v1-*` | Earlier full-season releases, each superseded by the next fix |
-| `spo-727-review-v2-*` | Season-assembly samples with one detailed game per season |
-| `spo-725-review-v1-*`, `spo-722-review-v1-*` | Early per-game and coverage-only review samples |
+| `spo-727-review-v2-*`                                                                                         | Season-assembly samples with one detailed game per season     |
+| `spo-725-review-v1-*`, `spo-722-review-v1-*`                                                                  | Early per-game and coverage-only review samples               |
 
 Inside one release:
 
@@ -104,14 +104,14 @@ uv run --locked --extra publication nba-data release-query \
 
 `raw/` keeps the original evidence that the releases are built from.
 
-| Prefix | Contents | Notes |
-| --- | --- | --- |
-| `raw/sha256/<first two hex>/<sha256>.json` | Exact official NBA responses: play-by-play, box scores, rotations and schedules (9,781 objects) | Deduplicated: identical bytes are stored once, whichever run fetched them. The two-character folder is just the first two characters of the hash. |
-| `raw/documents/<sha256>.json` | Retrieval records (source, endpoint, parameters, UTC retrieval time, HTTP status, content hash), inventory snapshots and per-game job documents (24,135) | Each raw response has a retrieval record saying where and when it came from. |
-| `raw/runs/<run-version>/plan.json`, `manifest.json` | One folder per acquisition run (2,791), mostly per-game runs named `spo-730-validated-v2-<season>-<game>` | The plan is written when a run starts and the manifest only after every job finishes. 672 per-game runs have a plan but no manifest. Locate inputs through a release or selection manifest, not by listing runs. |
-| `raw/selections/<version>-<game>/manifest.json` | Pinned input choices for offline reconstruction (2,718), such as the complete official CDN pair chosen for a game | A selection records which existing raw inputs a rebuild uses. It is not a new acquisition, and the original failures remain recorded. [Repaired-input backfill](repaired-input-backfill.md). |
-| `raw/alternate/hoopstate/`, `raw/alternate/popcornmachine/` | Third-party game-flow HTML pages (`sha256/`) and their retrieval records (`documents/`) | Not official NBA data. Used only as qualified supporting evidence for missing rotations. [Alternate game-flow acquisition](alternate-gameflow-acquisition.md). |
-| `raw/supplemental/spo753/` | 20 recovered responses (official CDN pairs and PopcornMachine pages) plus 20 retrieval records | Used to repair specific games. [Alternate rotation repairs](alternate-rotation-repairs.md). |
+| Prefix                                                      | Contents                                                                                                                                                 | Notes                                                                                                                                                                                                            |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `raw/sha256/<first two hex>/<sha256>.json`                  | Exact official NBA responses: play-by-play, box scores, rotations and schedules (9,781 objects)                                                          | Deduplicated: identical bytes are stored once, whichever run fetched them. The two-character folder is just the first two characters of the hash.                                                                |
+| `raw/documents/<sha256>.json`                               | Retrieval records (source, endpoint, parameters, UTC retrieval time, HTTP status, content hash), inventory snapshots and per-game job documents (24,135) | Each raw response has a retrieval record saying where and when it came from.                                                                                                                                     |
+| `raw/runs/<run-version>/plan.json`, `manifest.json`         | One folder per acquisition run (2,791), mostly per-game runs named `spo-730-validated-v2-<season>-<game>`                                                | The plan is written when a run starts and the manifest only after every job finishes. 672 per-game runs have a plan but no manifest. Locate inputs through a release or selection manifest, not by listing runs. |
+| `raw/selections/<version>-<game>/manifest.json`             | Pinned input choices for offline reconstruction (2,718), such as the complete official CDN pair chosen for a game                                        | A selection records which existing raw inputs a rebuild uses. It is not a new acquisition, and the original failures remain recorded. [Repaired-input backfill](repaired-input-backfill.md).                     |
+| `raw/alternate/hoopstate/`, `raw/alternate/popcornmachine/` | Third-party game-flow HTML pages (`sha256/`) and their retrieval records (`documents/`)                                                                  | Not official NBA data. Used only as qualified supporting evidence for missing rotations. [Alternate game-flow acquisition](alternate-gameflow-acquisition.md).                                                   |
+| `raw/supplemental/spo753/`                                  | 20 recovered responses (official CDN pairs and PopcornMachine pages) plus 20 retrieval records                                                           | Used to repair specific games. [Alternate rotation repairs](alternate-rotation-repairs.md).                                                                                                                      |
 
 `quality/alternate-repairs/spo753/<sha256>/` holds the quality checks and the owner-accepted exceptions for that alternate evidence: `game-checks.jsonl.gz`, `summary.json` and `accepted-exceptions.json`.
 

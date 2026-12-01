@@ -45,16 +45,16 @@ P2 reads `snapshot_kind` and `season_inferred_identity_in_inputs` from trusted o
 
 ## Availability
 
-| Source | Convention |
-| --- | --- |
-| Odds | `requested_at`, never provider snapshot or backfill time |
-| PBP products | 9 a.m. Eastern on the next calendar morning; only regular-season games and products with `valid` coverage |
-| Schedule | Static schedule fields at the opening reference cutoff; outcome status is release-gated in P3 (see below) |
-| Injuries | Printed UTC report time; ambiguous Eastern timestamps use the later fold. Only matched regular-season rows and observed PDF fields are returned |
-| Player reference | Static at `2025-10-21T23:29:59Z` |
-| Posts | Version publication time. An original version can use publication time; unknown edited/hash-only version times are excluded and reported |
-| Lineups | Announcement posting time, preferred announcement only |
-| Coach media | Indexed publication time; livestream end for livestreams/premieres; end of Eastern day for day precision; review-required entries excluded |
+| Source           | Convention                                                                                                                                      |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Odds             | `requested_at`, never provider snapshot or backfill time                                                                                        |
+| PBP products     | 9 a.m. Eastern on the next calendar morning; only regular-season games and products with `valid` coverage                                       |
+| Schedule         | Static schedule fields at the opening reference cutoff; outcome status is release-gated in P3 (see below)                                       |
+| Injuries         | Printed UTC report time; ambiguous Eastern timestamps use the later fold. Only matched regular-season rows and observed PDF fields are returned |
+| Player reference | Static at `2025-10-21T23:29:59Z`                                                                                                                |
+| Posts            | Version publication time. An original version can use publication time; unknown edited/hash-only version times are excluded and reported        |
+| Lineups          | Announcement posting time, preferred announcement only                                                                                          |
+| Coach media      | Indexed publication time; livestream end for livestreams/premieres; end of Eastern day for day precision; review-required entries excluded      |
 
 These are the agreed replay conventions, not proof of historical delivery. P3 must
 use a strict cutoff for non-odds evidence and permit the scheduled-start odds
@@ -189,7 +189,6 @@ after the next-morning release gate. `resolveFrozen` voids postponed/cancelled g
 before considering any box scores; offline reports and released feedback therefore
 exclude them from scoring. Legacy records with an empty status retain their original
 fallback behavior; this change does not rewrite past immutable records.
-
 
 The pinned [PBP games dictionary](../config/dictionaries/pbp-0.1.0.md#games)
 defines `status` as `scheduled`, `in_progress`, `completed`, `postponed`,

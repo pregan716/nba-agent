@@ -24,8 +24,15 @@ The annotation is appended to the immutable record and appears in subsequent rep
 {
   "category": "stale beliefs",
   "explanation": "Explain the retained claim, eligible contradictory evidence, and later prediction; use actual recorded examples.",
-  "workspace": [{"sessionSeq": 123, "path": "notes.txt", "side": "after", "quote": "Exact recorded text"}],
-  "questions": [{"gameId": "GAME_ID", "questionId": "QUESTION_ID"}]
+  "workspace": [
+    {
+      "sessionSeq": 123,
+      "path": "notes.txt",
+      "side": "after",
+      "quote": "Exact recorded text"
+    }
+  ],
+  "questions": [{ "gameId": "GAME_ID", "questionId": "QUESTION_ID" }]
 }
 ```
 

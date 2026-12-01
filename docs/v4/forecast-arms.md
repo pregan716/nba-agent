@@ -21,11 +21,11 @@ Each tool result in the analyst’s model request includes the remaining token b
 
 Both arms can read the following JSON files directly from Python under the sandbox’s read-only `/data` mount. The host prepares them before the analyst clock starts.
 
-| Path | Contents |
-| --- | --- |
-| `/data/reference/tonight.json` | The current game’s `reference_projection({})` result, including its model hash. |
-| `/data/reference/history/<game_id>.json` | One file for each prior game listed by `reference_projection({list:true})`, with the identical forecast, errors, actuals and exclusion information returned for that ID. |
-| `/data/feedback.json` | The single `read_feedback({})` payload for this phase. In pregame it describes the preceding game, or gives the unavailable status on opening night. If the preceding game has yet to release, the file is absent. In postgame it describes the current game. |
+| Path                                     | Contents                                                                                                                                                                                                                                                      |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/data/reference/tonight.json`           | The current game’s `reference_projection({})` result, including its model hash.                                                                                                                                                                               |
+| `/data/reference/history/<game_id>.json` | One file for each prior game listed by `reference_projection({list:true})`, with the identical forecast, errors, actuals and exclusion information returned for that ID.                                                                                      |
+| `/data/feedback.json`                    | The single `read_feedback({})` payload for this phase. In pregame it describes the preceding game, or gives the unavailable status on opening night. If the preceding game has yet to release, the file is absent. In postgame it describes the current game. |
 
 The run record retains the reference forecast and model hash, validation calls and results, frozen forecast or missing status, and the released feedback payload. The release records costs known that morning. The game checkpoint includes postgame costs and elapsed time. Each arm uses only the analyst model role.
 
@@ -46,12 +46,12 @@ Game numbers are one-based. A fresh pilot defaults to games 1–10. An explicit 
 
 The extension uses `forecast-pilot-caps-v2`. Fresh pilots explicitly requesting an end past game 10 also use these caps for their whole run.
 
-| Limit | Pregame | Postgame |
-| --- | ---: | ---: |
-| Charged tokens | 260,000 | 225,000 |
-| Sandbox compute seconds | 300 | 300 |
-| Tool calls | 80 | 80 |
-| Wall seconds | 2,700 | 1,800 |
+| Limit                   | Pregame | Postgame |
+| ----------------------- | ------: | -------: |
+| Charged tokens          | 260,000 |  225,000 |
+| Sandbox compute seconds |     300 |      300 |
+| Tool calls              |      80 |       80 |
+| Wall seconds            |   2,700 |    1,800 |
 
 The warning fires at 80,000 tokens remaining and again at 40,000 (raised from 50,000 after the first attempt at games 11–20; the profile id changed from `forecast-pilot-caps-v1`). The profile retains the 0.1 cache-read weight, the 50,000-token memory cap and the original per-call sandbox limits. Pricing uses the Opus 4.6 standard schedule. These caps are approved for the pilot extension only. Games 11–20 will run again as warm-up for the scored experiment.
 

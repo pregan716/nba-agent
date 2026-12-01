@@ -30,12 +30,7 @@
       "scheduledStart": "2025-10-22T23:30:00.000Z",
       "hash": "9b6e71e3ae2b0c465824864ec7381390209b7c9022ade4403c5c528c46b0f9fc",
       "seconds": 51.68776544,
-      "rows": [
-        675125,
-        135025,
-        38166,
-        481442
-      ],
+      "rows": [675125, 135025, 38166, 481442],
       "parity": {
         "byteIdenticalStates": 66
       },
@@ -448,12 +443,7 @@
       "scheduledStart": "2025-10-24T23:30:00.000Z",
       "hash": "746ccbf65bd85f2e7abd7fc4148f380abb87b020fc0657761ab34ef45f4c475f",
       "seconds": 51.79843532399999,
-      "rows": [
-        684495,
-        136899,
-        38709,
-        488168
-      ],
+      "rows": [684495, 136899, 38709, 488168],
       "parity": {
         "byteIdenticalStates": 64
       },
@@ -866,12 +856,7 @@
       "scheduledStart": "2025-10-26T19:30:00.000Z",
       "hash": "824ce23fe7a95b4d0668aa16995cc9848ce32e4f92767df198b6cae906f64cc1",
       "seconds": 50.57343418600003,
-      "rows": [
-        695490,
-        139098,
-        39320,
-        495705
-      ],
+      "rows": [695490, 139098, 39320, 495705],
       "parity": {
         "byteIdenticalStates": 59
       },
@@ -1245,12 +1230,7 @@
       "scheduledStart": "2025-10-28T00:00:00.000Z",
       "hash": "d979a8a2e712f4049b10acdd919f46a36c5acab4182627d217bd00417527a373",
       "seconds": 47.163604995,
-      "rows": [
-        701170,
-        140234,
-        39664,
-        499932
-      ],
+      "rows": [701170, 140234, 39664, 499932],
       "parity": {
         "byteIdenticalStates": 62
       },
@@ -1624,12 +1604,7 @@
       "scheduledStart": "2025-10-29T23:00:00.000Z",
       "hash": "7d91c5582197d10ec1192bc6b768afc016c245ddd742b4901a2768a927fb7e8e",
       "seconds": 47.54352647299995,
-      "rows": [
-        711065,
-        142213,
-        40245,
-        507105
-      ],
+      "rows": [711065, 142213, 40245, 507105],
       "parity": {
         "byteIdenticalStates": 52
       },
@@ -2003,12 +1978,7 @@
       "scheduledStart": "2025-10-31T23:00:00.000Z",
       "hash": "0803a88df7b507fc8493033077671533600ca260567083427dfbb3223f20c2ce",
       "seconds": 48.68749751300004,
-      "rows": [
-        719560,
-        143912,
-        40736,
-        513156
-      ],
+      "rows": [719560, 143912, 40736, 513156],
       "parity": {
         "byteIdenticalStates": 52
       },
@@ -2382,12 +2352,7 @@
       "scheduledStart": "2025-11-02T00:00:00.000Z",
       "hash": "0a2948926fdcb66dfeb71c8a53a3a82dd939043d7551d78a55af0564ed5570ea",
       "seconds": 48.944768815000074,
-      "rows": [
-        724080,
-        144816,
-        41014,
-        516528
-      ],
+      "rows": [724080, 144816, 41014, 516528],
       "parity": {
         "byteIdenticalStates": 59
       },
@@ -2800,12 +2765,7 @@
       "scheduledStart": "2025-11-04T00:30:00.000Z",
       "hash": "278cfebbb3e7e17a630b99af8d086ad03d6fcc26f0ceb361a9edfe11fa5e950e",
       "seconds": 49.536657472999885,
-      "rows": [
-        732695,
-        146539,
-        41524,
-        522891
-      ],
+      "rows": [732695, 146539, 41524, 522891],
       "parity": {
         "byteIdenticalStates": 53
       },
@@ -3218,12 +3178,7 @@
       "scheduledStart": "2025-11-06T00:30:00.000Z",
       "hash": "10bceafdc3651b31016d6d86b7a3eb5f10afd92d80ba16beb3f52e81d1e9dc1f",
       "seconds": 49.91716795200016,
-      "rows": [
-        741655,
-        148331,
-        42051,
-        529403
-      ],
+      "rows": [741655, 148331, 42051, 529403],
       "parity": {
         "byteIdenticalStates": 58
       },
@@ -3597,12 +3552,7 @@
       "scheduledStart": "2025-11-08T00:00:00.000Z",
       "hash": "4da52de7056cdc02eeba9a4520202d8cb57d83cbb73516bc2f5a475900adcb05",
       "seconds": 52.692163183999945,
-      "rows": [
-        749030,
-        149806,
-        42481,
-        534739
-      ],
+      "rows": [749030, 149806, 42481, 534739],
       "parity": {
         "byteIdenticalStates": 59
       },

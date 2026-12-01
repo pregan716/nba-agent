@@ -4,28 +4,17 @@
       "celtics_substitution_rows": 0,
       "clock_remaining_ms": 309000,
       "contains_ejection": false,
-      "foul_subtypes": [
-        "technical"
-      ],
+      "foul_subtypes": ["technical"],
       "game_id": "0022500174",
       "period": 1,
-      "rows": [
-        "foul/technical",
-        "free_throw/1 of 1",
-        "rebound/offensive"
-      ],
-      "sequence_span": [
-        76,
-        78
-      ]
+      "rows": ["foul/technical", "free_throw/1 of 1", "rebound/offensive"],
+      "sequence_span": [76, 78]
     },
     {
       "celtics_substitution_rows": 0,
       "clock_remaining_ms": 355000,
       "contains_ejection": false,
-      "foul_subtypes": [
-        "technical"
-      ],
+      "foul_subtypes": ["technical"],
       "game_id": "0022500250",
       "period": 1,
       "rows": [
@@ -35,18 +24,13 @@
         "substitution/out",
         "substitution/in"
       ],
-      "sequence_span": [
-        73,
-        77
-      ]
+      "sequence_span": [73, 77]
     },
     {
       "celtics_substitution_rows": 0,
       "clock_remaining_ms": 363000,
       "contains_ejection": true,
-      "foul_subtypes": [
-        "technical"
-      ],
+      "foul_subtypes": ["technical"],
       "game_id": "0022500728",
       "period": 4,
       "rows": [
@@ -60,18 +44,13 @@
         "substitution/out",
         "substitution/in"
       ],
-      "sequence_span": [
-        484,
-        492
-      ]
+      "sequence_span": [484, 492]
     },
     {
       "celtics_substitution_rows": 6,
       "clock_remaining_ms": 218000,
       "contains_ejection": true,
-      "foul_subtypes": [
-        "technical"
-      ],
+      "foul_subtypes": ["technical"],
       "game_id": "0022500942",
       "period": 2,
       "rows": [
@@ -88,29 +67,17 @@
         "substitution/in",
         "substitution/in"
       ],
-      "sequence_span": [
-        218,
-        229
-      ]
+      "sequence_span": [218, 229]
     },
     {
       "celtics_substitution_rows": 0,
       "clock_remaining_ms": 483000,
       "contains_ejection": false,
-      "foul_subtypes": [
-        "technical"
-      ],
+      "foul_subtypes": ["technical"],
       "game_id": "0022501222",
       "period": 2,
-      "rows": [
-        "foul/technical",
-        "free_throw/1 of 1",
-        "rebound/offensive"
-      ],
-      "sequence_span": [
-        188,
-        190
-      ]
+      "rows": ["foul/technical", "free_throw/1 of 1", "rebound/offensive"],
+      "sequence_span": [188, 190]
     }
   ],
   "official_sample_qualifier_equality": {

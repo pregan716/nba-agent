@@ -6148,10 +6148,7 @@
       "playerName": "Jones, Dillon",
       "reason": "Ambiguous player name: Dillon Jones",
       "failure": "ambiguous",
-      "candidates": [
-        "1641794",
-        "196295686"
-      ],
+      "candidates": ["1641794", "196295686"],
       "observations": 1117,
       "evidence": {
         "bucket": "sports-nba-data",

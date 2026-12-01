@@ -8,12 +8,12 @@ The bucket currently contains one top-level prefix: `dev/`. Despite the name, th
 
 R2 stores objects identified by a **key**, which is their full path-like name. The folders shown in its browser are groups of objects sharing a prefix.
 
-| Term | Example | Meaning |
-| - | - | - |
-| Bucket | `sports-transcription` | The storage container |
-| Environment prefix | `dev/` | Prepended to this application's object keys |
-| Relative key | `audio/original/<hash>.mka` | The form stored in our manifests and used by the application |
-| Full R2 key | `dev/audio/original/<hash>.mka` | The form visible in the bucket browser |
+| Term               | Example                         | Meaning                                                      |
+| ------------------ | ------------------------------- | ------------------------------------------------------------ |
+| Bucket             | `sports-transcription`          | The storage container                                        |
+| Environment prefix | `dev/`                          | Prepended to this application's object keys                  |
+| Relative key       | `audio/original/<hash>.mka`     | The form stored in our manifests and used by the application |
+| Full R2 key        | `dev/audio/original/<hash>.mka` | The form visible in the bucket browser                       |
 
 The application adds `dev/` automatically. When following a manifest reference in the R2 browser, prepend it once. When supplying a relative key to the application, do not prepend it again. Angle-bracket placeholders such as `<hash>` in this guide illustrate a pattern; they are not literal object names.
 
@@ -21,20 +21,20 @@ The application adds `dev/` automatically. When following a manifest reference i
 
 All paths below sit inside `dev/`.
 
-| Location | What it contains | When you need it |
-| - | - | - |
-| `manifests/` | Published transcript records, organized by team, media ID, and run ID | Find the files and provenance for a transcription |
-| `media/` | Per-recording transcript JSON, readable text, sanitized provider responses, receipts, and transcription provenance | Read or inspect the transcription result |
-| `audio/` | Preserved audio, standardized audio, captions, and source metadata | Listen to a recording or inspect its source |
-| `acquisitions/` | Download and audio-preparation records, organized by team and media ID | Check which audio was acquired and how it was validated |
-| `discovery/` | Source responses, observations, configuration snapshots, and discovery-run reports | Understand how a candidate recording was found |
-| `ingestions/` | Receipts linking a selected discovery item, policy, acquisition, and transcript | Trace a recording through the connected pipeline |
-| `ingestion-batches/` | Reports for groups of requested ingestions, including completed, skipped, and failed outcomes | Investigate what happened in a batch |
-| `policies/acquisition/` | Snapshots of the source and uploader policy used for ingestion | Check the authorization context attached to a receipt |
-| `evaluation/` | Evaluation plans, screening evidence, review material, preview clips, and preparation records | Revisit evaluation and human-review evidence |
-| `decisions/paired-v1/` | Saved evidence for the paired provider-comparison decision | Revisit the provider choice |
-| `production-pilots/bos/` | Reports from bounded Boston production-pilot runs | Inspect pilot results rather than the whole season |
-| `backups/` | Operational database snapshots, their manifests, and retention-test objects | Recover the worker's job history |
+| Location                 | What it contains                                                                                                   | When you need it                                        |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------- |
+| `manifests/`             | Published transcript records, organized by team, media ID, and run ID                                              | Find the files and provenance for a transcription       |
+| `media/`                 | Per-recording transcript JSON, readable text, sanitized provider responses, receipts, and transcription provenance | Read or inspect the transcription result                |
+| `audio/`                 | Preserved audio, standardized audio, captions, and source metadata                                                 | Listen to a recording or inspect its source             |
+| `acquisitions/`          | Download and audio-preparation records, organized by team and media ID                                             | Check which audio was acquired and how it was validated |
+| `discovery/`             | Source responses, observations, configuration snapshots, and discovery-run reports                                 | Understand how a candidate recording was found          |
+| `ingestions/`            | Receipts linking a selected discovery item, policy, acquisition, and transcript                                    | Trace a recording through the connected pipeline        |
+| `ingestion-batches/`     | Reports for groups of requested ingestions, including completed, skipped, and failed outcomes                      | Investigate what happened in a batch                    |
+| `policies/acquisition/`  | Snapshots of the source and uploader policy used for ingestion                                                     | Check the authorization context attached to a receipt   |
+| `evaluation/`            | Evaluation plans, screening evidence, review material, preview clips, and preparation records                      | Revisit evaluation and human-review evidence            |
+| `decisions/paired-v1/`   | Saved evidence for the paired provider-comparison decision                                                         | Revisit the provider choice                             |
+| `production-pilots/bos/` | Reports from bounded Boston production-pilot runs                                                                  | Inspect pilot results rather than the whole season      |
+| `backups/`               | Operational database snapshots, their manifests, and retention-test objects                                        | Recover the worker's job history                        |
 
 Discovery, evaluation, and pilot records are evidence about work. Their presence does not by itself mean a recording has a completed transcript or has passed human review.
 
@@ -63,16 +63,16 @@ Some filenames also include a `-normalization_<hash>` suffix. This identifies a 
 
 Inside the manifest, these are the most useful fields:
 
-| Field | Follow it to find |
-| - | - |
-| `media.sources` | The original source page and source identifier |
-| `run.provider` and `run.model` | The transcription service and model |
-| `run.normalized` | Structured transcript JSON in our common format |
-| `artifacts.readable` | Plain text with timestamps and speaker labels |
-| `artifacts.audio` | Preserved original-codec audio |
-| `artifacts.derivative` | Standardized audio derivative |
-| `run.raw` | The provider's sanitized response |
-| `artifacts.provenance` | Processing settings, timing, usage estimates, and acquisition reference |
+| Field                          | Follow it to find                                                       |
+| ------------------------------ | ----------------------------------------------------------------------- |
+| `media.sources`                | The original source page and source identifier                          |
+| `run.provider` and `run.model` | The transcription service and model                                     |
+| `run.normalized`               | Structured transcript JSON in our common format                         |
+| `artifacts.readable`           | Plain text with timestamps and speaker labels                           |
+| `artifacts.audio`              | Preserved original-codec audio                                          |
+| `artifacts.derivative`         | Standardized audio derivative                                           |
+| `run.raw`                      | The provider's sanitized response                                       |
+| `artifacts.provenance`         | Processing settings, timing, usage estimates, and acquisition reference |
 
 “Normalized” has two different meanings here: `audio/normalized/` is standardized audio, while `run.normalized` is standardized transcript JSON.
 
@@ -132,11 +132,11 @@ Published objects are designed to be immutable: new evidence and versions get ne
 
 The active job database is on the EC2 worker at `/srv/sports-transcription/jobs.sqlite`. It tracks work in progress, provider job handles, reservations, and completion history. R2 stores snapshots of that operational database alongside the durable corpus.
 
-| Backup location | Purpose |
-| - | - |
-| `backups/databases/<destination>/<hash>.sqlite` | A consistent SQLite snapshot |
-| `backups/manifests/<destination>/<hash>.json` | The snapshot reference, timestamps, checksums, and state summary |
-| `backups/retention-probes/` | Objects used to test retention behavior, not recovery snapshots |
+| Backup location                                 | Purpose                                                          |
+| ----------------------------------------------- | ---------------------------------------------------------------- |
+| `backups/databases/<destination>/<hash>.sqlite` | A consistent SQLite snapshot                                     |
+| `backups/manifests/<destination>/<hash>.json`   | The snapshot reference, timestamps, checksums, and state summary |
+| `backups/retention-probes/`                     | Objects used to test retention behavior, not recovery snapshots  |
 
 The `r2_…` destination identifier binds a snapshot to its R2 endpoint, bucket, and prefix. It is not a team or recording ID. For recovery, select a backup manifest and follow the [backup runbook](https://github.com/pregan716/sports-transcription/blob/3e9636f5755daf6526e77a3be21aa8b885d425ff/docs/operational-backups.md); a database object without its published backup manifest is not a completed backup.
 
@@ -144,16 +144,16 @@ Transcript manifests can help reconstruct a corpus index, but they cannot recons
 
 # Quick lookup and references
 
-| I want to… | Start here |
-| - | - |
-| Read the season transcripts | Season index or generated local `README.md` |
-| Listen to one recording | Its manifest → `artifacts.audio` |
-| Inspect words, timestamps, and speaker labels | Its manifest → `run.normalized` |
-| See the provider's response | Its manifest → `run.raw` |
-| Understand a download or audio-validation issue | `acquisitions/` and `audio/source/` |
-| Investigate a missing or skipped item | Discovery report and ingestion-batch report; use the live job database for operational state |
-| Revisit screening or provider selection | `evaluation/` and `decisions/paired-v1/` |
-| Recover the worker | `backups/manifests/` and the backup runbook |
+| I want to…                                      | Start here                                                                                   |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Read the season transcripts                     | Season index or generated local `README.md`                                                  |
+| Listen to one recording                         | Its manifest → `artifacts.audio`                                                             |
+| Inspect words, timestamps, and speaker labels   | Its manifest → `run.normalized`                                                              |
+| See the provider's response                     | Its manifest → `run.raw`                                                                     |
+| Understand a download or audio-validation issue | `acquisitions/` and `audio/source/`                                                          |
+| Investigate a missing or skipped item           | Discovery report and ingestion-batch report; use the live job database for operational state |
+| Revisit screening or provider selection         | `evaluation/` and `decisions/paired-v1/`                                                     |
+| Recover the worker                              | `backups/manifests/` and the backup runbook                                                  |
 
 Bucket access requires authorized Cloudflare or application credentials. An object key is not a public download URL. Credentials are supplied through Doppler, not stored as files in the corpus; short-lived provider audio URLs are not stable links to share.
 

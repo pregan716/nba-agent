@@ -37,17 +37,17 @@ Paths below are relative to `nba/injury-reports/2025-26/`. `<hash>` represents a
 
 Older extraction versions and previous releases also remain in the bucket. The map shows the current data layout, not a list of files to load indiscriminately.
 
-| Folder | What it contains | When to use it |
-| --- | --- | --- |
-| `releases/` | A JSON manifest listing the player and team Parquet files, coverage and evidence keys, versions, input fingerprints, counts, and limitations. | Choose a reproducible version of the dataset. |
-| `coverage/` | One JSON record per inventory game and participating team, summarizing snapshot counts and interpretation categories. | Check coverage for a team-game before analyzing its history. |
-| `team-snapshots/` | Two team observations for every game successfully matched within a PDF, including a team that has no explicit row. | Distinguish listed players, pending submissions, corroborated empty lists, and unresolved absences. |
-| `curated/` | Game-linked player observations and explicit team placeholders, organized into daily Parquet files. | Query player status, injury reason, team, game, and report time. |
-| `evidence/` | Supporting URLs, publishers, excerpts, dates, assessment times, and audited PDF boundaries for empty-report interpretations. | Understand why an absent team was classified as having an empty injury list. |
-| `raw/` | Exact PDF bytes as acquired. | Read the original report or verify an extraction. |
-| `extracted/` | The parser’s JSONL observations for one PDF, before the release adds game links. | Inspect the extraction or rebuild query tables. |
-| `manifests/` | Acquisition records with source URLs, retrieval times, outcomes, and available raw/extracted file keys and hashes. | Trace where a file came from or investigate a failed retrieval. |
-| `discovery/` | Archived NBA page captures, archive indexes, discovered URL lists, and discovery metadata. | Audit how candidate PDF URLs were found. |
+| Folder            | What it contains                                                                                                                              | When to use it                                                                                      |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `releases/`       | A JSON manifest listing the player and team Parquet files, coverage and evidence keys, versions, input fingerprints, counts, and limitations. | Choose a reproducible version of the dataset.                                                       |
+| `coverage/`       | One JSON record per inventory game and participating team, summarizing snapshot counts and interpretation categories.                         | Check coverage for a team-game before analyzing its history.                                        |
+| `team-snapshots/` | Two team observations for every game successfully matched within a PDF, including a team that has no explicit row.                            | Distinguish listed players, pending submissions, corroborated empty lists, and unresolved absences. |
+| `curated/`        | Game-linked player observations and explicit team placeholders, organized into daily Parquet files.                                           | Query player status, injury reason, team, game, and report time.                                    |
+| `evidence/`       | Supporting URLs, publishers, excerpts, dates, assessment times, and audited PDF boundaries for empty-report interpretations.                  | Understand why an absent team was classified as having an empty injury list.                        |
+| `raw/`            | Exact PDF bytes as acquired.                                                                                                                  | Read the original report or verify an extraction.                                                   |
+| `extracted/`      | The parser’s JSONL observations for one PDF, before the release adds game links.                                                              | Inspect the extraction or rebuild query tables.                                                     |
+| `manifests/`      | Acquisition records with source URLs, retrieval times, outcomes, and available raw/extracted file keys and hashes.                            | Trace where a file came from or investigate a failed retrieval.                                     |
+| `discovery/`      | Archived NBA page captures, archive indexes, discovered URL lists, and discovery metadata.                                                    | Audit how candidate PDF URLs were found.                                                            |
 
 **JSON** stores one structured document. **JSONL** stores one JSON record per line. **Parquet** is a compressed table format suited to SQL and analytical tools. The `report_date` folder is the printed report’s Eastern calendar date, which may differ from the game date. The version labels identify the parser or team-snapshot format, not an NBA season.
 
@@ -66,12 +66,12 @@ A PDF with no matched entry for a game generates no team snapshots for that game
 
 ## What the team states mean
 
-| Observed in the PDF | Interpretation | Meaning |
-| --- | --- | --- |
-| `players_listed` | `players_listed` | The team has one or more player entries. Entries can include “Available,” rest, or G League assignments as well as injuries. |
-| `not_yet_submitted` | `not_yet_submitted` | The PDF explicitly says “NOT YET SUBMITTED.” |
-| `team_absent` | `empty_report_corroborated` | The matchup is present but this team has no row; dated supporting evidence corroborates an empty list for this audited interval. |
-| `team_absent` | `unresolved` | The matchup is present but this team has no row, and we have not established why. |
+| Observed in the PDF | Interpretation              | Meaning                                                                                                                          |
+| ------------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `players_listed`    | `players_listed`            | The team has one or more player entries. Entries can include “Available,” rest, or G League assignments as well as injuries.     |
+| `not_yet_submitted` | `not_yet_submitted`         | The PDF explicitly says “NOT YET SUBMITTED.”                                                                                     |
+| `team_absent`       | `empty_report_corroborated` | The matchup is present but this team has no row; dated supporting evidence corroborates an empty list for this audited interval. |
+| `team_absent`       | `unresolved`                | The matchup is present but this team has no row, and we have not established why.                                                |
 
 For example, Denver initially appeared as “NOT YET SUBMITTED” for its October 23 game against Golden State. Later PDFs listed Golden State but omitted Denver. Contemporary reporting corroborated Denver’s empty injury list. The dataset preserves the earlier placeholders and the later absence observations, with a separate evidence-backed interpretation. It does not invent Denver’s exact submission time.
 
@@ -93,17 +93,17 @@ As of October 20, 2026, use this release key within the bucket:
 nba/injury-reports/2025-26/releases/61f65449f459752a0ad06c0f41efd1cc8c13494f7b5f9c838f6536637c411c2e.json
 ```
 
-| Contents of this release | Count |
-| --- | ---: |
-| Distinct source PDFs | 5,025 |
-| Extracted player observations and team placeholders | 545,675 |
-| Team snapshots | 148,504 |
-| Daily player Parquet files | 170 |
-| Daily team Parquet files | 170 |
-| Regular-season games in the inventory | 1,230 |
-| Regular-season team-games with player entries or corroborated empty reports | 2,460 |
-| Corroborated empty snapshots across eight audited team-games | 174 |
-| Other absent-team snapshots still unresolved | 153 |
+| Contents of this release                                                    |   Count |
+| --------------------------------------------------------------------------- | ------: |
+| Distinct source PDFs                                                        |   5,025 |
+| Extracted player observations and team placeholders                         | 545,675 |
+| Team snapshots                                                              | 148,504 |
+| Daily player Parquet files                                                  |     170 |
+| Daily team Parquet files                                                    |     170 |
+| Regular-season games in the inventory                                       |   1,230 |
+| Regular-season team-games with player entries or corroborated empty reports |   2,460 |
+| Corroborated empty snapshots across eight audited team-games                |     174 |
+| Other absent-team snapshots still unresolved                                |     153 |
 
 These are counts for the selected release, not a count of every historical object in the bucket. No preseason PDFs have been acquired. The player dataset retains 2,822 unmatched rows, including the excluded NBA Cup championship and four game-date/matchup combinations. Having coverage for every regular-season team-game does not establish that every published update was acquired; the release’s `complete` flag remains false.
 

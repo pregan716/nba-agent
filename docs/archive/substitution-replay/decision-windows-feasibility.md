@@ -44,18 +44,18 @@ A **clock bucket** is a maximal consecutive run at the same `(period, clock_rema
 
 ## 1. Stoppage identification
 
-| Diagnostic marker (`type`, and `subtype` where needed) | Effective events |
-| --- | ---: |
-| `foul`: `personal` / `offensive` / `technical` | 2,800 / 270 / 65 |
-| `timeout`: `full` / `challenge` | 870 / 17 |
-| `free_throw`: `1 of 1` | 427 |
-| `free_throw`: `1 of 2` / `2 of 2` | 1,326 / 1,326 |
-| `free_throw`: `1 of 3` / `2 of 3` / `3 of 3` | 65 / 65 / 65 |
-| `period_start` / `period_end` | 330 / 330 |
+| Diagnostic marker (`type`, and `subtype` where needed)                          | Effective events |
+| ------------------------------------------------------------------------------- | ---------------: |
+| `foul`: `personal` / `offensive` / `technical`                                  | 2,800 / 270 / 65 |
+| `timeout`: `full` / `challenge`                                                 |         870 / 17 |
+| `free_throw`: `1 of 1`                                                          |              427 |
+| `free_throw`: `1 of 2` / `2 of 2`                                               |    1,326 / 1,326 |
+| `free_throw`: `1 of 3` / `2 of 3` / `3 of 3`                                    |     65 / 65 / 65 |
+| `period_start` / `period_end`                                                   |        330 / 330 |
 | `violation`: `kicked ball` / `delay-of-game` / `defensive goaltending` / `lane` | 29 / 25 / 23 / 6 |
-| `turnover` with dead-ball subtypes listed below | 921 |
-| `ejection`: `other` | 3 |
-| Explicit replay-review event type | 0 |
+| `turnover` with dead-ball subtypes listed below                                 |              921 |
+| `ejection`: `other`                                                             |                3 |
+| Explicit replay-review event type                                               |                0 |
 
 The 921 turnover markers are `out-of-bounds` 397, `offensive foul` 272, `shot clock` 108, `traveling` 83, `backcourt` 17, `3-second-violation` 11, `offensive goaltending` 9, `5-second-violation` 7, `discontinued dribble` 7, `double dribble` 4, `offensive-kicked-ball` 3, `8-second-violation` 2, and `jumpball violation` 1. `bad pass` (623) and `lost ball` (489) are not independently dead-ball markers. Offensive-foul and turnover rows may describe the same whistle; do not count both as opportunities.
 
@@ -69,11 +69,11 @@ Free-throw numbers and totals are populated on all 3,274 attempts (zero nulls in
 
 ## 2. Substitution grouping
 
-| Grouping | Groups | One entry | Two entries | Three or more entries |
-| --- | ---: | ---: | ---: | ---: |
-| Both teams combined, same clock | 2,506 | 1,200 | 617 | 689 |
-| Celtics only, same clock | 1,683 | 1,105 | 409 | 169 |
-| Celtics only, contiguous same-clock substitution block | 1,699 | 1,133 | 399 | 167 |
+| Grouping                                               | Groups | One entry | Two entries | Three or more entries |
+| ------------------------------------------------------ | -----: | --------: | ----------: | --------------------: |
+| Both teams combined, same clock                        |  2,506 |     1,200 |         617 |                   689 |
+| Celtics only, same clock                               |  1,683 |     1,105 |         409 |                   169 |
+| Celtics only, contiguous same-clock substitution block |  1,699 |     1,133 |         399 |                   167 |
 
 There are **10,064 substitution rows** across both teams (5,032 in, 5,032 out). Celtics contribute **2,475 entries and 2,475 exits**. Every Celtics clock bucket has equal entry and exit counts, but **8 have a player in both sets**, so equal counts do not establish a valid single action.
 
@@ -86,7 +86,7 @@ There are **10,064 substitution rows** across both teams (5,032 in, 5,032 out). 
 
 All 16 are retained in the group evidence with intervening descriptions. There are **2,535** contiguous same-clock substitution blocks across both teams. Contiguity alone is also insufficient: three runs cross clocks (`0022500250`, `0022500728`, `0022500741`). Both order and clock must be checked. Raw in-period entry events number **2,039**, while player stints have **2,036** substitution starts. Three games differ by one: `0022500193` (29 versus 28), `0022500358` (27 versus 26), and `0022501085` (25 versus 24). The first and third contain a player exiting and re-entering within one contiguous batch (Brown at 360–367; Walsh at 457–464); the Toronto case has the timeout-separated White return at 84–92 shown in the group evidence. Stint products therefore must not be treated as an independent exact count of raw replacement events. Retain `stint_action_count_mismatch` for qualification review rather than silently netting these actions.
 
-Zero substitution events, and zero events of any type, have a non-null `order_repair_reason`. That is evidence of no *recorded* repairs, not proof of real-world ordering accuracy.
+Zero substitution events, and zero events of any type, have a non-null `order_repair_reason`. That is evidence of no _recorded_ repairs, not proof of real-world ordering accuracy.
 
 ## 3. Lineup completeness
 
@@ -120,11 +120,11 @@ The feed order is stable and auditable; it does not record the referee's beckoni
 
 ## 7. Gap games
 
-| Game | Events | Home lineup nulls | Away lineup nulls | Marker buckets | Buckets with unknown either five | Celtics substitution buckets |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `0022400061` (Oct 22, 2024) | 453 | 77 (17.00%) | 0 | 53 | 10 | 13 |
-| `0022400230` (Nov 16, 2024) | 563 | 0 | 51 (9.06%) | 72 | 7 | 18 |
-| `0022500338` (Dec 5, 2025) | 533 | 0 | 0 | 63 | 0 | 22 |
+| Game                        | Events | Home lineup nulls | Away lineup nulls | Marker buckets | Buckets with unknown either five | Celtics substitution buckets |
+| --------------------------- | -----: | ----------------: | ----------------: | -------------: | -------------------------------: | ---------------------------: |
+| `0022400061` (Oct 22, 2024) |    453 |       77 (17.00%) |                 0 |             53 |                               10 |                           13 |
+| `0022400230` (Nov 16, 2024) |    563 |                 0 |        51 (9.06%) |             72 |                                7 |                           18 |
+| `0022500338` (Dec 5, 2025)  |    533 |                 0 |                 0 |             63 |                                0 |                           22 |
 
 The two historical games have valid normalization, partial lineups, failed stints and possessions, and partial summaries. The October game has five `unresolved_lineup` findings and one `rotation_rejected`; the November game has four `unresolved_lineup` findings. The November missing five is the **opponent** (Toronto), so looking only at Celtics completeness misses it. Neither game has player stints. The ordinary adapter must continue serving the incomplete products as absent. Diagnostic event counts do not certify the remaining windows for state-v1.
 
@@ -136,11 +136,11 @@ Selected deliberately: opener `0022500083` (Philadelphia at Boston, Oct 22), the
 
 The live CDN returned HTTP 403 during this task. The check instead uses the **exact archived official NBA `cdn_pbp` and `cdn_box` responses**, retrieved through their release `raw_objects` references and SHA-256 verified. Their official endpoint URLs, hashes and retrieval times are in provenance. This checks the transformation against its official source, **not an independent contemporary revision or video ground truth**.
 
-| Game | Official / release events | Marker buckets | No-Celtics-sub marker buckets | Celtics out+in rows | Player entries | Celtics substitution buckets / blocks | Period transitions |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `0022500083` | 586 / 586 | 76 | 51 | 78 | 39 | 29 / 29 | 3 |
-| `0022500637` | 677 / 677 | 89 | 58 | 90 | 45 | 36 / 36 | 5 |
-| `0022500338` | 533 / 533 | 63 | 43 | 64 | 32 | 22 / 22 | 3 |
+| Game         | Official / release events | Marker buckets | No-Celtics-sub marker buckets | Celtics out+in rows | Player entries | Celtics substitution buckets / blocks | Period transitions |
+| ------------ | ------------------------: | -------------: | ----------------------------: | ------------------: | -------------: | ------------------------------------: | -----------------: |
+| `0022500083` |                 586 / 586 |             76 |                            51 |                  78 |             39 |                               29 / 29 |                  3 |
+| `0022500637` |                 677 / 677 |             89 |                            58 |                  90 |             45 |                               36 / 36 |                  5 |
+| `0022500338` |                 533 / 533 |             63 |                            43 |                  64 |             32 |                               22 / 22 |                  3 |
 
 Method: compare every official action number, description, period and clock to the canonical row and sequence; independently start from official box-score starters and walk the official out/in blocks; compare **both pre-block fives at every one of the 87 Celtics substitution blocks**. Then inspect the candidate descriptions and all Celtics changes in the review sheets, including negative markers, period breaks, free-throw placement and simultaneous batches. Every pre-block Celtics five, outgoing set and incoming set is retained with action/sequence identifiers; assertions of equality alone are not the audit evidence.
 
@@ -166,14 +166,14 @@ Count maximal consecutive `(game_id, period, clock_remaining_ms)` buckets in can
 
 ### Counts before ambiguity and state qualification
 
-| Scope and available opener set | In-period candidates | Same-bucket positive candidates | Additional substitution buckets anchored by adjacency | Positive candidates after adjacency | Remaining unanchored / substitution buckets |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Full season, original proposed baseline | 4,420 | 1,284 (29.05%) | 5 | 1,288 (29.14%) | 170 / 1,459 (11.65%) |
-| Full season, final set **without qualifier proxy** | 4,576 | 1,295 (28.30%) | 5 | 1,299 (28.39%) | 159 / 1,459 (10.90%) |
-| Opener `0022500083`, with official `deadball` | 72 | 23 (31.94%) | 0 | 23 (31.94%) | 3 / 26 (11.54%) |
-| Double OT `0022500637`, with official `deadball` | 80 | 27 (33.75%) | 1 | 28 (35.00%) | 3 / 31 (9.68%) |
-| Gap game `0022500338`, with official `deadball` | 55 | 17 (30.91%) | 0 | 17 (30.91%) | 2 / 19 (10.53%) |
-| Audited three games combined, with official `deadball` | **207** | **67 (32.37%)** | **1** | **68 (32.85%)** | **8 / 76 (10.53%)** |
+| Scope and available opener set                         | In-period candidates | Same-bucket positive candidates | Additional substitution buckets anchored by adjacency | Positive candidates after adjacency | Remaining unanchored / substitution buckets |
+| ------------------------------------------------------ | -------------------: | ------------------------------: | ----------------------------------------------------: | ----------------------------------: | ------------------------------------------: |
+| Full season, original proposed baseline                |                4,420 |                  1,284 (29.05%) |                                                     5 |                      1,288 (29.14%) |                        170 / 1,459 (11.65%) |
+| Full season, final set **without qualifier proxy**     |                4,576 |                  1,295 (28.30%) |                                                     5 |                      1,299 (28.39%) |                        159 / 1,459 (10.90%) |
+| Opener `0022500083`, with official `deadball`          |                   72 |                     23 (31.94%) |                                                     0 |                         23 (31.94%) |                             3 / 26 (11.54%) |
+| Double OT `0022500637`, with official `deadball`       |                   80 |                     27 (33.75%) |                                                     1 |                         28 (35.00%) |                              3 / 31 (9.68%) |
+| Gap game `0022500338`, with official `deadball`        |                   55 |                     17 (30.91%) |                                                     0 |                         17 (30.91%) |                             2 / 19 (10.53%) |
+| Audited three games combined, with official `deadball` |              **207** |                 **67 (32.37%)** |                                                 **1** |                     **68 (32.85%)** |                         **8 / 76 (10.53%)** |
 
 Before adjacency, the original baseline reproduces the review's **175** unanchored buckets; adding non-opening jump balls reduces this to **164** in the proxy-free season. The qualifier-enabled sample reproduces **67/76 anchored**, leaving **9**, before adjacency. The strict two-second rule recovers **one**, not most, of those nine: Brooklyn Q4 4:47, sequence 453, attaches to the offensive-foul bucket at 4:48, sequence 449. The other four season-wide associations are `0022500158` Q4 7:59 → 8:00 (518 → 508), `0022500209` Q1 7.5 → 7.6 seconds (128 → 124), `0022500721` Q1 2:11 → 2:13 (107 → 98), and `0022500778` Q3 9:09 → 9:10 (298 → 294). These are original substitution sequence → opener-bucket sequence. Five associations add only four positive candidates because one opener candidate already has a direct Celtics substitution.
 
@@ -181,17 +181,17 @@ Short wall-clock gaps, as noted in the review, do not establish an eligible open
 
 ### Unanchored mechanisms after adjacency
 
-| Exclusive ledger classification | Full season, proxy-free | Three games, with official qualifiers |
-| --- | ---: | ---: |
-| Team rebound: qualifier unavailable in release / no `deadball` in sample | 91 | 3 |
-| Substitution-only bucket after a made basket | 22 | 2 |
-| Substitution-only bucket after a rebound | 21 | 0 |
-| Other substitution-only bucket | 7 | 1 |
-| Player rebound | 8 | 2 |
-| Technical foul or ejection | 7 | 0 |
-| Delay-of-game or challenge | 2 | 0 |
-| Made basket in the same bucket | 1 | 0 |
-| **Total** | **159** | **8** |
+| Exclusive ledger classification                                          | Full season, proxy-free | Three games, with official qualifiers |
+| ------------------------------------------------------------------------ | ----------------------: | ------------------------------------: |
+| Team rebound: qualifier unavailable in release / no `deadball` in sample |                      91 |                                     3 |
+| Substitution-only bucket after a made basket                             |                      22 |                                     2 |
+| Substitution-only bucket after a rebound                                 |                      21 |                                     0 |
+| Other substitution-only bucket                                           |                       7 |                                     1 |
+| Player rebound                                                           |                       8 |                                     2 |
+| Technical foul or ejection                                               |                       7 |                                     0 |
+| Delay-of-game or challenge                                               |                       2 |                                     0 |
+| Made basket in the same bucket                                           |                       1 |                                     0 |
+| **Total**                                                                |                 **159** |                                 **8** |
 
 Classification precedence is technical foul/ejection, delay/challenge, team rebound, substitution-only by prior action, jump ball, player rebound, made basket, other. It prevents a missed technical free throw's team rebound from hiding the excluded technical-foul mechanism. A description-based classification is not proof of a dead-ball stop. There are no remaining non-opening jump-ball cases. The sample residuals are opener Q1 3:14, Q2 3:03 and Q3 4:02; Brooklyn Q2 8:57, Q4 8:23 and Q4 3:39; Lakers Q4 7:04 and Q4 3:18. Both `--openers` modes print the complete per-bucket ledger, not just these totals.
 
@@ -214,14 +214,14 @@ This proposal sacrifices recall to avoid inventing a full denominator. It does n
 
 ## What the release cannot supply, and upstream changes needed
 
-| Missing evidence | Consequence | Upstream requirement |
-| --- | --- | --- |
+| Missing evidence                                                       | Consequence                                                                                                                                                                           | Upstream requirement                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Independent stoppage opener/resumption and legal substitution interval | The original diagnostic scan found 166 Celtics substitution clock buckets without markers; the follow-up final proxy-free set leaves 159 in-period buckets unanchored after adjacency | The official `qualifiers` array is now exposed (SPO-839) but marks free-throw placeholders, not out-of-bounds stoppages, so it cannot anchor the 91 team-rebound entries; publish source-evidenced stoppage IDs/spans and eligibility reasons for **all** opportunities, including those with no substitutions; preserve uncertainty where official PBP does not establish a stop. Additional official event detail or manual/video qualification may be necessary. |
-| Multiple decisions at the same clock | 16 interleaved Celtics groups, 8 with re-entry | Distinguish whistle/timeout/free-throw/live-ball boundaries in canonical sequence; carry the supporting source action IDs and unresolved-order flags. |
-| Reliable free-throw/retained-possession and review semantics | FT position exists, but legal entry timing and standalone review opportunities do not follow from it | Normalize source-supported free-throw category and possession-retention facts; separate replay suspension from charged timeout and distinguish non-substitution suspensions. Do not derive these from scoring qualifiers. |
-| Fully sequential opponent state within an atomic batch | 42 blocks have a completed opponent change before the first Celtics row | Document atomic batch semantics and expose a qualified prefix/grouping rule (or prefix lineup product) that never imports later changes. R2 may reconstruct this only under the approved cutoff rule. |
-| Localized December 5 stat defects | Full state-v1 box score cannot be certified merely because lineups pass | Correct/requalify the three affected stat fields or publish affected player/event spans; otherwise a reviewed nullable-state amendment is needed. |
-| Raw actions versus stint occurrences | Three games differ by one in-period entry | Qualify the same-clock re-entry/zero-duration convention against source event spans; preserve an explicit reason for any action netted away. |
-| Complete historical gap products | October unknown Celtics state; November unknown opponent state; no stints | Repair source-evidenced lineup chains / missing player identity, regenerate and pin qualified products. Keep current incomplete products unavailable meanwhile. |
+| Multiple decisions at the same clock                                   | 16 interleaved Celtics groups, 8 with re-entry                                                                                                                                        | Distinguish whistle/timeout/free-throw/live-ball boundaries in canonical sequence; carry the supporting source action IDs and unresolved-order flags.                                                                                                                                                                                                                                                                                                               |
+| Reliable free-throw/retained-possession and review semantics           | FT position exists, but legal entry timing and standalone review opportunities do not follow from it                                                                                  | Normalize source-supported free-throw category and possession-retention facts; separate replay suspension from charged timeout and distinguish non-substitution suspensions. Do not derive these from scoring qualifiers.                                                                                                                                                                                                                                           |
+| Fully sequential opponent state within an atomic batch                 | 42 blocks have a completed opponent change before the first Celtics row                                                                                                               | Document atomic batch semantics and expose a qualified prefix/grouping rule (or prefix lineup product) that never imports later changes. R2 may reconstruct this only under the approved cutoff rule.                                                                                                                                                                                                                                                               |
+| Localized December 5 stat defects                                      | Full state-v1 box score cannot be certified merely because lineups pass                                                                                                               | Correct/requalify the three affected stat fields or publish affected player/event spans; otherwise a reviewed nullable-state amendment is needed.                                                                                                                                                                                                                                                                                                                   |
+| Raw actions versus stint occurrences                                   | Three games differ by one in-period entry                                                                                                                                             | Qualify the same-clock re-entry/zero-duration convention against source event spans; preserve an explicit reason for any action netted away.                                                                                                                                                                                                                                                                                                                        |
+| Complete historical gap products                                       | October unknown Celtics state; November unknown opponent state; no stints                                                                                                             | Repair source-evidenced lineup chains / missing player identity, regenerate and pin qualified products. Keep current incomplete products unavailable meanwhile.                                                                                                                                                                                                                                                                                                     |
 
 No upstream data was changed or published by this spike. **The brief's decision-window section remains Proposed.** Review must choose the restricted definition (including its uncertainty exclusions and any necessary state amendment) or require upstream qualification first; R2 must not silently treat the 5,135 descriptive buckets as an approved dataset.

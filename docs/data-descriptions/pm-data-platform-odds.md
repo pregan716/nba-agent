@@ -16,14 +16,14 @@ A copy of this guide is stored at `README.md` under the prefix above.
 
 ## Files to use for analysis
 
-| Need | Path | Contents |
-| --- | --- | --- |
-| One consensus line and probability | `consensus/proportional/v1/consensus.csv` | One game × requested snapshot × Celtics player × prop row. |
-| Same consensus data for programmatic reads | `consensus/proportional/v1/consensus.ndjson.gz` | Identical rows as gzip NDJSON. |
-| Audit the consensus calculation | `consensus/proportional/v1/book-lines.ndjson.gz` | Accepted sportsbook over/under pairs, raw prices, normalized probabilities, and contribution flags. |
-| Exact calculation rules | `consensus/proportional/v1/methodology.json` | Pairing, line selection, tie rules, probability aggregation, exclusions, and field semantics. |
-| All returned book-level quotes | `derived/v3/quotes.ndjson.gz` | All four snapshots, both teams, ten sources, and all five requested markets; one row per outcome. |
-| Book-level availability | `derived/v3/coverage.ndjson.gz` | Every planned book × market × snapshot, including missing books and markets. |
+| Need                                       | Path                                             | Contents                                                                                            |
+| ------------------------------------------ | ------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
+| One consensus line and probability         | `consensus/proportional/v1/consensus.csv`        | One game × requested snapshot × Celtics player × prop row.                                          |
+| Same consensus data for programmatic reads | `consensus/proportional/v1/consensus.ndjson.gz`  | Identical rows as gzip NDJSON.                                                                      |
+| Audit the consensus calculation            | `consensus/proportional/v1/book-lines.ndjson.gz` | Accepted sportsbook over/under pairs, raw prices, normalized probabilities, and contribution flags. |
+| Exact calculation rules                    | `consensus/proportional/v1/methodology.json`     | Pairing, line selection, tie rules, probability aggregation, exclusions, and field semantics.       |
+| All returned book-level quotes             | `derived/v3/quotes.ndjson.gz`                    | All four snapshots, both teams, ten sources, and all five requested markets; one row per outcome.   |
+| Book-level availability                    | `derived/v3/coverage.ndjson.gz`                  | Every planned book × market × snapshot, including missing books and markets.                        |
 
 Each published dataset also has `summary.json` for counts and `_MANIFEST.json` for object keys, sizes,
 SHA-256 checksums, and source references. Version names belong to their own layers: `derived/v3` is the
@@ -89,16 +89,16 @@ identified Celtics players with any observed prop in that game across the four s
 all three prop types at all four requested times, including missing cases. Players with no prop quote anywhere
 in that game are outside this universe; this is not a full roster export.
 
-| Field | Interpretation |
-| --- | --- |
-| `status` | `ok`, `no_quotes`, `dfs_only`, or `no_complete_sportsbook_pair`. Non-`ok` rows have null probabilities. |
-| `selected_line`, `p_over`, `p_under` | Selected threshold and complementary de-vigged probabilities. |
-| `contributing_books`, `contributing_book_count` | Sources that contributed at exactly the selected line. One-book estimates remain eligible. |
-| `probability_min`, `probability_max`, `probability_stddev` | Dispersion of the contributing books' normalized over probabilities. |
-| `probability_basis` | `unconditional` for noninteger thresholds; `conditional_on_no_push` for integer thresholds. Push probability is not estimated. |
-| `season_inferred_identity_in_inputs` | At least one input quote used the season identity fallback described below, including inputs not selected as contributors. |
-| `contributor_set_changed`, `selected_line_changed` | Changes from the preceding requested snapshot for that game/player/prop. They do not establish why a line moved. |
-| `dfs_reference_lines` | Observed DFS thresholds, retained without using indicative DFS prices in the consensus. |
+| Field                                                      | Interpretation                                                                                                                 |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `status`                                                   | `ok`, `no_quotes`, `dfs_only`, or `no_complete_sportsbook_pair`. Non-`ok` rows have null probabilities.                        |
+| `selected_line`, `p_over`, `p_under`                       | Selected threshold and complementary de-vigged probabilities.                                                                  |
+| `contributing_books`, `contributing_book_count`            | Sources that contributed at exactly the selected line. One-book estimates remain eligible.                                     |
+| `probability_min`, `probability_max`, `probability_stddev` | Dispersion of the contributing books' normalized over probabilities.                                                           |
+| `probability_basis`                                        | `unconditional` for noninteger thresholds; `conditional_on_no_push` for integer thresholds. Push probability is not estimated. |
+| `season_inferred_identity_in_inputs`                       | At least one input quote used the season identity fallback described below, including inputs not selected as contributors.     |
+| `contributor_set_changed`, `selected_line_changed`         | Changes from the preceding requested snapshot for that game/player/prop. They do not establish why a line moved.               |
+| `dfs_reference_lines`                                      | Observed DFS thresholds, retained without using indicative DFS prices in the consensus.                                        |
 
 Proportional normalization divides each side's implied probability by the sum of the over and under implied
 probabilities, within the same book and line. Each sportsbook votes once with its line nearest 50/50. The
@@ -114,14 +114,14 @@ were unavailable in all four April 12 snapshots. Individual books and players ha
 
 All stored timestamps are UTC. Eastern time determines the requested sampling schedule.
 
-| Field | Meaning |
-| --- | --- |
-| `requested_at` | Historical observation time chosen for the pull. Use as the environment's modeled `available_at`. |
-| `snapshot_at` | Provider snapshot label returned for that request, usually about 4.4 minutes earlier. |
-| `last_update` | Individual sportsbook market update time, available in book-level quotes and accepted line pairs. |
-| `last_update_oldest`, `last_update_newest` | Update-time range among the selected consensus contributors. |
-| `receivedAt` | Actual download time during the October backfill, stored in raw response envelopes. |
-| `snapshot_kind` | `pregame` for the original three observations or `scheduled_start` for the fourth. |
+| Field                                      | Meaning                                                                                           |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| `requested_at`                             | Historical observation time chosen for the pull. Use as the environment's modeled `available_at`. |
+| `snapshot_at`                              | Provider snapshot label returned for that request, usually about 4.4 minutes earlier.             |
+| `last_update`                              | Individual sportsbook market update time, available in book-level quotes and accepted line pairs. |
+| `last_update_oldest`, `last_update_newest` | Update-time range among the selected consensus contributors.                                      |
+| `receivedAt`                               | Actual download time during the October backfill, stored in raw response envelopes.               |
+| `snapshot_kind`                            | `pregame` for the original three observations or `scheduled_start` for the fourth.                |
 
 Use `available_at = requested_at` for historical replay. Some market updates occur after the provider's
 `snapshot_at` label, by up to 68 seconds in the accepted consensus inputs; none occur after `requested_at`.

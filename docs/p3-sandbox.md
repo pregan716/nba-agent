@@ -166,14 +166,14 @@ cache” because it may already contain some or all games.
 Measured on macOS arm64 with Docker 29.7.2, game 41 postgame at
 `2026-01-18T14:00:00Z`, all data capabilities enabled:
 
-| Measurement | Result |
-| --- | --- |
-| Cold shard build and complete session export (verified object cache populated) | 194.5 s |
-| New session with warm shard cache | 19.7 s |
-| Logical `/data` size, including 1,856 compressed game shards | 226,332,381 bytes (226.3 MB) |
-| `session.sqlite` | 12,627,968 bytes |
-| FUSE 8 MiB sequential write / read | 0.15 s / 0.13 s |
-| FUSE 50 MiB sequential write / read | 0.81 s / 0.72 s |
+| Measurement                                                                    | Result                       |
+| ------------------------------------------------------------------------------ | ---------------------------- |
+| Cold shard build and complete session export (verified object cache populated) | 194.5 s                      |
+| New session with warm shard cache                                              | 19.7 s                       |
+| Logical `/data` size, including 1,856 compressed game shards                   | 226,332,381 bytes (226.3 MB) |
+| `session.sqlite`                                                               | 12,627,968 bytes             |
+| FUSE 8 MiB sequential write / read                                             | 0.15 s / 0.13 s              |
+| FUSE 50 MiB sequential write / read                                            | 0.81 s / 0.72 s              |
 
 Each newly created sequential file produces one write journal entry. Timing is a
 local benchmark, not a CI performance threshold. The cold build temporarily uses

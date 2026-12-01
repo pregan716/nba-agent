@@ -16,7 +16,6 @@ Snippets retain up to 240 original characters around an exact query-token match,
 
 Adding the browse definition and changing the search description changes the serialized tool definitions and thus the harness version. Start a new pilot/run with this version; do not change the harness mid-run. `offeredTools` uses the shared names, capabilities and phase table, so browsing is available automatically in both research phases and refused during commit.
 
-
 Evidence IDs hash source, P1 stable record ID and the pinned manifest hash. They are stable across queries and sessions on the same pins and can be put directly in submission `evidence_refs`. Posts use the latest eligible version per account/post ID. Superseded versions are absent from this session's index. Reply/quote references include only indexed eligible posts; missing, future and excluded targets do not appear.
 
 Fetch returns explicit public fields, never a raw envelope. Text is returned verbatim, including the accepted C2 transcript defects. Transcript segments preserve utterance text, start seconds and speaker-cluster labels; speaker names, confidence, word metadata and audio are excluded. Lineup starters resolve through the persisted P1 name mappings, preserving the announced names and order. Post authors use `@handle` from the pinned `config/post-authors.json` mapping, falling back to the original account ID when unmapped. Fetch provenance includes `account_id` and `author_mapping_sha256`; unavailable transcript channel metadata is null. Fetch results are defensive copies.

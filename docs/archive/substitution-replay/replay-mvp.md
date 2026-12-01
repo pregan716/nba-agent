@@ -54,19 +54,19 @@ Both baselines fit only qualified windows in chronological Celtics games 11–20
 
 [Machine-readable evidence](../../evidence/replay-mvp/audit.json) includes every exclusion and unanchored block. Candidate counts below reproduce the spike's adopted `opener_counts` exactly, before qualification:
 
-| Game | In-period candidates | Positive candidates | Own substitution buckets | Adjacency attachments | Unanchored buckets | Boundaries | Scored windows |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Oct 22 opener, 0022500083 | 72 | 23 | 26 | 0 | 3 | 3 | 66 |
-| Dec 5 Lakers, 0022500338 | 55 | 17 | 19 | 0 | 2 | 3 | 54 |
-| Jan 23 Brooklyn, 0022500637 | 80 | 28 | 31 | 1 | 3 | 5 | 82 |
+| Game                        | In-period candidates | Positive candidates | Own substitution buckets | Adjacency attachments | Unanchored buckets | Boundaries | Scored windows |
+| --------------------------- | -------------------: | ------------------: | -----------------------: | --------------------: | -----------------: | ---------: | -------------: |
+| Oct 22 opener, 0022500083   |                   72 |                  23 |                       26 |                     0 |                  3 |          3 |             66 |
+| Dec 5 Lakers, 0022500338    |                   55 |                  17 |                       19 |                     0 |                  2 |          3 |             54 |
+| Jan 23 Brooklyn, 0022500637 |                   80 |                  28 |                       31 |                     1 |                  3 |          5 |             82 |
 
 All 8 residual buckets have an explicit mechanism and block span. The 218 candidates including boundaries yield 202 scored windows: 9/4/3 distinct ambiguous windows excluded respectively. Detailed reasons overlap and must not be summed. There are no candidate-count discrepancies with the spike; its counts were explicitly before ambiguity/state exclusions. The December game's 54 scored windows all carry null field-goal attempts, offensive rebounds and total rebounds, with valid lineups/stints and the informational summary flag. Brooklyn includes two overtime transitions. Its adjacency attachment links opener bucket 449 to substitution bucket 453, one second later.
 
-| Game | Constant timing Brier | Statistical timing Brier | Constant exit / entry Brier | Statistical exit / entry Brier |
-| --- | ---: | ---: | ---: | ---: |
-| Opener (retrospective diagnostic) | 0.22792 | 0.18570 | 0.17739 / 0.10293 | 0.19942 / 0.12128 |
-| Lakers | 0.22915 | 0.22814 | 0.18526 / 0.12736 | 0.20164 / 0.15005 |
-| Brooklyn | 0.23864 | 0.20219 | 0.17548 / 0.13607 | 0.20129 / 0.16963 |
+| Game                              | Constant timing Brier | Statistical timing Brier | Constant exit / entry Brier | Statistical exit / entry Brier |
+| --------------------------------- | --------------------: | -----------------------: | --------------------------: | -----------------------------: |
+| Opener (retrospective diagnostic) |               0.22792 |                  0.18570 |           0.17739 / 0.10293 |              0.19942 / 0.12128 |
+| Lakers                            |               0.22915 |                  0.22814 |           0.18526 / 0.12736 |              0.20164 / 0.15005 |
+| Brooklyn                          |               0.23864 |                  0.20219 |           0.17548 / 0.13607 |              0.20129 / 0.16963 |
 
 The statistical baseline improves timing on these three matched sets but loses on both conditional player-selection scores. This is a limitation of the simple rank model, not evidence of general predictive superiority. All comparisons use the same qualified windows. Marked stoppages over-represent fouls/timeouts and substitution opportunities; these results apply only to that restricted dataset. Exclusions are also outcome-correlated: the [independent season diagnostic in the PR review](https://github.com/pregan716/nba-agent/pull/40#issuecomment-6675867979) reported 165/1,299 (12.7%) in-period positive windows excluded versus 236/3,277 (7.2%) negative windows, due to the prescribed ambiguity rules. That diagnostic used synthetic pregame inputs, not production season rosters; its exclusion comparison is a composition warning, not a season scoring result.
 

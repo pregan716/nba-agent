@@ -26,11 +26,11 @@ Each process loaded 104 games with 5,397 eligible windows. Cold and cached
 refer to the in-process history cache. The repeat started a new process with
 the previously downloaded R2 objects available on disk.
 
-| Audit | History load (s) | Cold windows | Cold elapsed (s) | Cached windows | Cached elapsed (s) |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| [Package](backtest.json) | 120.77 | 0 | 121.06 | 5,397 | 12.26 |
-| [Starter](starter-backtest.json) | 119.62 | 0 | 120.11 | 3,072 | 120.30 |
-| [Package repeat](backtest-repeat.json) | 120.15 | 0 | 120.49 | 5,397 | 12.52 |
+| Audit                                  | History load (s) | Cold windows | Cold elapsed (s) | Cached windows | Cached elapsed (s) |
+| -------------------------------------- | ---------------: | -----------: | ---------------: | -------------: | -----------------: |
+| [Package](backtest.json)               |           120.77 |            0 |           121.06 |          5,397 |              12.26 |
+| [Starter](starter-backtest.json)       |           119.62 |            0 |           120.11 |          3,072 |             120.30 |
+| [Package repeat](backtest-repeat.json) |           120.15 |            0 |           120.49 |          5,397 |              12.52 |
 
 Both standalone audit scripts exited 1. Each cold call reached the 120-second
 compute limit before completing a batch. The cached starter call also reached

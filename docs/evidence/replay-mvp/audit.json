@@ -129,12 +129,8 @@
         },
         "parameters": {
           "weights": [
-            -1.4234051576358024,
-            0.7565323812381226,
-            -0.3887346030385936,
-            -0.11528481171853378,
-            0.6909617085521321,
-            0.7756257709218151,
+            -1.4234051576358024, 0.7565323812381226, -0.3887346030385936,
+            -0.11528481171853378, 0.6909617085521321, 0.7756257709218151,
             0.0628999500279956
           ],
           "counts": {
@@ -280,10 +276,7 @@
           "gameId": "0022500083",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            77,
-            84
-          ],
+          "span": [77, 84],
           "reason": "unanchored_substitution",
           "mechanism": "player_rebound"
         },
@@ -291,10 +284,7 @@
           "gameId": "0022500083",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            240,
-            243
-          ],
+          "span": [240, 243],
           "reason": "unanchored_substitution",
           "mechanism": "substitution_only_after_made_basket"
         },
@@ -302,10 +292,7 @@
           "gameId": "0022500083",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            378,
-            379
-          ],
+          "span": [378, 379],
           "reason": "unanchored_substitution",
           "mechanism": "team_rebound_without_independent_stoppage"
         },
@@ -313,10 +300,7 @@
           "gameId": "0022500083",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            93,
-            99
-          ],
+          "span": [93, 99],
           "reason": "ambiguous_equal_clock_run",
           "mechanism": "in_period"
         },
@@ -324,10 +308,7 @@
           "gameId": "0022500083",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            93,
-            99
-          ],
+          "span": [93, 99],
           "reason": "ambiguous_stoppage",
           "mechanism": "in_period"
         },
@@ -335,10 +316,7 @@
           "gameId": "0022500083",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            93,
-            99
-          ],
+          "span": [93, 99],
           "reason": "multiple_whistles",
           "mechanism": "in_period"
         },
@@ -346,10 +324,7 @@
           "gameId": "0022500083",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            189,
-            198
-          ],
+          "span": [189, 198],
           "reason": "ambiguous_equal_clock_run",
           "mechanism": "in_period"
         },
@@ -357,10 +332,7 @@
           "gameId": "0022500083",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            189,
-            198
-          ],
+          "span": [189, 198],
           "reason": "ambiguous_stoppage",
           "mechanism": "in_period"
         },
@@ -368,10 +340,7 @@
           "gameId": "0022500083",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            253,
-            256
-          ],
+          "span": [253, 256],
           "reason": "ambiguous_equal_clock_run",
           "mechanism": "in_period"
         },
@@ -379,10 +348,7 @@
           "gameId": "0022500083",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            253,
-            256
-          ],
+          "span": [253, 256],
           "reason": "ambiguous_stoppage",
           "mechanism": "in_period"
         },
@@ -390,10 +356,7 @@
           "gameId": "0022500083",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            253,
-            256
-          ],
+          "span": [253, 256],
           "reason": "multiple_whistles",
           "mechanism": "in_period"
         },
@@ -401,10 +364,7 @@
           "gameId": "0022500083",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            310,
-            312
-          ],
+          "span": [310, 312],
           "reason": "ambiguous_stoppage",
           "mechanism": "in_period"
         },
@@ -412,10 +372,7 @@
           "gameId": "0022500083",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            310,
-            312
-          ],
+          "span": [310, 312],
           "reason": "multiple_whistles",
           "mechanism": "in_period"
         },
@@ -423,10 +380,7 @@
           "gameId": "0022500083",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            389,
-            392
-          ],
+          "span": [389, 392],
           "reason": "ambiguous_equal_clock_run",
           "mechanism": "in_period"
         },
@@ -434,10 +388,7 @@
           "gameId": "0022500083",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            389,
-            392
-          ],
+          "span": [389, 392],
           "reason": "ambiguous_stoppage",
           "mechanism": "in_period"
         },
@@ -445,10 +396,7 @@
           "gameId": "0022500083",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            389,
-            392
-          ],
+          "span": [389, 392],
           "reason": "multiple_whistles",
           "mechanism": "in_period"
         },
@@ -456,10 +404,7 @@
           "gameId": "0022500083",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            398,
-            403
-          ],
+          "span": [398, 403],
           "reason": "ambiguous_stoppage",
           "mechanism": "in_period"
         },
@@ -467,10 +412,7 @@
           "gameId": "0022500083",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            398,
-            403
-          ],
+          "span": [398, 403],
           "reason": "multiple_whistles",
           "mechanism": "in_period"
         },
@@ -478,10 +420,7 @@
           "gameId": "0022500083",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            480,
-            483
-          ],
+          "span": [480, 483],
           "reason": "ambiguous_equal_clock_run",
           "mechanism": "in_period"
         },
@@ -489,10 +428,7 @@
           "gameId": "0022500083",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            480,
-            483
-          ],
+          "span": [480, 483],
           "reason": "ambiguous_stoppage",
           "mechanism": "in_period"
         },
@@ -500,10 +436,7 @@
           "gameId": "0022500083",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            552,
-            553
-          ],
+          "span": [552, 553],
           "reason": "ambiguous_equal_clock_run",
           "mechanism": "in_period"
         },
@@ -511,10 +444,7 @@
           "gameId": "0022500083",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            552,
-            553
-          ],
+          "span": [552, 553],
           "reason": "ambiguous_stoppage",
           "mechanism": "in_period"
         },
@@ -522,10 +452,7 @@
           "gameId": "0022500083",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            552,
-            553
-          ],
+          "span": [552, 553],
           "reason": "multiple_whistles",
           "mechanism": "in_period"
         },
@@ -533,10 +460,7 @@
           "gameId": "0022500083",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            554,
-            557
-          ],
+          "span": [554, 557],
           "reason": "ambiguous_equal_clock_run",
           "mechanism": "in_period"
         },
@@ -544,10 +468,7 @@
           "gameId": "0022500083",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            554,
-            557
-          ],
+          "span": [554, 557],
           "reason": "ambiguous_stoppage",
           "mechanism": "in_period"
         },
@@ -555,10 +476,7 @@
           "gameId": "0022500083",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            554,
-            557
-          ],
+          "span": [554, 557],
           "reason": "multiple_whistles",
           "mechanism": "in_period"
         }
@@ -787,10 +705,7 @@
           "gameId": "0022500338",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            446,
-            449
-          ],
+          "span": [446, 449],
           "reason": "unanchored_substitution",
           "mechanism": "player_rebound"
         },
@@ -798,10 +713,7 @@
           "gameId": "0022500338",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            502,
-            503
-          ],
+          "span": [502, 503],
           "reason": "unanchored_substitution",
           "mechanism": "team_rebound_without_independent_stoppage"
         },
@@ -809,10 +721,7 @@
           "gameId": "0022500338",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            40,
-            47
-          ],
+          "span": [40, 47],
           "reason": "ambiguous_equal_clock_run",
           "mechanism": "in_period"
         },
@@ -820,10 +729,7 @@
           "gameId": "0022500338",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            40,
-            47
-          ],
+          "span": [40, 47],
           "reason": "ambiguous_stoppage",
           "mechanism": "in_period"
         },
@@ -831,10 +737,7 @@
           "gameId": "0022500338",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            40,
-            47
-          ],
+          "span": [40, 47],
           "reason": "multiple_whistles",
           "mechanism": "in_period"
         },
@@ -842,10 +745,7 @@
           "gameId": "0022500338",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            82,
-            93
-          ],
+          "span": [82, 93],
           "reason": "ambiguous_equal_clock_run",
           "mechanism": "in_period"
         },
@@ -853,10 +753,7 @@
           "gameId": "0022500338",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            82,
-            93
-          ],
+          "span": [82, 93],
           "reason": "ambiguous_stoppage",
           "mechanism": "in_period"
         },
@@ -864,10 +761,7 @@
           "gameId": "0022500338",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            265,
-            270
-          ],
+          "span": [265, 270],
           "reason": "ambiguous_equal_clock_run",
           "mechanism": "in_period"
         },
@@ -875,10 +769,7 @@
           "gameId": "0022500338",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            265,
-            270
-          ],
+          "span": [265, 270],
           "reason": "ambiguous_stoppage",
           "mechanism": "in_period"
         },
@@ -886,10 +777,7 @@
           "gameId": "0022500338",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            295,
-            299
-          ],
+          "span": [295, 299],
           "reason": "ambiguous_stoppage",
           "mechanism": "in_period"
         },
@@ -897,10 +785,7 @@
           "gameId": "0022500338",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            295,
-            299
-          ],
+          "span": [295, 299],
           "reason": "multiple_whistles",
           "mechanism": "in_period"
         }
@@ -1133,10 +1018,7 @@
           "gameId": "0022500637",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            158,
-            159
-          ],
+          "span": [158, 159],
           "reason": "unanchored_substitution",
           "mechanism": "substitution_only_after_made_basket"
         },
@@ -1144,10 +1026,7 @@
           "gameId": "0022500637",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            419,
-            422
-          ],
+          "span": [419, 422],
           "reason": "unanchored_substitution",
           "mechanism": "team_rebound_without_independent_stoppage"
         },
@@ -1155,10 +1034,7 @@
           "gameId": "0022500637",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            465,
-            468
-          ],
+          "span": [465, 468],
           "reason": "unanchored_substitution",
           "mechanism": "other_substitution_only"
         },
@@ -1166,10 +1042,7 @@
           "gameId": "0022500637",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            36,
-            43
-          ],
+          "span": [36, 43],
           "reason": "ambiguous_equal_clock_run",
           "mechanism": "in_period"
         },
@@ -1177,10 +1050,7 @@
           "gameId": "0022500637",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            36,
-            43
-          ],
+          "span": [36, 43],
           "reason": "ambiguous_stoppage",
           "mechanism": "in_period"
         },
@@ -1188,10 +1058,7 @@
           "gameId": "0022500637",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            36,
-            43
-          ],
+          "span": [36, 43],
           "reason": "multiple_whistles",
           "mechanism": "in_period"
         },
@@ -1199,10 +1066,7 @@
           "gameId": "0022500637",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            236,
-            237
-          ],
+          "span": [236, 237],
           "reason": "ambiguous_equal_clock_run",
           "mechanism": "in_period"
         },
@@ -1210,10 +1074,7 @@
           "gameId": "0022500637",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            236,
-            237
-          ],
+          "span": [236, 237],
           "reason": "ambiguous_stoppage",
           "mechanism": "in_period"
         },
@@ -1221,10 +1082,7 @@
           "gameId": "0022500637",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            236,
-            237
-          ],
+          "span": [236, 237],
           "reason": "multiple_whistles",
           "mechanism": "in_period"
         },
@@ -1232,10 +1090,7 @@
           "gameId": "0022500637",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            291,
-            298
-          ],
+          "span": [291, 298],
           "reason": "ambiguous_equal_clock_run",
           "mechanism": "in_period"
         },
@@ -1243,10 +1098,7 @@
           "gameId": "0022500637",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            291,
-            298
-          ],
+          "span": [291, 298],
           "reason": "ambiguous_stoppage",
           "mechanism": "in_period"
         },
@@ -1254,10 +1106,7 @@
           "gameId": "0022500637",
           "releaseManifestSha256": "04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
           "datasetVersion": "windows-v2:04fbacd31661a86dcb992dfc23c758dce889ff26e546ad5f9fb4210327824b3b",
-          "span": [
-            291,
-            298
-          ],
+          "span": [291, 298],
           "reason": "multiple_whistles",
           "mechanism": "in_period"
         }

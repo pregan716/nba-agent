@@ -5,13 +5,13 @@ three gates: `coachProfile`, `bestPractices`, `skills`. Each stores separate
 `read`, `create`, and `revise` booleans. First-stage manifests require exactly the
 rights below; a partly enabled gate cannot silently redefine a named variant.
 
-| Variant | Coach profile | Best practices | Skills |
-| --- | --- | --- | --- |
-| M0 | off | off | off |
-| M1 | all rights | off | off |
-| M2 | off | all rights | off |
-| M3 | all rights | all rights | off |
-| M4 | all rights | all rights | all rights |
+| Variant | Coach profile | Best practices | Skills     |
+| ------- | ------------- | -------------- | ---------- |
+| M0      | off           | off            | off        |
+| M1      | all rights    | off            | off        |
+| M2      | off           | all rights     | off        |
+| M3      | all rights    | all rights     | off        |
+| M4      | all rights    | all rights     | all rights |
 
 `memoryVariant()` constructs these profiles. The schema also recognizes versioned
 representation values (`episodic-store-v1`, `synthesised-profile-v1`,
@@ -27,14 +27,14 @@ Workspace tools and the research sandbox's FUSE mount delegate to the same
 `Workspace` service. The context tool reports the actual v3 permissions; v2
 switches cannot be mixed into the v3 schema.
 
-| Surface | Access and persistence |
-| --- | --- |
-| `memory/coach_profile.md`, `memory/coach/` | Coach-profile gate; retained across games |
-| `memory/best_practices.md`, `memory/practices/` | Best-practices gate; retained across games |
-| `skills/` | Skills gate; retained across games, uncapped |
-| `scratch/` | Always available during research/reflection; removed at session end and reset before the next session |
-| `packages/<game_id>/` | Current game only; atomically frozen by R3; older directories disappear from the agent workspace |
-| `feedback/<game_id>/trace.json` | Read-only virtual view authorized by the existing `PolicyTools.readFeedback` gate: previous game in pregame, current game in postgame, nothing older |
+| Surface                                         | Access and persistence                                                                                                                               |
+| ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `memory/coach_profile.md`, `memory/coach/`      | Coach-profile gate; retained across games                                                                                                            |
+| `memory/best_practices.md`, `memory/practices/` | Best-practices gate; retained across games                                                                                                           |
+| `skills/`                                       | Skills gate; retained across games, uncapped                                                                                                         |
+| `scratch/`                                      | Always available during research/reflection; removed at session end and reset before the next session                                                |
+| `packages/<game_id>/`                           | Current game only; atomically frozen by R3; older directories disappear from the agent workspace                                                     |
+| `feedback/<game_id>/trace.json`                 | Read-only virtual view authorized by the existing `PolicyTools.readFeedback` gate: previous game in pregame, current game in postgame, nothing older |
 
 All other paths are refused. Gated-off paths are filtered before filesystem
 inspection, so planted host files do not affect listing, reads, or write refusals.
@@ -160,7 +160,7 @@ and the runner's trusted `replayGame` callback. The callback runs `replayPolicy`
 with its durable R3 record and publishes through `PolicyTools.saveFeedback`.
 R3 already resumes received Jev answers without calling the provider again.
 The runner requires the callback's released trace to match the game and release
-before starting reflection. If a crash occurs *during* replay before publication,
+before starting reflection. If a crash occurs _during_ replay before publication,
 the callback must resume its R3 record; the runner does not promise that an
 arbitrary non-idempotent callback executes exactly once. The forced-crash fixture
 covers the requested boundary between freeze and replay, and verifies one freeze
