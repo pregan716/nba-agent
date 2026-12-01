@@ -1,0 +1,32 @@
+{
+  "version": "game-loop-v1",
+  "hypothesis": "A projection agent that is handed synthesised inputs projects minutes better than the reference, and more so when one of those inputs carries knowledge from game to game. Two inputs are prepared for it. An availability agent reads the official injury report, the latest beat reporters' posts and the coach's latest media sessions and gives the chance that each doubtful player is available tonight. A coach agent keeps a note on how the team's coach hands out minutes. Before each game it brings the note up to date from the team's earlier games, the coach's media sessions since the note was written and the reference's misses in the last game, and says what the coach's habits imply for tonight's minutes. The note is stored for the team's next game; a run starts without one. The projection agent reads both findings with a sheet prepared by code. Production forecasts stay at the reference.",
+  "entry": "main.py",
+  "training": [],
+  "artifacts": {
+    "coach_note": "team"
+  },
+  "agents": {
+    "availability": {
+      "model": "claude-opus-4-6",
+      "prompt": "@prompts/availability.md",
+      "skills": [],
+      "thinking": "medium",
+      "tools": {}
+    },
+    "coach": {
+      "model": "claude-opus-4-6",
+      "prompt": "@prompts/coach.md",
+      "skills": [],
+      "thinking": "medium",
+      "tools": {}
+    },
+    "projector": {
+      "model": "claude-opus-4-6",
+      "prompt": "@prompts/projector.md",
+      "skills": [],
+      "thinking": "high",
+      "tools": {}
+    }
+  }
+}
