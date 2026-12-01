@@ -102,6 +102,8 @@ A system built by hand (SPO-947) lives in a directory under `systems/`: `package
 
 `systems/minutes-v4` is the fourth (SPO-950): `minutes-v3` without the role agent. It keeps nothing between games.
 
+`systems/minutes-v5` is the fifth (SPO-951): `minutes-v4` plus an absence-history agent. It is asked only when a regular's absence or return is new tonight, and reports who gained minutes in the earlier games those players missed.
+
 ### Architect models
 
 The architect runs on `claude-opus-5-5` unless `--model=ID` names another permitted model: `claude-opus-4-6`, `gpt-6.2-sol` (OpenAI), `gemini-4-neon` (Google) or `accounts/fireworks/models/kimi-k3p1-pro` (Kimi K3.1 Pro, served by Fireworks). The credentials are read from `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY` and `FIREWORKS_API_KEY`. The tools, data view and budgets are the same for every model. The three other-provider models receive the round-one prompt with one addition: a target of 0.75 for the minutes ratio against the reference, and a nomination passage that matches it (`TARGET_PROMPT`). The Anthropic models receive the round-one prompt as it is. A round-two pool has the round-two prompt. `--terms=expertise` gives any model the expertise prompt instead (`EXPERTISE_PROMPT`; brief v5, "The expertise terms"). A pool keeps the prompt of its first iteration: pass the option every time or never, and an iteration under a different prompt is refused. A round-two pool refuses the option. A pool belongs to the model of its first iteration: an iteration on another model is refused, so pass the same `--model` every time. The reviewer and the game-loop agents do not change with the architect's model.
