@@ -41,12 +41,12 @@ substitution rate 0.283, team rates 0.24–0.34.
 `HistGradientBoostingClassifier`, learning rate 0.05, 250 iterations, depth 4, leaf
 40, L2 1.0; not tuned):
 
-| Part   | Unit                               | Target           |
-| ------ | ---------------------------------- | ---------------- |
-| Exit   | window × on-court player           | player leaves    |
-| Timing | window                             | any substitution |
-| Count  | substitution window                | size 1, 2, 3, 4+ |
-| Entry  | substitution window × bench player | player enters    |
+| Part | Unit | Target |
+| --- | --- | --- |
+| Exit | window × on-court player | player leaves |
+| Timing | window | any substitution |
+| Count | substitution window | size 1, 2, 3, 4+ |
+| Entry | substitution window × bench player | player enters |
 
 Features are the observable state plus as-of history from strictly earlier games:
 current stint, minutes, fouls and a foul-trouble flag by period, rest, stoppage
@@ -72,16 +72,16 @@ the development games). 2024–25 only.
 
 ## Round 1: Celtics only
 
-| Predictor                                  | Timing | Mid-period | Set log loss | Hit rate | Exit / entry log loss |
-| ------------------------------------------ | ------ | ---------- | ------------ | -------- | --------------------- |
-| Constant                                   | .221   | .209       | 5.17         | 0        | 1.61 / 2.20           |
-| Statistical baseline                       | .203   | .198       | 5.08         | .18      | 1.62 / 2.16           |
-| Stage 3 agent (M3, four-question contract) | .190   | .196       | —            | —        | —                     |
-| `pilot-m0-10` (four-question contract)     | .204   | .211       | —            | —        | —                     |
-| Boosted, rolling                           | .178   | .186       | 4.49         | .45      | 1.39 / 1.82           |
-| Boosted, baseline protocol                 | .172   | .179       | 4.44         | .46      | 1.38 / 1.85           |
-| Boosted, 2024–25 only                      | .183   | .190       | 4.43         | .47      | 1.38 / 1.82           |
-| Logistic, rolling                          | .194   | .199       | 4.91         | .31      | 1.53 / 2.05           |
+| Predictor | Timing | Mid-period | Set log loss | Hit rate | Exit / entry log loss |
+| --- | --- | --- | --- | --- | --- |
+| Constant | .221 | .209 | 5.17 | 0 | 1.61 / 2.20 |
+| Statistical baseline | .203 | .198 | 5.08 | .18 | 1.62 / 2.16 |
+| Stage 3 agent (M3, four-question contract) | .190 | .196 | — | — | — |
+| `pilot-m0-10` (four-question contract) | .204 | .211 | — | — | — |
+| Boosted, rolling | .178 | .186 | 4.49 | .45 | 1.39 / 1.82 |
+| Boosted, baseline protocol | .172 | .179 | 4.44 | .46 | 1.38 / 1.85 |
+| Boosted, 2024–25 only | .183 | .190 | 4.43 | .47 | 1.38 / 1.82 |
+| Logistic, rolling | .194 | .199 | 4.91 | .31 | 1.53 / 2.05 |
 
 Paired game bootstrap (10,000 resamples, seed 8542026), boosted rolling minus
 statistical: timing −0.025 [−0.034, −0.015], set log loss −0.59 [−0.74, −0.44];
@@ -105,13 +105,13 @@ substitution rate at scored windows was 0.259 in 2024–25 and 0.32–0.33 in
 All five variants were fixed before any was scored. Boosted, rolling, player
 history now decayed by date (half-life 21 days). Intervals are against A.
 
-| Variant                     | Timing | Mid  | Mean p (rate .329) | Set  | Hit | Skill vs per-kind rate: foul / timeout / dead-ball turnover / between periods |
-| --------------------------- | ------ | ---- | ------------------ | ---- | --- | ----------------------------------------------------------------------------- |
-| A Celtics only              | .180   | .187 | .238               | 4.49 | .46 | .06 / −.06 / −.01 / .24                                                       |
-| B A with 2025–26 rows ×3    | .178   | .186 | .250               | 4.47 | .46 | .05 / .00 / .02 / .33                                                         |
-| C A plus team-rate features | .176   | .183 | .299               | 4.48 | .45 | .06 / .08 / −.04 / .15                                                        |
-| D league plus team rates    | .165   | .172 | .312               | 4.36 | .47 | .12 / .12 / .06 / .35                                                         |
-| E D with Celtics rows ×5    | .164   | .170 | .304               | 4.29 | .51 | .13 / .11 / .05 / .35                                                         |
+| Variant | Timing | Mid | Mean p (rate .329) | Set | Hit | Skill vs per-kind rate: foul / timeout / dead-ball turnover / between periods |
+| --- | --- | --- | --- | --- | --- | --- |
+| A Celtics only | .180 | .187 | .238 | 4.49 | .46 | .06 / −.06 / −.01 / .24 |
+| B A with 2025–26 rows ×3 | .178 | .186 | .250 | 4.47 | .46 | .05 / .00 / .02 / .33 |
+| C A plus team-rate features | .176 | .183 | .299 | 4.48 | .45 | .06 / .08 / −.04 / .15 |
+| D league plus team rates | .165 | .172 | .312 | 4.36 | .47 | .12 / .12 / .06 / .35 |
+| E D with Celtics rows ×5 | .164 | .170 | .304 | 4.29 | .51 | .13 / .11 / .05 / .35 |
 
 E minus A: timing −0.016 [−0.022, −0.009]; set log loss −0.20 [−0.32, −0.08]. D
 minus A: timing −0.015 [−0.023, −0.007]; set −0.12 [−0.25, 0.00]. B and C are within

@@ -822,7 +822,11 @@
             "required": [],
             "additionalProperties": false
           },
-          "phases": ["pregame", "commit", "postgame"]
+          "phases": [
+            "pregame",
+            "commit",
+            "postgame"
+          ]
         },
         {
           "name": "list_evidence",
@@ -834,7 +838,11 @@
                 "type": "array",
                 "items": {
                   "type": "string",
-                  "enum": ["posts", "transcripts", "lineups"]
+                  "enum": [
+                    "posts",
+                    "transcripts",
+                    "lineups"
+                  ]
                 },
                 "description": "Restrict to these sources (default all): posts are beat reporters, transcripts are the head coach's media sessions, lineups are starting-five announcements."
               },
@@ -860,7 +868,10 @@
             "required": [],
             "additionalProperties": false
           },
-          "phases": ["pregame", "postgame"]
+          "phases": [
+            "pregame",
+            "postgame"
+          ]
         },
         {
           "name": "search_evidence",
@@ -881,7 +892,11 @@
                 "type": "array",
                 "items": {
                   "type": "string",
-                  "enum": ["posts", "transcripts", "lineups"]
+                  "enum": [
+                    "posts",
+                    "transcripts",
+                    "lineups"
+                  ]
                 },
                 "description": "Restrict to these sources (default all): posts are beat reporters, transcripts are the head coach's media sessions, lineups are starting-five announcements."
               },
@@ -904,10 +919,15 @@
                 "description": "Opaque cursor from a previous result's next_cursor."
               }
             },
-            "required": ["query"],
+            "required": [
+              "query"
+            ],
             "additionalProperties": false
           },
-          "phases": ["pregame", "postgame"]
+          "phases": [
+            "pregame",
+            "postgame"
+          ]
         },
         {
           "name": "fetch_evidence",
@@ -920,10 +940,15 @@
                 "description": "From search_evidence or a references list."
               }
             },
-            "required": ["evidence_id"],
+            "required": [
+              "evidence_id"
+            ],
             "additionalProperties": false
           },
-          "phases": ["pregame", "postgame"]
+          "phases": [
+            "pregame",
+            "postgame"
+          ]
         },
         {
           "name": "query_game_history",
@@ -971,7 +996,10 @@
               },
               "season": {
                 "type": "string",
-                "enum": ["2024-25", "2025-26"]
+                "enum": [
+                  "2024-25",
+                  "2025-26"
+                ]
               },
               "from": {
                 "type": "string",
@@ -992,10 +1020,15 @@
                 "description": "Opaque cursor from a previous result's next_cursor."
               }
             },
-            "required": ["table"],
+            "required": [
+              "table"
+            ],
             "additionalProperties": false
           },
-          "phases": ["pregame", "postgame"]
+          "phases": [
+            "pregame",
+            "postgame"
+          ]
         },
         {
           "name": "read_schedule_and_injuries",
@@ -1027,7 +1060,10 @@
             "required": [],
             "additionalProperties": false
           },
-          "phases": ["pregame", "postgame"]
+          "phases": [
+            "pregame",
+            "postgame"
+          ]
         },
         {
           "name": "execute_code",
@@ -1040,10 +1076,15 @@
                 "minLength": 1
               }
             },
-            "required": ["program"],
+            "required": [
+              "program"
+            ],
             "additionalProperties": false
           },
-          "phases": ["pregame", "postgame"]
+          "phases": [
+            "pregame",
+            "postgame"
+          ]
         },
         {
           "name": "reference_projection",
@@ -1061,7 +1102,10 @@
             "required": [],
             "additionalProperties": false
           },
-          "phases": ["pregame", "postgame"]
+          "phases": [
+            "pregame",
+            "postgame"
+          ]
         },
         {
           "name": "validate_forecast",
@@ -1074,7 +1118,9 @@
                 "properties": {
                   "version": {
                     "type": "string",
-                    "enum": ["forecast-v1"]
+                    "enum": [
+                      "forecast-v1"
+                    ]
                   },
                   "gameId": {
                     "type": "string"
@@ -1148,14 +1194,22 @@
                     }
                   }
                 },
-                "required": ["version", "gameId", "players"],
+                "required": [
+                  "version",
+                  "gameId",
+                  "players"
+                ],
                 "additionalProperties": false
               }
             },
-            "required": ["draft"],
+            "required": [
+              "draft"
+            ],
             "additionalProperties": false
           },
-          "phases": ["pregame"]
+          "phases": [
+            "pregame"
+          ]
         },
         {
           "name": "freeze_forecast",
@@ -1168,7 +1222,9 @@
                 "properties": {
                   "version": {
                     "type": "string",
-                    "enum": ["forecast-v1"]
+                    "enum": [
+                      "forecast-v1"
+                    ]
                   },
                   "gameId": {
                     "type": "string"
@@ -1242,14 +1298,22 @@
                     }
                   }
                 },
-                "required": ["version", "gameId", "players"],
+                "required": [
+                  "version",
+                  "gameId",
+                  "players"
+                ],
                 "additionalProperties": false
               }
             },
-            "required": ["draft"],
+            "required": [
+              "draft"
+            ],
             "additionalProperties": false
           },
-          "phases": ["pregame"]
+          "phases": [
+            "pregame"
+          ]
         },
         {
           "name": "read_feedback",
@@ -1260,7 +1324,10 @@
             "required": [],
             "additionalProperties": false
           },
-          "phases": ["pregame", "postgame"]
+          "phases": [
+            "pregame",
+            "postgame"
+          ]
         }
       ],
       "loop": {

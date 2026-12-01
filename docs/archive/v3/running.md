@@ -748,10 +748,10 @@ never committed acceptance evidence. Formal evidence requires a clean revision.
 Clean-revision acceptance with image
 `local@sha256:22d5fd90c12183212964dfebc31284ccf84d1fe03c866720fbca2cd5e14ba66c`:
 
-| Cached-history target  | Eligible/scored windows | Charged seconds | Result           | Exact reference API comparisons |
-| ---------------------- | ----------------------: | --------------: | ---------------- | ------------------------------: |
-| Midseason `0022501206` |           5,397 / 5,397 |           88.68 | `complete: true` |                           5,397 |
-| Game 79 `0022501149`   |           8,207 / 8,207 |           95.59 | `complete: true` |                           8,207 |
+| Cached-history target | Eligible/scored windows | Charged seconds | Result | Exact reference API comparisons |
+| --- | ---: | ---: | --- | ---: |
+| Midseason `0022501206` | 5,397 / 5,397 | 88.68 | `complete: true` | 5,397 |
+| Game 79 `0022501149` | 8,207 / 8,207 | 95.59 | `complete: true` | 8,207 |
 
 The [midseason evidence](../../evidence/policy/backtest-spo876-0022501206.json)
 was recorded from clean `28df49ccef19a0c43057b447138ef15c103e21f1` while the

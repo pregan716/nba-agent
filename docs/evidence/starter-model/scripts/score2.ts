@@ -3,12 +3,8 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { scoreWindow } from "../../../../src/replay/scoring.js";
 import { pinSwapContract } from "../../../../src/replay/swap.js";
 
-const { dev, warm } = JSON.parse(
-  readFileSync(".cache/hazard/datasets.json", "utf8"),
-);
-const preds = JSON.parse(
-  readFileSync(process.argv[2] ?? ".cache/hazard/predictions2.json", "utf8"),
-);
+const { dev, warm } = JSON.parse(readFileSync(".cache/hazard/datasets.json", "utf8"));
+const preds = JSON.parse(readFileSync(process.argv[2] ?? ".cache/hazard/predictions2.json", "utf8"));
 const contract = pinSwapContract(warm);
 const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
 const rowsFor = (table: any) =>
@@ -18,21 +14,11 @@ const rowsFor = (table: any) =>
       .map((w: any) => {
         const p = table[w.id];
         const raw = p.swap
-          ? {
-              substitution: p.substitution,
-              candidates: p.candidates,
-              swap: p.swap,
-            }
+          ? { substitution: p.substitution, candidates: p.candidates, swap: p.swap }
           : { substitution: p.substitution, candidates: [] };
         const r = scoreWindow(w, raw, null, contract);
-        if (Object.values(r.validation!.questions).some((q: any) => !q.valid))
-          throw Error("invalid");
-        return {
-          gameId: d.gameId,
-          index: dev.indexOf(d) + 1,
-          kind: w.state.stoppage.kind,
-          s: r.scores!,
-        };
+        if (Object.values(r.validation!.questions).some((q: any) => !q.valid)) throw Error("invalid");
+        return { gameId: d.gameId, index: dev.indexOf(d) + 1, kind: w.state.stoppage.kind, s: r.scores! };
       }),
   );
 function mulberry32(a: number) {
@@ -48,36 +34,22 @@ function boot(ra: any[], rb: any[], metric: string) {
   const per = dev.map((d: any) => {
     const xa = ra.filter((x) => x.gameId === d.gameId && x.s[metric] != null);
     const xb = rb.filter((x) => x.gameId === d.gameId && x.s[metric] != null);
-    return {
-      n: xa.length,
-      sa: xa.reduce((s, x) => s + x.s[metric], 0),
-      sb: xb.reduce((s, x) => s + x.s[metric], 0),
-    };
+    return { n: xa.length, sa: xa.reduce((s, x) => s + x.s[metric], 0), sb: xb.reduce((s, x) => s + x.s[metric], 0) };
   });
   const diff = (ps: any[]) => {
     const n = ps.reduce((s, p) => s + p.n, 0);
-    return (
-      ps.reduce((s, p) => s + p.sa, 0) / n -
-      ps.reduce((s, p) => s + p.sb, 0) / n
-    );
+    return ps.reduce((s, p) => s + p.sa, 0) / n - ps.reduce((s, p) => s + p.sb, 0) / n;
   };
-  const rnd = mulberry32(8542026),
-    ds: number[] = [];
-  for (let i = 0; i < 10000; i++)
-    ds.push(diff(per.map(() => per[Math.floor(rnd() * per.length)])));
+  const rnd = mulberry32(8542026), ds: number[] = [];
+  for (let i = 0; i < 10000; i++) ds.push(diff(per.map(() => per[Math.floor(rnd() * per.length)])));
   ds.sort((x, y) => x - y);
   return `${diff(per).toFixed(3)} [${ds[499].toFixed(3)}, ${ds[9499].toFixed(3)}]`;
 }
-const rows: Record<string, any[]> = Object.fromEntries(
-  Object.entries(preds).map(([k, v]) => [k, rowsFor(v)]),
-);
+const rows: Record<string, any[]> = Object.fromEntries(Object.entries(preds).map(([k, v]) => [k, rowsFor(v)]));
 const f = (v: number) => (Number.isFinite(v) ? v.toFixed(3) : "—");
 const kinds = ["foul", "timeout", "dead_ball_turnover", "between_periods"];
 const out: any = {};
-console.log(
-  "variant".padEnd(24),
-  "timing  mid    meanP  rate | g1-5 g6-10 | set    hit   other | exitLL entLL | skill foul/to/dbt/bp",
-);
+console.log("variant".padEnd(24), "timing  mid    meanP  rate | g1-5 g6-10 | set    hit   other | exitLL entLL | skill foul/to/dbt/bp");
 for (const [name, rs] of Object.entries(rows)) {
   const s = rs.map((x) => x.s);
   const sub = s.filter((x: any) => x.setLogLoss != null);
@@ -104,25 +76,14 @@ for (const [name, rs] of Object.entries(rows)) {
   const o = out[name];
   console.log(
     name.padEnd(24),
-    [o.timing, o.mid, o.meanP, o.rate].map(f).join(" "),
-    "|",
-    [o.g15, o.g610].map(f).join(" "),
-    "|",
-    [o.set, o.hit, o.other].map(f).join(" "),
-    "|",
-    [o.exitLL, o.entryLL].map(f).join(" "),
-    "|",
+    [o.timing, o.mid, o.meanP, o.rate].map(f).join(" "), "|", [o.g15, o.g610].map(f).join(" "), "|",
+    [o.set, o.hit, o.other].map(f).join(" "), "|", [o.exitLL, o.entryLL].map(f).join(" "), "|",
     skill.map((x) => x.toFixed(2)).join("/"),
   );
 }
 const ref = Object.keys(rows)[0];
 for (const name of Object.keys(rows).slice(1)) {
-  out[name].vsRef = {
-    timing: boot(rows[name], rows[ref], "timing"),
-    set: boot(rows[name], rows[ref], "setLogLoss"),
-  };
-  console.log(
-    `${name} − ${ref}: timing ${out[name].vsRef.timing}; set ${out[name].vsRef.set}`,
-  );
+  out[name].vsRef = { timing: boot(rows[name], rows[ref], "timing"), set: boot(rows[name], rows[ref], "setLogLoss") };
+  console.log(`${name} − ${ref}: timing ${out[name].vsRef.timing}; set ${out[name].vsRef.set}`);
 }
 writeFileSync(".cache/hazard/scores2.json", JSON.stringify(out, null, 1));

@@ -568,7 +568,10 @@
       "confirmedOffTopic": 0,
       "indeterminate": 17,
       "confirmedOffTopicFraction": 0,
-      "errorRateBounds": [0, 0.34],
+      "errorRateBounds": [
+        0,
+        0.34
+      ],
       "note": "No defensible point estimate of true label error; unresolved cases bound sample error, not a confidence interval for population error."
     }
   },

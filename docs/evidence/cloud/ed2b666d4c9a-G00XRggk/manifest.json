@@ -37,7 +37,11 @@
       ],
       "capabilities": {
         "version": "capabilities-v1",
-        "enabled": ["search_and_fetch", "game_history", "workspace"]
+        "enabled": [
+          "search_and_fetch",
+          "game_history",
+          "workspace"
+        ]
       },
       "modelRoles": {
         "version": "roles-v1",
@@ -115,7 +119,9 @@
             "type": "object"
           },
           "name": "backtest_package",
-          "phases": ["pregame"]
+          "phases": [
+            "pregame"
+          ]
         },
         {
           "description": "Return the session: your team, the game (opponent, home/away, scheduled start, position in the season), the current phase, the cutoff instant, your remaining budget (tokens, sandbox compute seconds, tool calls, a low-budget warning), and the memory permissions of this run. V3 sessions include memoryUsage (retainedTokens and cap). Runs with the environment starter model include starter (its hash, cutoff, API and path). Call it first in every session and again whenever you need the budget.",
@@ -126,7 +132,11 @@
             "type": "object"
           },
           "name": "context",
-          "phases": ["pregame", "commit", "postgame"]
+          "phases": [
+            "pregame",
+            "commit",
+            "postgame"
+          ]
         },
         {
           "description": "Run a Python 3 program in this session's sandbox and return stdout, stderr, exit status, compute seconds used, and whether output was truncated at the byte cap. Available: pandas, numpy, scipy, scikit-learn. Mounted read-only at /data: session.sqlite (schedule, references, injuries and evidence), games/*.sqlite.gz (one compressed immutable history shard per eligible game), and source text files, all filtered before mounting. Use import nba_data; nba_data.table('player_box_scores') for a pandas DataFrame across games, nba_data.query(sql, params) for SQL run separately per game (aggregates are per game), and nba_data.session() for the session SQLite connection; /scratch is writable and discarded at the end of this session; /workspace is your workspace (same rules as the workspace tools). In runs with the environment starter model, /starter (model.json and the reference nba_starter.py) is mounted read-only and from nba_starter import predict returns the model's answer for a state. No network and no package installs. New processes are blocked: scikit-learn/joblib n_jobs>1 requires the threading backend; process backends fail. Each call has a wall-clock limit and counts against the phase's compute cap; print only what you need.",
@@ -138,11 +148,16 @@
                 "type": "string"
               }
             },
-            "required": ["program"],
+            "required": [
+              "program"
+            ],
             "type": "object"
           },
           "name": "execute_code",
-          "phases": ["pregame", "postgame"]
+          "phases": [
+            "pregame",
+            "postgame"
+          ]
         },
         {
           "description": "Read one evidence record by its evidence_id from list_evidence, search_evidence or from references on another record. Returns the full text as published, availability time, author, title, source URL, transcript segments with speaker-cluster labels (labels are not identities), announced starters for lineup posts, references to other eligible records, and provenance with the pinned manifest hash and supporting artifact object keys and hashes. Cite the stable evidence_id in evidence_refs. Post authors are @handles from the pinned account mapping when known, otherwise account IDs; fetch provenance retains the original account ID and mapping hash. The environment applies the session cutoff before searching, counting, paging or returning anything. Posts, transcripts, lineup announcements and injury reports published at or after the cutoff, and game data or odds observations released after it, do not exist from your point of view; no query, count or error reveals them. An id that does not resolve returns not_found; this does not tell you whether it exists.",
@@ -154,11 +169,16 @@
                 "type": "string"
               }
             },
-            "required": ["evidence_id"],
+            "required": [
+              "evidence_id"
+            ],
             "type": "object"
           },
           "name": "fetch_evidence",
-          "phases": ["pregame", "postgame"]
+          "phases": [
+            "pregame",
+            "postgame"
+          ]
         },
         {
           "description": "Validate and atomically freeze packages/<current game id>/ before cutoff. manifest.json requires stateVersion state-v1 and may include notes. The harness computes every file SHA-256; optional components hashes must match if supplied. Returns an immutable receipt; identical re-freezes return the same receipt. Later writes through tools or code are refused.",
@@ -169,7 +189,9 @@
             "type": "object"
           },
           "name": "freeze_package",
-          "phases": ["pregame"]
+          "phases": [
+            "pregame"
+          ]
         },
         {
           "description": "Browse eligible text evidence (beat reporters' posts, transcripts of the head coach's media sessions, and both teams' starting-lineup announcements) newest first, with snippets and paging. With no from, pregame starts at the previous Celtics game’s scheduled-start cutoff (all eligible history for the first game); postgame starts at this game’s scheduled start. The next pregame browse includes records from the previous postgame window because they were unavailable at the previous pregame cutoff. from is inclusive, to exclusive and clamped to the session cutoff. Use fetch_evidence to read a full record. Post authors are @handles from the pinned account mapping when known, otherwise account IDs; fetch provenance retains the original account ID and mapping hash. The environment applies the session cutoff before searching, counting, paging or returning anything. Posts, transcripts, lineup announcements and injury reports published at or after the cutoff, and game data or odds observations released after it, do not exist from your point of view; no query, count or error reveals them.",
@@ -193,7 +215,11 @@
               "sources": {
                 "description": "Restrict to these sources (default all): posts are beat reporters, transcripts are the head coach's media sessions, lineups are starting-five announcements.",
                 "items": {
-                  "enum": ["posts", "transcripts", "lineups"],
+                  "enum": [
+                    "posts",
+                    "transcripts",
+                    "lineups"
+                  ],
                   "type": "string"
                 },
                 "type": "array"
@@ -207,7 +233,10 @@
             "type": "object"
           },
           "name": "list_evidence",
-          "phases": ["pregame", "postgame"]
+          "phases": [
+            "pregame",
+            "postgame"
+          ]
         },
         {
           "description": "Query published play-by-play release tables for completed games, or the static player reference. Game tables: schedule rows, official player and team box scores, period scores, events, lineup and player stints, matchup stints, per-game summaries and possessions; filter by game_id, team_id or player_id (at least one), season and a scheduled-start window. Both seasons are available: 2024-25 in full from the start, and 2025-26 games once released at 9 a.m. Eastern the morning after each game, including the game just played when you are in its postgame. Player-reference tables (player_profiles, player_reference, player_season_stats, player_2024_25_summary, player_career_summary, player_identity_exceptions) are the opening-night roster and career history through 2024-25, built before the season and available in every game; filter by player_id or team_id. In the pinned release, substitution events are separate player entry and exit rows: a k-for-k change has 2k event rows at the same clock. Recover who moved from the difference between the team lineup before and after the substitution batch, using the home_lineup_before/after or away_lineup_before/after arrays. Raw equal-clock batches are not necessarily decision windows; use the feedback trace for scored decisions under the window and adjacency rules. player_box_scores.minutes_seconds is seconds; player_stints.cumulative_minutes_entry/exit is decimal minutes (duration_ms is milliseconds). By default rows omit provenance columns and columns contain names only. Set include_metadata=true for provenance columns and column descriptions. The environment applies the session cutoff before searching, counting, paging or returning anything. Posts, transcripts, lineup announcements and injury reports published at or after the cutoff, and game data or odds observations released after it, do not exist from your point of view; no query, count or error reveals them. A game whose product is not valid in the release coverage is listed under unavailable with the reason; it is not silently dropped. Prefer execute_code over the mounted export for season-wide aggregation.",
@@ -241,7 +270,10 @@
                 "type": "string"
               },
               "season": {
-                "enum": ["2024-25", "2025-26"],
+                "enum": [
+                  "2024-25",
+                  "2025-26"
+                ],
                 "type": "string"
               },
               "table": {
@@ -277,11 +309,16 @@
                 "type": "string"
               }
             },
-            "required": ["table"],
+            "required": [
+              "table"
+            ],
             "type": "object"
           },
           "name": "query_game_history",
-          "phases": ["pregame", "postgame"]
+          "phases": [
+            "pregame",
+            "postgame"
+          ]
         },
         {
           "description": "Read bounded pages of the previous chronological game's released replay trace in pregame, or the current game's trace in postgame. Nothing older or unreleased is available.",
@@ -311,7 +348,10 @@
             "type": "object"
           },
           "name": "read_feedback",
-          "phases": ["pregame", "postgame"]
+          "phases": [
+            "pregame",
+            "postgame"
+          ]
         },
         {
           "description": "With neither game_id nor team_id, return the current game and next Celtics game, then pages of two later games using next_cursor as cursor. Explicit game_id or team_id keeps the full filtered result and cannot be combined with cursor. Return the schedule for a team or game and the official injury reports as printed, each with its printed report time: player rows with status and reason, and per-team snapshots marked listed, not_yet_submitted, or unknown. 'unknown' means the team was absent from that report; it is never a healthy roster, and no earlier report is carried forward. Player ids are present where the printed name resolves to one player; a few names are unresolved and carry only the name. The environment applies the session cutoff before searching, counting, paging or returning anything. Posts, transcripts, lineup announcements and injury reports published at or after the cutoff, and game data or odds observations released after it, do not exist from your point of view; no query, count or error reveals them.",
@@ -343,7 +383,10 @@
             "type": "object"
           },
           "name": "read_schedule_and_injuries",
-          "phases": ["pregame", "postgame"]
+          "phases": [
+            "pregame",
+            "postgame"
+          ]
         },
         {
           "description": "Search eligible text evidence: posts from two pinned Celtics beat reporters, transcripts of the head coach's practice, pregame and postgame media sessions (about one per game day), and both teams' starting-lineup announcements. Ranked BM25 matching of any meaningful query words with English stemming and accent folding; common English function words are ignored. Player surnames boost matching players without filtering other matches; full names resolve through pinned identities and restrict results to those players. Use one or two terms (e.g. 'Pritchard injury'); player_id filters directly. Lineup starters are searchable. Ambiguous surnames match any resolved player. Returns matches with source, availability time, author, title and a snippet, plus the total eligible match count and a cursor for more. Post authors are @handles from the pinned account mapping when known, otherwise account IDs; fetch provenance retains the original account ID and mapping hash. The environment applies the session cutoff before searching, counting, paging or returning anything. Posts, transcripts, lineup announcements and injury reports published at or after the cutoff, and game data or odds observations released after it, do not exist from your point of view; no query, count or error reveals them. Use fetch_evidence to read a full record.",
@@ -376,7 +419,11 @@
               "sources": {
                 "description": "Restrict to these sources (default all): posts are beat reporters, transcripts are the head coach's media sessions, lineups are starting-five announcements.",
                 "items": {
-                  "enum": ["posts", "transcripts", "lineups"],
+                  "enum": [
+                    "posts",
+                    "transcripts",
+                    "lineups"
+                  ],
                   "type": "string"
                 },
                 "type": "array"
@@ -386,11 +433,16 @@
                 "type": "string"
               }
             },
-            "required": ["query"],
+            "required": [
+              "query"
+            ],
             "type": "object"
           },
           "name": "search_evidence",
-          "phases": ["pregame", "postgame"]
+          "phases": [
+            "pregame",
+            "postgame"
+          ]
         },
         {
           "description": "Under jev-contract-v3 the package also returns prediction and optional defer:{reason}; validation returns prediction, defer and predictionValid. Under jev-contract-v2 assemble(state) returns candidates (1–8 unique equal-size out/in sets, eligible players only), instructions.swap and criteria.swap keyed out:<sorted comma-separated ids>|in:<sorted comma-separated ids>, plus other. Empty eligible bench requires empty candidates and omits swap. Invalid candidate lists return reasons. With jev:true the response includes raw swap and derived inclusion marginals. Test the current package against a deterministic spread of prior-game states. jev: true returns Jev answers for each; default false. samples chooses 1–24 states (default 3). Outcomes are never included. Before any run game is released, only the three fixed 2024–25 states are used. One tool call charges research compute; optional Jev calls are metered as pregame Jev usage, not research-agent weighted model tokens. Current and future games are never samples.",
@@ -410,7 +462,9 @@
             "type": "object"
           },
           "name": "validate_package",
-          "phases": ["pregame"]
+          "phases": [
+            "pregame"
+          ]
         },
         {
           "description": "Append text to a workspace file, creating it if needed. Allowed under both editable and append-only rights; refused during commit, outside the run's permitted paths, and over the memory cap. Memory mutations return memoryUsage (retainedTokens and cap).",
@@ -425,11 +479,17 @@
                 "type": "string"
               }
             },
-            "required": ["path", "content"],
+            "required": [
+              "path",
+              "content"
+            ],
             "type": "object"
           },
           "name": "workspace_append",
-          "phases": ["pregame", "postgame"]
+          "phases": [
+            "pregame",
+            "postgame"
+          ]
         },
         {
           "description": "Delete a workspace file. Refused during commit, outside the run's permitted paths, and always under append-only rights. Memory mutations return memoryUsage (retainedTokens and cap).",
@@ -441,11 +501,16 @@
                 "type": "string"
               }
             },
-            "required": ["path"],
+            "required": [
+              "path"
+            ],
             "type": "object"
           },
           "name": "workspace_delete",
-          "phases": ["pregame", "postgame"]
+          "phases": [
+            "pregame",
+            "postgame"
+          ]
         },
         {
           "description": "Replace exactly one literal occurrence of old_text with new_text in an existing UTF-8 workspace file. Refuses empty old_text, zero or multiple matches. Uses the same permission, phase, freeze-lock and memory-cap rules as workspace_write. Memory mutations return memoryUsage (retainedTokens and cap).",
@@ -464,11 +529,18 @@
                 "type": "string"
               }
             },
-            "required": ["path", "old_text", "new_text"],
+            "required": [
+              "path",
+              "old_text",
+              "new_text"
+            ],
             "type": "object"
           },
           "name": "workspace_edit",
-          "phases": ["pregame", "postgame"]
+          "phases": [
+            "pregame",
+            "postgame"
+          ]
         },
         {
           "description": "List files and directories in your workspace under a path (default: the root). Which paths exist and which persist between games is set by the run's memory permissions, stated in your instructions; a path outside them is refused as not found.",
@@ -484,7 +556,10 @@
             "type": "object"
           },
           "name": "workspace_list",
-          "phases": ["pregame", "postgame"]
+          "phases": [
+            "pregame",
+            "postgame"
+          ]
         },
         {
           "description": "Read a UTF-8 text file from your workspace; use code execution for binary files. Text files are whatever you or your earlier sessions wrote: notes, scripts, fitted-model parameters, cached tables.",
@@ -496,11 +571,16 @@
                 "type": "string"
               }
             },
-            "required": ["path"],
+            "required": [
+              "path"
+            ],
             "type": "object"
           },
           "name": "workspace_read",
-          "phases": ["pregame", "postgame"]
+          "phases": [
+            "pregame",
+            "postgame"
+          ]
         },
         {
           "description": "Create or replace a workspace file with the given text. Refused during commit, outside the run's permitted paths, over the memory cap, and for an existing file when the run is append-only (write a new file instead). Memory mutations return memoryUsage (retainedTokens and cap).",
@@ -515,11 +595,17 @@
                 "type": "string"
               }
             },
-            "required": ["path", "content"],
+            "required": [
+              "path",
+              "content"
+            ],
             "type": "object"
           },
           "name": "workspace_write",
-          "phases": ["pregame", "postgame"]
+          "phases": [
+            "pregame",
+            "postgame"
+          ]
         }
       ],
       "loop": {

@@ -59,8 +59,12 @@
   "null_scores": 0,
   "opponent_complete_changes_before_celtics": [
     {
-      "entries": ["1642359"],
-      "exits": ["1628969"],
+      "entries": [
+        "1642359"
+      ],
+      "exits": [
+        "1628969"
+      ],
       "game_id": "0022400061",
       "sequence": 374
     }

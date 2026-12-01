@@ -129,6 +129,7 @@ Remaining user decisions: all production budget numbers and pilot effort remain 
 
 AWS image publishing and persistent shard-cache setup are documented in the [deployment prerequisites](aws-deployment-prerequisites.md). Complete exact-digest pulls and game-82 prewarming before starting budgeted runs.
 
+
 ## Transient model and session recovery (SPO-827)
 
 The optional `recovery` run-config field controls recovery without changing the

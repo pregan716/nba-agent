@@ -7,9 +7,7 @@ import { fitSwapBaselines } from "../../../../src/replay/baselines.js";
 const { dev, warm, prior } = JSON.parse(
   readFileSync(".cache/hazard/datasets.json", "utf8"),
 );
-const preds = JSON.parse(
-  readFileSync(".cache/hazard/predictions.json", "utf8"),
-);
+const preds = JSON.parse(readFileSync(".cache/hazard/predictions.json", "utf8"));
 const contract = pinSwapContract(warm);
 const base = fitSwapBaselines(warm, [...warm, ...prior]);
 const predictors: Record<string, (w: any) => unknown> = {
@@ -37,8 +35,7 @@ for (const [name, predict] of Object.entries(predictors)) {
       const invalid = Object.entries(x.r.validation!.questions)
         .filter(([, v]: any) => !v.valid)
         .map(([k]) => k);
-      if (invalid.length)
-        throw Error(`${name} invalid ${invalid} at ${x.w.id}`);
+      if (invalid.length) throw Error(`${name} invalid ${invalid} at ${x.w.id}`);
     }
     all.push(...rs);
     perGame.push({ gameId: d.gameId, rows: rs });
@@ -73,9 +70,7 @@ for (const [name, predict] of Object.entries(predictors)) {
       gameId: g.gameId,
       timing: mean(g.rows.map((x: any) => x.r.scores.timing)),
       setLogLoss: (() => {
-        const v = g.rows
-          .map((x: any) => x.r.scores.setLogLoss)
-          .filter((v: any) => v != null);
+        const v = g.rows.map((x: any) => x.r.scores.setLogLoss).filter((v: any) => v != null);
         return mean(v);
       })(),
     })),
@@ -102,11 +97,7 @@ for (const name of ["statistical", "gbm-rolling", "gbm-baseline-protocol"]) {
       const r = mean(xs.map((x: any) => x.s.outcome));
       return [
         k,
-        {
-          n: xs.length,
-          rate: r,
-          skill: 1 - mean(xs.map((x: any) => x.s.timing)) / (r * (1 - r)),
-        },
+        { n: xs.length, rate: r, skill: 1 - mean(xs.map((x: any) => x.s.timing)) / (r * (1 - r)) },
       ];
     }),
   );
@@ -122,14 +113,8 @@ function mulberry32(a: number) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-function boot(
-  a: string,
-  b: string,
-  metric: "timing" | "setLogLoss",
-  games = dev.map((d: any) => d.gameId),
-) {
-  const ra = rowsFor(a),
-    rb = rowsFor(b);
+function boot(a: string, b: string, metric: "timing" | "setLogLoss", games = dev.map((d: any) => d.gameId)) {
+  const ra = rowsFor(a), rb = rowsFor(b);
   const per = games.map((g: string) => {
     const xa = ra.filter((x: any) => x.gameId === g && x.s[metric] != null),
       xb = rb.filter((x: any) => x.gameId === g && x.s[metric] != null);
@@ -142,65 +127,26 @@ function boot(
   const diff = (ps: any[]) =>
     ps.reduce((s, p) => s + p.sa, 0) / ps.reduce((s, p) => s + p.n, 0) -
     ps.reduce((s, p) => s + p.sb, 0) / ps.reduce((s, p) => s + p.n, 0);
-  const rnd = mulberry32(8542026),
-    ds: number[] = [];
+  const rnd = mulberry32(8542026), ds: number[] = [];
   for (let i = 0; i < 10000; i++)
     ds.push(diff(per.map(() => per[Math.floor(rnd() * per.length)])));
   ds.sort((x, y) => x - y);
   return { diff: diff(per), lo: ds[499], hi: ds[9499] };
 }
 out.bootstrap = {
-  "gbm-rolling − statistical timing": boot(
-    "gbm-rolling",
-    "statistical",
-    "timing",
-  ),
-  "gbm-rolling − statistical set": boot(
-    "gbm-rolling",
-    "statistical",
-    "setLogLoss",
-  ),
+  "gbm-rolling − statistical timing": boot("gbm-rolling", "statistical", "timing"),
+  "gbm-rolling − statistical set": boot("gbm-rolling", "statistical", "setLogLoss"),
   "gbm-rolling − constant set": boot("gbm-rolling", "constant", "setLogLoss"),
-  "gbm-baseline-protocol − statistical timing": boot(
-    "gbm-baseline-protocol",
-    "statistical",
-    "timing",
-  ),
+  "gbm-baseline-protocol − statistical timing": boot("gbm-baseline-protocol", "statistical", "timing"),
 };
 const first5 = dev.slice(0, 5).map((d: any) => d.gameId);
 out.games1to5 = Object.fromEntries(
-  [
-    "constant",
-    "statistical",
-    "gbm-rolling",
-    "gbm-baseline-protocol",
-    "logit-rolling",
-  ].map((n) => {
+  ["constant", "statistical", "gbm-rolling", "gbm-baseline-protocol", "logit-rolling"].map((n) => {
     const rs = rowsFor(n).filter((x: any) => first5.includes(x.gameId));
-    return [
-      n,
-      {
-        timing: mean(rs.map((x: any) => x.s.timing)),
-        mid: mean(
-          rs
-            .filter((x: any) => x.kind !== "between_periods")
-            .map((x: any) => x.s.timing),
-        ),
-      },
-    ];
+    return [n, { timing: mean(rs.map((x: any) => x.s.timing)), mid: mean(rs.filter((x: any) => x.kind !== "between_periods").map((x: any) => x.s.timing)) }];
   }),
 );
-console.log(
-  JSON.stringify(
-    {
-      kindSkill: out.kindSkill,
-      bootstrap: out.bootstrap,
-      games1to5: out.games1to5,
-    },
-    (k, v) => (typeof v === "number" ? +v.toFixed(3) : v),
-    1,
-  ),
-);
+console.log(JSON.stringify({ kindSkill: out.kindSkill, bootstrap: out.bootstrap, games1to5: out.games1to5 }, (k, v) => (typeof v === "number" ? +v.toFixed(3) : v), 1));
 writeFileSync(".cache/hazard/scores.json", JSON.stringify(out, null, 1));
 const fmt = (v: number) => (v == null || Number.isNaN(v) ? "—" : v.toFixed(3));
 console.log("sizePrior", contract.sizePrior.map(fmt).join(" "));
@@ -212,17 +158,7 @@ for (const [name, v] of Object.entries<any>(out.predictors)) {
   const p = v.pooled;
   console.log(
     name.padEnd(28),
-    [
-      p.timing,
-      p.midTiming,
-      p.meanP,
-      p.setLogLoss,
-      p.hitRate,
-      p.setTop1,
-      p.otherMass,
-      p.exitLogLoss,
-      p.entryLogLoss,
-    ]
+    [p.timing, p.midTiming, p.meanP, p.setLogLoss, p.hitRate, p.setTop1, p.otherMass, p.exitLogLoss, p.entryLogLoss]
       .map(fmt)
       .join(" "),
     "|",

@@ -71,9 +71,7 @@ first20.forEach((g, i) =>
 );
 const priorGames = (await corpus.priorPbp.games())
   .filter((g) => prior.some((d) => d.gameId === g.id))
-  .sort((a, b) =>
-    a.data.scheduled_tipoff.localeCompare(b.data.scheduled_tipoff),
-  );
+  .sort((a, b) => a.data.scheduled_tipoff.localeCompare(b.data.scheduled_tipoff));
 priorGames.forEach((g, i) =>
   emit(
     prior.find((d) => d.gameId === g.id),
@@ -86,22 +84,14 @@ writeFileSync(`${out}/windows.jsonl`, rows.join("\n") + "\n");
 writeFileSync(
   `${out}/datasets.json`,
   JSON.stringify({
-    dev: first20
-      .slice(0, 10)
-      .map((g) => current.find((d) => d.gameId === g.gameId)),
-    warm: first20
-      .slice(10, 20)
-      .map((g) => current.find((d) => d.gameId === g.gameId)),
+    dev: first20.slice(0, 10).map((g) => current.find((d) => d.gameId === g.gameId)),
+    warm: first20.slice(10, 20).map((g) => current.find((d) => d.gameId === g.gameId)),
     prior,
   }),
 );
 writeFileSync(
   `${out}/schedule.json`,
-  JSON.stringify(
-    first20.map((g, i) => ({ ...g, index: i + 1 })),
-    null,
-    1,
-  ),
+  JSON.stringify(first20.map((g, i) => ({ ...g, index: i + 1 })), null, 1),
 );
 console.log(
   `windows=${rows.length} current=${current.length} prior=${prior.length}`,

@@ -6,13 +6,13 @@ This guide describes the bucket as of **October 20, 2026**. There is one shared 
 
 ## Where to start
 
-| What you want                                     | Starting point                                                                                                   |
-| ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| The two Celtics reporters’ collected season posts | The repository’s `data/celtics-2025-26-export.json` pins the R2 backfill report. Use the export command below.   |
-| Those posts with NBA relevance labels             | `v1/relevance/celtics-2025-26/active.json`; follow its manifest reference, then the manifest’s `rows` reference. |
-| Celtics starting lineup announcements             | `v1/research/celtics-lineups/extracted-2026-10-16/celtics-starting-lineups.json`                                 |
-| Opponent starting lineup announcements            | `v1/research/opponent-lineups/2026-10-19-complete/celtics-opponent-starting-lineups.json`                        |
-| Evidence behind a specific post                   | Its normalized record’s `sources` references lead to raw API pages and their original response bodies.           |
+| What you want | Starting point |
+| --- | --- |
+| The two Celtics reporters’ collected season posts | The repository’s `data/celtics-2025-26-export.json` pins the R2 backfill report. Use the export command below. |
+| Those posts with NBA relevance labels | `v1/relevance/celtics-2025-26/active.json`; follow its manifest reference, then the manifest’s `rows` reference. |
+| Celtics starting lineup announcements | `v1/research/celtics-lineups/extracted-2026-10-16/celtics-starting-lineups.json` |
+| Opponent starting lineup announcements | `v1/research/opponent-lineups/2026-10-19-complete/celtics-opponent-starting-lineups.json` |
+| Evidence behind a specific post | Its normalized record’s `sources` references lead to raw API pages and their original response bodies. |
 
 The reporter collection covers Jay King (`38032945`) and Chris Forsberg (`79806078`), from September 29, 2025 through April 12, 2026 in Eastern time: preseason and regular season, excluding playoffs. It contains **1,430 retained post versions**, representing **1,425 logical posts**. The relevance dataset labels those 1,425 latest retained posts: 1,303 NBA-related and 122 unrelated. Both labels remain stored. NBA-related includes other NBA teams, not just the Celtics.
 
@@ -70,17 +70,17 @@ The final hash identifies the exact saved JSON bytes. Multiple observations can 
 
 ### Collection records
 
-| Prefix                                                         | What it tells you                                                                                              |
-| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `intervals/<account-id>/<interval-id>/<sha256>.json`           | Progress or completion for a fixed range, including raw source references and pagination state.                |
-| `runs/<run-id>/manifest.json`                                  | The raw pages, normalized records, and intervals belonging to a completed run.                                 |
-| `runs/<run-id>/failure.json`                                   | A recorded collection failure.                                                                                 |
-| `heads/<account-id>.json`                                      | Current ownership and references to published collection state.                                                |
-| `checkpoints/<account-id>/<revision>-<fence>.json`             | Incremental collection position, including the committed since ID. The fence distinguishes ownership sessions. |
-| `sync-intents/<account-id>/<sha256>.json`                      | The fixed request to resume after an interrupted incremental collection.                                       |
-| `backfills/plans/`, `backfills/windows/`, `backfills/reports/` | Historical collection plans, completed-window records, and reports combining window outcomes.                  |
-| `backfills/counts/`, `backfills/identity-lookups/`             | Original evidence used to estimate collection size and verify account identities.                              |
-| `budgets/<budget-id>.json`                                     | Spending reservations used to enforce caps. Reservations are conservative controls, not provider invoices.     |
+| Prefix | What it tells you |
+| --- | --- |
+| `intervals/<account-id>/<interval-id>/<sha256>.json` | Progress or completion for a fixed range, including raw source references and pagination state. |
+| `runs/<run-id>/manifest.json` | The raw pages, normalized records, and intervals belonging to a completed run. |
+| `runs/<run-id>/failure.json` | A recorded collection failure. |
+| `heads/<account-id>.json` | Current ownership and references to published collection state. |
+| `checkpoints/<account-id>/<revision>-<fence>.json` | Incremental collection position, including the committed since ID. The fence distinguishes ownership sessions. |
+| `sync-intents/<account-id>/<sha256>.json` | The fixed request to resume after an interrupted incremental collection. |
+| `backfills/plans/`, `backfills/windows/`, `backfills/reports/` | Historical collection plans, completed-window records, and reports combining window outcomes. |
+| `backfills/counts/`, `backfills/identity-lookups/` | Original evidence used to estimate collection size and verify account identities. |
+| `budgets/<budget-id>.json` | Spending reservations used to enforce caps. Reservations are conservative controls, not provider invoices. |
 
 The account head is the collector’s commit point. A manifest or checkpoint found by listing may be an unpublished candidate left by an interrupted run. For current incremental state, follow the head. For the pinned historical season, use its backfill report through the verified exporter. The head is not an index of every historical run.
 
@@ -115,9 +115,9 @@ Follow the references instead of choosing the newest-looking filename. The curre
 
 Lineup research has its own layout under `v1/research/`. It includes broad searches, failed candidates, intermediate coverage reports, and final extracted datasets. Listing everything here will mix those stages. Use these completed bundles:
 
-| Dataset   | Base prefix                                         |
-| --------- | --------------------------------------------------- |
-| Celtics   | `v1/research/celtics-lineups/extracted-2026-10-16/` |
+| Dataset | Base prefix |
+| --- | --- |
+| Celtics | `v1/research/celtics-lineups/extracted-2026-10-16/` |
 | Opponents | `v1/research/opponent-lineups/2026-10-19-complete/` |
 
 Inside the Celtics prefix are `celtics-starting-lineups.json`, `celtics-starting-lineups.html`, and `lineup-extraction/evidence.tar.gz`. Inside the opponent prefix are `celtics-opponent-starting-lineups.json`, `celtics-opponent-starting-lineups.html`, and `opponent-lineups/evidence.tar.gz`.

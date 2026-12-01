@@ -1,7 +1,6 @@
 # Project notes (read first)
 
 ## Key facts learned (iteration 1)
-
 - ctx keys: artifacts, feedback, gameId, reference, referenceHistory, roster, scores, spread, teamId, tip, total.
 - ctx.roster has `inactive` flag per player = official inactive list at forecast time.
   Historical equivalent: player_game_summary.participation_status == 'inactive'.
@@ -19,13 +18,11 @@
   failed with ENOSPC). /tmp/d.pkl (raw player rows) and /tmp/feat.py exist.
 
 ## In-sandbox backtest (very useful, free)
-
 main.py builds `recs` from ctx.referenceHistory, reconstructs lineup / inactive history as of each
 earlier tip and replays variants, printing BACKTEST/SELECT json to stderr. Test run on
 (760:0022500808, 764:0022500803, 738:0022500799) gives ~50 history games per team.
 
 ## Results
-
 - Iter 1 FULL run 9d3e391b (v1: lineup+inactive+role shift+redistribute+med blend+qcal, no GBM):
   minutes ratio 0.974 [0.952, 0.996]; fantasy 0.995 [0.986,1.003]; playBrier 0.981 [0.968,0.991];
   no guardrail flag. Backtest had promised ~0.94 -> eval window harder / in-sample optimism.
@@ -52,7 +49,6 @@ earlier tip and replays variants, printing BACKTEST/SELECT json to stderr. Test 
   (about 1% better than run 9d3e391b); gain mainly in rotation/core tiers for team 764.
 
 ## Iteration 3 (this one)
-
 - FULL fbfb2fbe (GBM version) result: ratio vs ref 0.972 [0.949, 0.996]; fantasy 0.991 [0.982,1.001];
   playBrier 0.981; no flag. Paired vs 9d3e391b: 0.998 [0.986, 1.011] -> GBM gain NOT visible in full eval
   (backtest promised ~1%). Both full runs ~0.972-0.974.
@@ -72,7 +68,6 @@ earlier tip and replays variants, printing BACKTEST/SELECT json to stderr. Test 
   starts opening night). Expect ratio ~0.88-0.93 (EARLYBT backtest said ~0.85 over first 12 games).
 
 ## Iteration 4
-
 - OPENING CHECK 21f83a3f (config fbfb2fbe): minutes ratio 0.885 [0.854, 0.916]; fantasy 0.959 [0.945,0.974];
   playBrier 0.940; no flag, no fallbacks. Early season is where we gain most (lineups + inactive vs weak ref).
 - Backtest ratios (~0.92 avg) are better than full-eval ratios (0.972) mainly because the backtest
@@ -92,28 +87,24 @@ earlier tip and replays variants, printing BACKTEST/SELECT json to stderr. Test 
   ~0.993-0.997 (interval spans 1), overall ratio ~0.966-0.970; gains in R/C tiers; guardrails unchanged.
 
 ## Iteration 5 (final): only "nominate" was allowed
-
 - FULL 4abbd0ba (abs+norm): ratio 0.972 [0.949,0.996], fantasy 0.991, playBrier 0.981, no flag.
   Paired vs fbfb2fbe: 0.99993 [0.994,1.006] -> identical. abs/norm add nothing measurable.
 - NOMINATED fbfb2fbe: same mid-season score, simpler, and the only config verified on the opening
   stretch (check 21f83a3f: 0.885 [0.854,0.916], no fallbacks) -- final eval starts opening night.
 
 ## Next iteration: first steps
-
 A. compare(new full, fbfb2fbe). If not worse, run CHECK "late" on the new full (the honest reading),
-then nominate it if late ratio < 1 with no guardrail flag. If new full is worse by >0.5%, inspect
-per-tier and consider late check on fbfb2fbe instead.
+   then nominate it if late ratio < 1 with no guardrail flag. If new full is worse by >0.5%, inspect
+   per-tier and consider late check on fbfb2fbe instead.
 B. Evals used so far: 2 full + 1 check + this full = 4 of 12.
 
 ## Older: iteration-3 first steps
-
 0. Read the opening check result (archive_read summary offset ~200000 for againstReference; it is a
    normal run so forecasts/sandboxSteps are readable). Look at games 1-5 per team (opening night with no
    current-season data): any fallbacks/errors? Is our system better there?
 1. Then decide: full run of current draft (abs on) -> late check -> nominate. Remaining evals after this: 9.
 
 ## Older next steps (iteration 2)
-
 1. Read iterations; get new full run id; compare(new, 9d3e391b) for the paired difference; check guardrails
    (summary offset ~200000 end page).
 2. If the gain holds (or neutral), run check "opening" on the better full run: final eval starts opening
@@ -122,7 +113,6 @@ B. Evals used so far: 2 full + 1 check + this full = 4 of 12.
 3. Then consider the late check before nominating.
 
 ## Ideas queue
-
 1. Early season robustness (see above). Possibly GBM prev-season features (ps_avg etc.) are useless now
    because training season has no previous season in data -> at opening the GBM knows only role/team context.
 2. Agent reading posts/transcripts for missing lineups (team-account-only teams), late scratches,

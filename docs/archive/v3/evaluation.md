@@ -282,10 +282,10 @@ older summaries without them. Existing immutable records are not rewritten.
 
 Read-only verification against the stage-3 cached `pilot-m3/r1` record found:
 
-| Game       | Asserted windows | Comparable windows | Mean absolute difference |
-| ---------- | ---------------: | -----------------: | -----------------------: |
-| 0022500083 |               66 |                 66 |               0.10413636 |
-| 0022500028 |               59 |                 59 |               0.02970000 |
+| Game | Asserted windows | Comparable windows | Mean absolute difference |
+| --- | ---: | ---: | ---: |
+| 0022500083 | 66 | 66 | 0.10413636 |
+| 0022500028 | 59 | 59 | 0.02970000 |
 
 These are development-pilot observations, not experiment results. No model calls
 are needed to compute the measures.
