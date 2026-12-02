@@ -122,7 +122,7 @@ class MockReg:
         return [max(0.0, float(r[F.FEAT_INDEX["cond8"]] or 15.0) + self.delta) for r in X]
 class MockClf:
     def predict_proba(self, Xp):
-        return [[0.2, 0.8] for _ in Xp]
+        return [[0.75, 0.25] for _ in Xp]
 
 M.set_model_for_test({
     "version": 1,
@@ -318,7 +318,7 @@ test(
 
     // 1. Training dataset builder matches feature dimensionality & rows
     assert.equal(out.train_counts[0], 2); // p1 and p3 played in tg2 with n_hist >= 1
-    assert.equal(out.train_counts[2], 2); // p2 (dnp) and p3 (played) active non-starters in tg2
+    assert.equal(out.train_counts[2], 3); // all 3 active players (p1, p2, p3) in tg2
     assert.equal(out.train_counts[4], 56);
 
     // 2. Active-only team context excludes inactive 36-min starter and records missing workload
@@ -361,9 +361,12 @@ test(
       findP(out.est, "5").p_play > findP(out.refused, "5").p_play + 0.05,
     );
 
-    // 5. Refused agent stops after 1 call and returns valid calibrated ML core forecast
+    // 5. Refused agent stops after 1 call and returns valid calibrated ML core forecast;
+    // established regulars (ref_p=0.95) are NEVER dragged down even when MockClf predicts 0.25!
     assert.equal(out.refused.valid, true);
     assert.equal(out.refused.calls, 1);
+    assert.ok(findP(out.refused, "1").p_play >= 0.96);
+    assert.ok(findP(out.refused, "2").p_play >= 0.95);
 
     // 6. Expired commitments drop automatically
     assert.deepEqual(

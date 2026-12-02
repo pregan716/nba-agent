@@ -107,7 +107,7 @@ def build_training_dataset(path):
                 if r["played"]:
                     x_min.append(fv)
                     y_min.append(r["minutes"])
-                if (not r["inactive"]) and (not r["starter"]):
+                if not r["inactive"]:
                     x_play.append([fv[i] for i in F.PLAY_INDICES])
                     y_play.append(1 if r["played"] else 0)
 

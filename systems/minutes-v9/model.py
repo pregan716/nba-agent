@@ -24,9 +24,10 @@ import features as F
 
 TAUS = F.TAUS
 STATS = ("minutes", "points", "rebounds", "assists", "fantasy_points")
-W_CHOICES = (0.25, 0.50, 0.70)
+W_CHOICES = (0.0, 0.25, 0.50, 0.65)
 DEFAULT_W_ML = 0.50
-PLAY_ML_WEIGHT = 0.25
+PLAY_ML_WEIGHT = 0.20
+EARLY_PLAY_ML_GAMES = 8
 QCAL_K = 150.0
 TARGET_TEAM_MINUTES = 241.0
 
@@ -385,7 +386,16 @@ def _predict_bundle(bundle, full_rows):
 # ---------------------------------------------------------------- core forecast
 
 
-def _apply_blend(ref_players, q_preds, p_preds, starters, inact_map, w_ml, q_offsets):
+def _apply_blend(
+    ref_players,
+    q_preds,
+    p_preds,
+    starters,
+    inact_map,
+    w_ml,
+    q_offsets,
+    use_play_ml=False,
+):
     """Produce blended player forecasts for one game from reference + ML preds."""
     out = []
     has_full_lineup = len(starters) >= 5
@@ -401,7 +411,7 @@ def _apply_blend(ref_players, q_preds, p_preds, starters, inact_map, w_ml, q_off
             p["p_start"] = 0.0
         else:
             new_p = ref_p
-            if p_preds is not None and not is_starter:
+            if use_play_ml and p_preds is not None and not is_starter and ref_p < 0.92:
                 ml_p = max(0.0, min(1.0, float(p_preds[idx])))
                 cand_p = (1.0 - PLAY_ML_WEIGHT) * ref_p + PLAY_ML_WEIGHT * ml_p
                 # Pinball asymmetry floor: never aggressively push low-p active players down
@@ -674,7 +684,14 @@ def base_forecast(ctx, nba_data_mod=None):
         tonight_full = F.add_team_context(tonight_raw)
         tq, tp = _predict_bundle(bundle, tonight_full)
         players_out = _apply_blend(
-            ref_players, tq, tp, starters, inact_map, w_ml, q_offsets
+            ref_players,
+            tq,
+            tp,
+            starters,
+            inact_map,
+            w_ml,
+            q_offsets,
+            use_play_ml=(len(history) < EARLY_PLAY_ML_GAMES),
         )
         ref_by_id = {str(p["playerId"]): p for p in ref_players}
         players_out = [
