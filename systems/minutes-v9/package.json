@@ -1,0 +1,63 @@
+{
+  "version": "game-loop-v1",
+  "hypothesis": "A hybrid system that separates calibrated statistical minutes modeling from unstructured text reading beats both code-only and LLM-projector systems. A 2024-25 pretrained direct-quantile and play-probability model with role-conditional history, return-from-absence, prior-game context, active-only roster context, online per-team calibration and damped team-total normalization produces a calibrated base forecast. A tool-equipped rotation analyst agent then proposes bounded residual adjustments to play probability and median minutes using beat posts, coach transcripts and multi-season logs, ensembled across independent calls with an online per-team trust weight, rigid quantile shifts, an asymmetric floor guard on low-probability active players, a stability deadband on established regulars and a short-lived ledger of dated coach commitments. Any agent failure leaves the calibrated statistical forecast intact.",
+  "entry": "main.py",
+  "training": [
+    "train_minutes.py"
+  ],
+  "artifacts": {
+    "agent_log": "team"
+  },
+  "agents": {
+    "analyst": {
+      "model": "claude-opus-4-6",
+      "prompt": "@prompts/analyst.md",
+      "skills": [],
+      "thinking": "medium",
+      "tools": {
+        "search_news": {
+          "file": "tool_news.py",
+          "description": "Search this team's beat-reporter posts and coach media transcripts before tipoff for keywords (player surnames, 'rotation', 'restriction', 'starting', 'minutes', etc.), up to 30 days back, newest first.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "One or more space-separated keywords (surnames or rotation/injury terms)."
+              },
+              "days": {
+                "type": "integer",
+                "description": "How many days back from tipoff to search (1 to 30, default 14)."
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "player_log": {
+          "file": "tool_log.py",
+          "description": "Return one player's recent game log across this season and the previous season, for any team, before tonight's tipoff.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "playerId": {
+                "type": "string",
+                "description": "The player's canonical playerId from the briefing."
+              },
+              "games": {
+                "type": "integer",
+                "description": "Maximum number of recent games to return (5 to 60, default 25)."
+              }
+            },
+            "required": [
+              "playerId"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  }
+}
