@@ -1,0 +1,30 @@
+{
+  "version": "game-loop-v1",
+  "hypothesis": "A projection agent that is handed synthesised inputs projects minutes better than the reference. Two inputs are prepared for it. An availability agent reads the official injury report, the latest beat reporters' posts and the coach's latest media sessions and gives the chance that each doubtful player is available tonight. A game-script agent reads the spread, the schedule and how the team's earlier games went, and gives the chance that tonight is decided early and what that and the schedule do to each player's minutes. The projection agent reads both findings with a sheet prepared by code. Production forecasts stay at the reference.",
+  "entry": "main.py",
+  "training": [],
+  "artifacts": {},
+  "agents": {
+    "availability": {
+      "model": "claude-opus-4-6",
+      "prompt": "@prompts/availability.md",
+      "skills": [],
+      "thinking": "medium",
+      "tools": {}
+    },
+    "game_script": {
+      "model": "claude-opus-4-6",
+      "prompt": "@prompts/game_script.md",
+      "skills": [],
+      "thinking": "medium",
+      "tools": {}
+    },
+    "projector": {
+      "model": "claude-opus-4-6",
+      "prompt": "@prompts/projector.md",
+      "skills": [],
+      "thinking": "high",
+      "tools": {}
+    }
+  }
+}
