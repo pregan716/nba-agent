@@ -1,0 +1,23 @@
+{
+  "version": "game-loop-v1",
+  "hypothesis": "A projection agent that is handed a synthesised input projects minutes better than the reference. An availability agent reads the official injury report, the latest beat reporters' posts and the coach's latest media sessions and gives the chance that each doubtful player is available tonight. The projection agent reads that finding with a sheet prepared by code. There is no role agent: this tests whether the gain of the system that had one holds without it. Production forecasts stay at the reference.",
+  "entry": "main.py",
+  "training": [],
+  "artifacts": {},
+  "agents": {
+    "availability": {
+      "model": "claude-opus-4-6",
+      "prompt": "@prompts/availability.md",
+      "skills": [],
+      "thinking": "medium",
+      "tools": {}
+    },
+    "projector": {
+      "model": "claude-opus-4-6",
+      "prompt": "@prompts/projector.md",
+      "skills": [],
+      "thinking": "high",
+      "tools": {}
+    }
+  }
+}

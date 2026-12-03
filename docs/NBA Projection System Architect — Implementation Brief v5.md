@@ -239,6 +239,8 @@ Three architect trials under the expertise terms ended at or slightly worse than
 - **The second architecture (Nov 30, 2026, SPO-948).** The restriction agent is removed. In its place a role agent keeps a running list of players whose role in the rotation may be changing, toward more minutes or fewer. Each entry gives the evidence, what the role may turn into, and the triggers that would lead to more minutes in upcoming games. The projection agent reads the list when it projects and checks the triggers against tonight. Both agents run on `claude-opus-4-6`, and production forecasts stay at the reference (`minutes-v2`).
 - **The second result.** On its full evaluation `minutes-v2` was also level with the reference: a minutes ratio of 1.004, with a 90% interval of 0.966 to 1.039. Role entries with a trigger met that night scored 0.90 against the reference and entries with none met scored 1.34, a split made after the result was seen. Play probability was worse where the projection agent moved it on its own.
 - **The third architecture (Nov 30, 2026, SPO-949).** An availability agent is added. It reads the official report, the latest posts and the coach's latest sessions and gives the chance that each doubtful player is available tonight. The role agent stays, and the projection agent is shown a role entry only when one of its triggers is met tonight. All three agents run on `claude-opus-4-6`, and production forecasts stay at the reference (`minutes-v3`).
+- **The third result.** On its full evaluation `minutes-v3` beat the reference: a minutes ratio of 0.962, with a 90% interval of 0.930 to 0.994, and a play-probability Brier ratio of 0.904. It was the third system tried on the same 43 team-games. Players named by the availability agent scored 0.85 against the reference, and role entries shown to the projection agent scored 1.01, a split made after the result was seen.
+- **The fourth architecture (Nov 30, 2026, SPO-950).** `minutes-v3` without the role agent: the availability agent and the projection agent only, to see whether the score holds (`minutes-v4`).
 - **Runs.** Each test run, full evaluation and final evaluation is started on the user's approval.
 
 ## Leakage
@@ -462,6 +464,7 @@ Carried in form. Added per iteration: the configuration and its hash, the review
 | What an entry holds  | The evidence, what the role may turn into, and the triggers that would lead to more minutes.                             |
 | The projection agent | Reads the role-change list as one input and checks its triggers against tonight.                                         |
 | Third architecture   | An availability agent is added, and the projection agent sees a role entry only when a trigger is met tonight (SPO-949). |
+| Fourth architecture  | The third without the role agent, to test whether its gain needs that agent (SPO-950).                                   |
 
 ### Open
 
