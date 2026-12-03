@@ -99,6 +99,87 @@ print(json.dumps({
 }))
 `;
 
+const revisionDriver = `
+import json, sqlite3, sys
+sys.path.insert(0, sys.argv[1]); sys.path.insert(0, sys.argv[2])
+import sheet, absences
+
+con = sqlite3.connect(":memory:")
+con.executescript("""
+create table injury_teams(game_id, team_id, observed_state, available_at);
+create table injury_players(game_id, team_id, player_name, status, reason, observed_state, available_at, player_id);
+insert into injury_teams values
+  -- g1: Out at 10:00, upgraded to Available at 20:00 (and a post-tip Out at 01:00 must be ignored)
+  ('g1','T','players_listed','2030-01-01T10:00:00Z'),
+  ('g1','T','players_listed','2030-01-01T20:00:00Z'),
+  ('g1','T','players_listed','2030-01-02T01:00:00Z'),
+  -- g2: Out at 10:00, removed from later players_listed snapshot at 20:00
+  ('g2','T','players_listed','2030-01-02T10:00:00Z'),
+  ('g2','T','players_listed','2030-01-02T20:00:00Z'),
+  -- g3: Out at 10:00, team clears list with no_injuries at 20:00
+  ('g3','T','players_listed','2030-01-03T10:00:00Z'),
+  ('g3','T','no_injuries','2030-01-03T20:00:00Z'),
+  -- g4: Questionable at 10:00, downgraded to Out at 20:00
+  ('g4','T','players_listed','2030-01-04T10:00:00Z'),
+  ('g4','T','players_listed','2030-01-04T20:00:00Z');
+insert into injury_players values
+  ('g1','T','Able, Al','Out','Knee','players_listed','2030-01-01T10:00:00Z','1'),
+  ('g1','T','Able, Al','Available','Knee','players_listed','2030-01-01T20:00:00Z','1'),
+  ('g1','T','Able, Al','Out','Knee','players_listed','2030-01-02T01:00:00Z','1'),
+  ('g2','T','Able, Al','Out','Knee','players_listed','2030-01-02T10:00:00Z','1'),
+  ('g2','T','Baker, Bo','Questionable','Ankle','players_listed','2030-01-02T20:00:00Z','2'),
+  ('g3','T','Able, Al','Out','Knee','players_listed','2030-01-03T10:00:00Z','1'),
+  ('g4','T','Able, Al','Questionable','Knee','players_listed','2030-01-04T10:00:00Z','1'),
+  ('g4','T','Able, Al','Out','Knee','players_listed','2030-01-04T20:00:00Z','1');
+""")
+games = [
+    {"gameId": "g1", "tip": "2030-01-02T00:00:00.000Z"},
+    {"gameId": "g2", "tip": "2030-01-03T00:00:00.000Z"},
+    {"gameId": "g3", "tip": "2030-01-04T00:00:00.000Z"},
+    {"gameId": "g4", "tip": "2030-01-05T00:00:00.000Z"},
+]
+ctx = {
+    "teamId": "T",
+    "gameId": "g5",
+    "tip": "2030-01-06T00:00:00.000Z",
+    "referenceHistory": [
+        {"gameId": g["gameId"], "errors": [{"playerId": "1", "played": False, "started": False, "actual": {"minutes": 0}}]}
+        for g in games
+    ],
+}
+log = sheet.game_log(con, ctx, games)
+listed = {g["gameId"]: g["players"]["1"]["listed_out"] for g in log}
+
+# Healthy DNP substitute enters rotation when regular sits; injured teammate excluded from OUT game.
+shift_log = [
+    {
+        "gameId": "s1",
+        "tip": "2030-01-01T00:00:00.000Z",
+        "players": {
+            "1": {"played": True, "started": True, "minutes": 32.0, "listed_out": False},
+            "2": {"played": False, "started": False, "minutes": 0.0, "listed_out": False},  # healthy DNP
+            "3": {"played": False, "started": False, "minutes": 0.0, "listed_out": True},   # unavailable OUT
+        },
+    },
+    {
+        "gameId": "s2",
+        "tip": "2030-01-03T00:00:00.000Z",
+        "players": {
+            "1": {"played": False, "started": False, "minutes": 0.0, "listed_out": True},
+            "2": {"played": True, "started": True, "minutes": 24.0, "listed_out": False},
+            "3": {"played": True, "started": False, "minutes": 18.0, "listed_out": False},
+        },
+    },
+]
+rows = [
+    {"playerId": "1", "name": "Al Able"},
+    {"playerId": "2", "name": "Bo Baker"},
+    {"playerId": "3", "name": "Cy Cole"},
+]
+sh = absences.shifts(shift_log, "1", rows)
+print(json.dumps({"listed": listed, "shifts": sh}))
+`;
+
 test("the minutes-v5 system assembles into a valid package", () => {
   const { pkg } = systemPackage(dir);
   assert.deepEqual(Object.keys(pkg.agents), [
@@ -266,5 +347,42 @@ test(
     // A failed or unreadable projection: the reference.
     for (const r of [out.projection_failed, out.projection_unreadable])
       assert.deepEqual(r.finish.forecast, out.reference);
+  },
+);
+
+test(
+  "minutes-v5 resolves final pregame injury snapshots and keeps healthy DNPs in absence shifts",
+  { skip: !python && "python3 is not installed" },
+  () => {
+    const work = mkdtempSync(join(tmpdir(), "minutes-v5-rev-"));
+    writeFileSync(join(work, "nba_data.py"), fakeData);
+    writeFileSync(join(work, "rev.py"), revisionDriver);
+    const ran = spawnSync("python3", [join(work, "rev.py"), dir, work], {
+      encoding: "utf8",
+    });
+    assert.equal(ran.status, 0, ran.stderr);
+    const out = JSON.parse(ran.stdout);
+    // g1 upgraded Out->Available (post-tip Out ignored), g2 removed from snapshot,
+    // g3 cleared via no_injuries, g4 downgraded to Out.
+    assert.deepEqual(out.listed, {
+      g1: false,
+      g2: false,
+      g3: false,
+      g4: true,
+    });
+    // Bo Baker (healthy DNP when Able played -> 24 min start when Able sat) is kept;
+    // Cy Cole (listed Out when Able played) is excluded from the with-Able group.
+    assert.deepEqual(out.shifts.teammates, [
+      {
+        playerId: "2",
+        name: "Bo Baker",
+        avg_minutes_when_he_played: 0,
+        games: 1,
+        starts: 0,
+        avg_minutes_when_he_missed: 24,
+        games_missed: 1,
+        starts_when_missed: 1,
+      },
+    ]);
   },
 );

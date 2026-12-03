@@ -84,7 +84,7 @@ def shifts(log, pid, rows):
 
         def lines(games):
             found = [g["players"].get(other) for g in games]
-            return [x for x in found if x and x["played"]]
+            return [x for x in found if x and (x["played"] or not x.get("listed_out"))]
 
         with_him, without = lines(played), lines(missed)
         if not with_him or not without:
