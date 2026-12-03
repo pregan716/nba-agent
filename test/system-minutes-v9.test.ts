@@ -229,6 +229,62 @@ active_c = A.active_commitments(expired_art["agent_log"], "2030-01-04T00:00:00Z"
 news_out = tool_news.run(make_ctx(2), {"query": "Able limit", "days": 10})
 log_out = tool_log.run(make_ctx(2), {"playerId": "1", "games": 10})
 
+# 8. Zero trust (mult=0) & wholly guard-rejected proposals on a 250-min forecast must NOT rebalance
+base_250_players = [
+    player("1", 0.96, 0.90, 40.0),
+    player("2", 0.96, 0.90, 30.0),
+    player("3", 0.96, 0.90, 30.0),
+    player("4", 0.96, 0.90, 30.0),
+    player("5", 0.96, 0.90, 30.0),
+    player("6", 0.96, 0.90, 30.0),
+    player("7", 0.96, 0.90, 30.0),
+    player("8", 0.96, 0.90, 30.0),
+    player("9", 0.40, 0.00, 10.0),
+]
+base_250 = {"version": "forecast-v1", "gameId": "g3", "players": base_250_players}
+ctx_250 = {
+    "roster": [{"playerId": p["playerId"], "inactive": False} for p in base_250_players],
+}
+diag_250 = {"starters": {"1", "2", "3", "4", "5"}, "missed_streak": {}, "role_change": {}}
+zero_trust_fc, zero_trust_rec, zero_trust_changed = A.apply_adjs(
+    ctx_250,
+    base_250,
+    [{"pid": "1", "p": 0.96, "med": 22.0, "conf": "ens", "max_conf": "high", "why": "cap"}],
+    0.0,
+    diag_250,
+    early=False,
+)
+rejected_fc, rejected_rec, rejected_changed = A.apply_adjs(
+    ctx_250,
+    base_250,
+    [
+        {"pid": "1", "p": None, "med": 40.5, "conf": "ens", "max_conf": "low", "why": "jitter"},
+        {"pid": "9", "p": 0.10, "med": None, "conf": "ens", "max_conf": "low", "why": "hunch"},
+    ],
+    1.0,
+    diag_250,
+    early=False,
+)
+
+# 9. Malformed analyst replies must preserve the valid ML core forecast (not reference!)
+#    and must not discard other usable ensemble responses.
+bad_dict_res = run_game(make_ctx(n_games=16), [{"adjustments": 1}, {"adjustments": "bad"}])
+bad_str_res = run_game(make_ctx(n_games=16), [json.dumps({"adjustments": 1}), "[1, 2, 3]"])
+good_only_reply = {
+    "adjustments": [
+        {"playerId": "5", "p_play": 0.90, "median_minutes": 21.0, "confidence": "medium", "reason": "Rotation boost"},
+    ],
+    "commitments": [],
+}
+mixed_res = run_game(make_ctx(n_games=16), [{"adjustments": 1}, good_only_reply])
+# Distinct core-vs-reference check: override reference median for player 5 to 12.0 while core stays ~16+
+diff_ref = json.loads(json.dumps(ref))
+diff_ref["players"][4]["minutes"] = q(12.0, 3.0)
+diff_ctx = make_ctx(n_games=16)
+diff_ctx["reference"] = diff_ref
+diff_base_res = run_game(diff_ctx, [None])
+diff_bad_res = run_game(diff_ctx, [{"adjustments": 1}, {"adjustments": 1}])
+
 print(json.dumps({
     "train_counts": [len(xm), len(ym), len(xp), len(yp), len(xm[0])],
     "active_ctx": {
@@ -244,6 +300,16 @@ print(json.dumps({
     "active_commits": active_c,
     "news": news_out,
     "log": log_out,
+    "zero_trust_equal": zero_trust_fc == base_250,
+    "zero_trust_rec_len": len(zero_trust_rec),
+    "zero_trust_changed_len": len(zero_trust_changed),
+    "rejected_equal": rejected_fc == base_250,
+    "rejected_changed_len": len(rejected_changed),
+    "bad_dict_res": bad_dict_res,
+    "bad_str_res": bad_str_res,
+    "mixed_res": mixed_res,
+    "diff_base_res": diff_base_res,
+    "diff_bad_res": diff_bad_res,
 }))
 `;
 
@@ -352,10 +418,19 @@ test(
     assert.equal(out.est.calls, 2);
     assert.equal(out.est.first_input.tonight.season_phase, "ESTABLISHED");
     assert.equal(out.est.first_input.coach_commitments.length, 1);
-    // Settled regular ("2") was not nudged by low-confidence 0.8-min adjustment
+    // Settled regular ("2") had its low-confidence 0.8-min nudge rejected and was NOT
+    // marked touched, so it moves identically to untouched teammate ("1") under rebalance
     const estBaker = findP(out.est, "2");
     const baseBaker = findP(out.refused, "2");
-    assert.ok(Math.abs(estBaker.minutes[3] - baseBaker.minutes[3]) < 1.5);
+    const estAble = findP(out.est, "1");
+    const baseAble = findP(out.refused, "1");
+    assert.ok(
+      Math.abs(
+        estBaker.minutes[3] -
+          baseBaker.minutes[3] -
+          (estAble.minutes[3] - baseAble.minutes[3]),
+      ) < 1e-6,
+    );
     // Mid-p player ("5") WAS boosted
     assert.ok(
       findP(out.est, "5").p_play > findP(out.refused, "5").p_play + 0.05,
@@ -379,5 +454,39 @@ test(
     assert.equal(out.news.coach_media_snippets.length, 1);
     assert.ok(!JSON.stringify(out.news).includes("Future"));
     assert.equal(out.log.games_oldest_first.length, 2); // g0 and g1 only; g4 is after tipoff!
+
+    // 8. Zero trust (mult=0) and wholly guard-rejected proposals leave base_250 unchanged
+    assert.equal(out.zero_trust_equal, true);
+    assert.equal(out.zero_trust_rec_len, 1);
+    assert.equal(out.zero_trust_changed_len, 0);
+    assert.equal(out.rejected_equal, true);
+    assert.equal(out.rejected_changed_len, 0);
+
+    // 9. Malformed analyst replies preserve the valid ML core forecast (not reference)
+    //    and do not discard other usable ensemble responses
+    assert.equal(out.bad_dict_res.valid, true);
+    assert.deepEqual(
+      out.bad_dict_res.finish.forecast,
+      out.refused.finish.forecast,
+    );
+    assert.equal(out.bad_str_res.valid, true);
+    assert.deepEqual(
+      out.bad_str_res.finish.forecast,
+      out.refused.finish.forecast,
+    );
+    assert.equal(out.diff_bad_res.valid, true);
+    assert.deepEqual(
+      out.diff_bad_res.finish.forecast,
+      out.diff_base_res.finish.forecast,
+    );
+    assert.notEqual(findP(out.diff_bad_res, "5").minutes[3], 12.0);
+    assert.equal(out.mixed_res.valid, true);
+    assert.ok(
+      findP(out.mixed_res, "5").p_play > findP(out.refused, "5").p_play + 0.05,
+    );
+    assert.ok(
+      findP(out.mixed_res, "5").minutes[3] >
+        findP(out.refused, "5").minutes[3] + 1.0,
+    );
   },
 );

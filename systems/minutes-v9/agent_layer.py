@@ -482,31 +482,49 @@ def build_task(ctx, fc, diag, art, nba_data_mod=None):
 # ---------------------------------------------------------------- parsing & ensembling
 
 
-def parse_reply(val):
+def _parse_reply_checked(val):
+    """Parse one analyst reply into `(ok, adjustments, commitments)`.
+
+    Returns `(False, [], [])` for malformed containers or non-list
+    `adjustments` so a bad reply never raises or dilutes usable ensemble
+    responses.
+    """
     if isinstance(val, dict):
         obj = val
-    else:
-        s = str(val or "")
+    elif isinstance(val, str):
+        s = val
         obj = None
         starts = [m.start() for m in re.finditer(r'\{\s*"adjustments"', s)]
         end = s.rfind("}")
         for st in reversed(starts):
             try:
-                obj = json.loads(s[st : end + 1])
-                break
+                cand = json.loads(s[st : end + 1])
+                if isinstance(cand, dict):
+                    obj = cand
+                    break
             except Exception:
                 obj = None
         if obj is None:
             m = re.search(r"\{.*\}", s, re.S)
             if not m:
-                return [], []
+                return False, [], []
             try:
-                obj = json.loads(m.group(0))
+                cand = json.loads(m.group(0))
+                if isinstance(cand, dict):
+                    obj = cand
             except Exception:
-                return [], []
+                return False, [], []
+        if not isinstance(obj, dict):
+            return False, [], []
+    else:
+        return False, [], []
+
+    raw_adjs = obj.get("adjustments")
+    if not isinstance(raw_adjs, list):
+        return False, [], []
 
     adjs = []
-    for a in obj.get("adjustments") or []:
+    for a in raw_adjs:
         if not isinstance(a, dict):
             continue
         try:
@@ -518,6 +536,10 @@ def parse_reply(val):
                 conf = "low"
             pp = a.get("p_play")
             md = a.get("median_minutes")
+            if isinstance(pp, bool):
+                pp = None
+            if isinstance(md, bool):
+                md = None
             pp = None if pp is None else min(1.0, max(0.0, float(pp)))
             md = None if md is None else min(48.0, max(0.0, float(md)))
             if pp is not None and not math.isfinite(pp):
@@ -538,18 +560,40 @@ def parse_reply(val):
         except Exception:
             continue
 
-    commits = obj.get("commitments") if isinstance(obj.get("commitments"), list) else []
-    return adjs, commits
+    raw_commits = obj.get("commitments")
+    commits = (
+        [c for c in raw_commits if isinstance(c, dict)]
+        if isinstance(raw_commits, list)
+        else []
+    )
+    return True, adjs, commits
+
+
+def parse_reply(val):
+    try:
+        _, adjs, commits = _parse_reply_checked(val)
+        return adjs, commits
+    except Exception:
+        return [], []
 
 
 def ensemble_replies(fc, replies):
     """Average K independent analyst replies into gated ensemble adjustments.
 
-    A call that leaves a player untouched counts as a zero correction, damping
-    one-off hallucinations. Tracks `max_conf` and vote count for downstream guards.
+    A valid call that leaves a player untouched counts as a zero correction,
+    damping one-off hallucinations. Malformed replies are ignored so they do
+    not raise or discard usable ensemble responses. Tracks `max_conf` and vote
+    count for downstream guards.
     """
     base = {str(p["playerId"]): p for p in fc["players"]}
-    parsed = [parse_reply(r) for r in replies]
+    parsed = []
+    for r in replies or []:
+        try:
+            ok, adjs, commits = _parse_reply_checked(r)
+        except Exception:
+            continue
+        if ok:
+            parsed.append((adjs, commits))
     n = len(parsed)
     if n == 0:
         return [], []
@@ -636,7 +680,7 @@ def adjust_player(
         CONF_W.get(adj["conf"], 0.30) * float(mult),
     )
     if w <= 0.0:
-        return dict(p)
+        return copy.deepcopy(p)
 
     max_conf = adj.get("max_conf", adj.get("conf", "low"))
     if max_conf not in CONF_RANK:
@@ -671,8 +715,9 @@ def adjust_player(
         elif is_settled_core and max_conf == "low":
             cand_p = base_p
 
-        q["p_play"] = float(min(1.0, max(0.0, cand_p)))
-        q["p_start"] = float(min(float(q["p_start"]), q["p_play"]))
+        if abs(cand_p - base_p) > 1e-12:
+            q["p_play"] = float(min(1.0, max(0.0, cand_p)))
+            q["p_start"] = float(min(float(q["p_start"]), q["p_play"]))
 
     # 2. Rigid conditional median shift with core-regular deadband
     if adj.get("med") is not None:
@@ -718,6 +763,17 @@ def _soft_rebalance(players, touched_ids):
     return out
 
 
+def _player_changed(base_p, new_p):
+    if abs(float(new_p["p_play"]) - float(base_p["p_play"])) > 1e-12:
+        return True
+    if abs(float(new_p["p_start"]) - float(base_p["p_start"])) > 1e-12:
+        return True
+    return any(
+        abs(float(a) - float(b)) > 1e-12
+        for a, b in zip(new_p["minutes"], base_p["minutes"])
+    )
+
+
 def apply_adjs(ctx, fc, adjs, mult, diag, early=False):
     roster_inact = {str(r["playerId"]): bool(r.get("inactive")) for r in ctx["roster"]}
     starters = diag.get("starters") or set()
@@ -729,6 +785,7 @@ def apply_adjs(ctx, fc, adjs, mult, diag, early=False):
     rec = []
     changed = []
     touched = set()
+    mult_val = float(mult)
 
     for a in adjs:
         pid = a["pid"]
@@ -739,17 +796,6 @@ def apply_adjs(ctx, fc, adjs, mult, diag, early=False):
         is_st = pid in starters
         is_ret = missed_map.get(pid, 0) >= 3
         is_rc = bool(role_chg_map.get(pid, False))
-        new_p = adjust_player(
-            base_p,
-            a,
-            mult,
-            is_starter=is_st,
-            early=early,
-            returning=is_ret,
-            role_changed=is_rc,
-        )
-        fc_out["players"][idx] = new_p
-        touched.add(pid)
         rec.append(
             {
                 "pid": pid,
@@ -765,19 +811,33 @@ def apply_adjs(ctx, fc, adjs, mult, diag, early=False):
                 "rc": is_rc,
             }
         )
-        changed.append(
-            (
-                pid,
-                round(float(base_p["p_play"]), 2),
-                round(float(new_p["p_play"]), 2),
-                round(float(base_p["minutes"][3]), 1),
-                round(float(new_p["minutes"][3]), 1),
-                a.get("max_conf", a["conf"]),
-                a.get("why", "")[:80],
-            )
+        if mult_val <= 0.0:
+            continue
+        new_p = adjust_player(
+            base_p,
+            a,
+            mult_val,
+            is_starter=is_st,
+            early=early,
+            returning=is_ret,
+            role_changed=is_rc,
         )
+        if _player_changed(base_p, new_p):
+            fc_out["players"][idx] = new_p
+            touched.add(pid)
+            changed.append(
+                (
+                    pid,
+                    round(float(base_p["p_play"]), 2),
+                    round(float(new_p["p_play"]), 2),
+                    round(float(base_p["minutes"][3]), 1),
+                    round(float(new_p["minutes"][3]), 1),
+                    a.get("max_conf", a["conf"]),
+                    a.get("why", "")[:80],
+                )
+            )
 
-    if touched:
+    if mult_val > 0.0 and touched:
         fc_out["players"] = _soft_rebalance(fc_out["players"], touched)
     return fc_out, rec, changed
 

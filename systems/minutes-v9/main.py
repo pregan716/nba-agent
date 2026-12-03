@@ -62,9 +62,11 @@ def _build_artifact_write(art, gid, rec, mult, new_commits, tip_str, roster_ids)
 
 
 def run(ctx, arg):
+    base_fc = None
     try:
         if arg is None:
             fc, diag = M.base_forecast(ctx)
+            base_fc = fc
             try:
                 mult, mdiag, art = A.online_mult(ctx)
                 task, info = A.build_task(ctx, fc, diag, art)
@@ -107,7 +109,11 @@ def run(ctx, arg):
                 return _finish(fc, ctx)
 
         st = arg.get("state") or {}
-        fc = st.get("fc") or copy.deepcopy(ctx["reference"])
+        fc = st.get("fc")
+        if isinstance(fc, dict):
+            base_fc = fc
+        else:
+            fc = copy.deepcopy(ctx["reference"])
         mult = float(st.get("mult", A.DEFAULT_MULT))
         early = bool(st.get("early", False))
         reply = arg.get("reply") or {}
@@ -143,26 +149,31 @@ def run(ctx, arg):
             }
 
         if replies:
-            raw_diag = st.get("diag") or {}
-            diag = {
-                "starters": set(raw_diag.get("starters") or []),
-                "missed_streak": raw_diag.get("missed_streak") or {},
-                "role_change": raw_diag.get("role_change") or {},
-            }
-            adjs, new_commits = A.ensemble_replies(fc, replies)
-            fc2, rec, changed = A.apply_adjs(ctx, fc, adjs, mult, diag, early=early)
-            log(
-                "analyst_applied replies=%d mult=%.2f changed=%s"
-                % (len(replies), mult, json.dumps(changed)[:1200])
-            )
-            roster_ids = [str(r["playerId"]) for r in ctx["roster"]]
-            writes = _build_artifact_write(
-                art, ctx["gameId"], rec, mult, new_commits, str(ctx["tip"]), roster_ids
-            )
-            if M.valid_forecast(fc2, roster_ids):
-                return _finish(fc2, ctx, writes)
-            log("analyst_invalid_using_base")
+            try:
+                raw_diag = st.get("diag") or {}
+                diag = {
+                    "starters": set(raw_diag.get("starters") or []),
+                    "missed_streak": raw_diag.get("missed_streak") or {},
+                    "role_change": raw_diag.get("role_change") or {},
+                }
+                adjs, new_commits = A.ensemble_replies(fc, replies)
+                fc2, rec, changed = A.apply_adjs(ctx, fc, adjs, mult, diag, early=early)
+                log(
+                    "analyst_applied replies=%d mult=%.2f changed=%s"
+                    % (len(replies), mult, json.dumps(changed)[:1200])
+                )
+                roster_ids = [str(r["playerId"]) for r in ctx["roster"]]
+                writes = _build_artifact_write(
+                    art, ctx["gameId"], rec, mult, new_commits, str(ctx["tip"]), roster_ids
+                )
+                if M.valid_forecast(fc2, roster_ids):
+                    return _finish(fc2, ctx, writes)
+                log("analyst_invalid_using_base")
+            except Exception as exc:
+                log("analyst_apply_err", repr(exc))
         return _finish(fc, ctx)
     except Exception as exc:
         log("fatal_fallback", repr(exc))
-        return _finish(copy.deepcopy(ctx["reference"]), ctx)
+        return _finish(
+            base_fc if base_fc is not None else copy.deepcopy(ctx["reference"]), ctx
+        )
