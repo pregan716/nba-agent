@@ -212,25 +212,104 @@ def recent_minutes(ctx, games):
     return {k: v[-RECENT_GAMES:] for k, v in recent.items()}, summary
 
 
+def _historical_listed_out(con, team, ctx_tip, dates, game_ids):
+    """For each earlier game, players listed Out on the latest team injury
+    report published before that game's own tip (and before tonight's cutoff)."""
+    listed_out = set()
+    if not game_ids:
+        return listed_out
+    try:
+        now = when(ctx_tip)
+    except Exception:
+        return listed_out
+
+    cutoffs = {}
+    for gid in game_ids:
+        tip = dates.get(gid)
+        if tip:
+            try:
+                gt = when(tip)
+                cutoffs[gid] = gt if gt < now else now
+                continue
+            except Exception:
+                pass
+        cutoffs[gid] = now
+
+    latest_team = {}
+    try:
+        for game, at, state in con.execute(
+            "select game_id,available_at,observed_state from injury_teams "
+            "where team_id=? and available_at is not null",
+            (team,),
+        ):
+            gid = str(game)
+            cutoff = cutoffs.get(gid)
+            if cutoff is None:
+                continue
+            try:
+                moment = when(at)
+            except Exception:
+                continue
+            if moment >= cutoff:
+                continue
+            prev = latest_team.get(gid)
+            if prev is None or moment > prev[0]:
+                latest_team[gid] = (moment, str(state or ""))
+    except Exception:
+        latest_team = {}
+
+    player_rows = {}
+    try:
+        for game, at, pid, status in con.execute(
+            "select game_id,available_at,player_id,status from injury_players "
+            "where team_id=? and available_at is not null and player_id is not null",
+            (team,),
+        ):
+            gid = str(game)
+            cutoff = cutoffs.get(gid)
+            if cutoff is None:
+                continue
+            try:
+                moment = when(at)
+            except Exception:
+                continue
+            if moment >= cutoff:
+                continue
+            player_rows.setdefault(gid, []).append(
+                (moment, str(pid), str(status or ""))
+            )
+    except Exception:
+        return listed_out
+
+    for gid in game_ids:
+        rows = player_rows.get(gid) or []
+        snap = latest_team.get(gid)
+        if snap is not None:
+            latest_at, state = snap
+            if state != "players_listed":
+                continue
+            for moment, pid, status in rows:
+                if moment == latest_at and status.lower().startswith("out"):
+                    listed_out.add((gid, pid))
+        elif rows:
+            latest_at = max(moment for moment, _, _ in rows)
+            for moment, pid, status in rows:
+                if moment == latest_at and status.lower().startswith("out"):
+                    listed_out.add((gid, pid))
+    return listed_out
+
+
 def game_log(con, ctx, games):
     """The team's last games, oldest first, from the released record: for
     each player on that night's roster, his minutes, whether he started, and
-    whether he was listed Out on the official report for that game."""
+    whether he was listed Out on the final pregame report for that game."""
     team = str(ctx["teamId"])
     dates = {g["gameId"]: g["tip"] for g in games}
-    listed_out = set()
-    try:
-        for game, pid, status in con.execute(
-            "select game_id,player_id,status from injury_players where team_id=? "
-            "and available_at<? and player_id is not null",
-            (team, ctx["tip"]),
-        ):
-            if str(status or "").lower().startswith("out"):
-                listed_out.add((str(game), str(pid)))
-    except Exception:
-        listed_out = set()
+    history = ctx.get("referenceHistory") or []
+    game_ids = {str(game.get("gameId")) for game in history}
+    listed_out = _historical_listed_out(con, team, ctx["tip"], dates, game_ids)
     log = []
-    for game in ctx.get("referenceHistory") or []:
+    for game in history:
         gid = str(game.get("gameId"))
         players = {}
         for row in game.get("errors") or []:

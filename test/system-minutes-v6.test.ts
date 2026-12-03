@@ -101,6 +101,56 @@ print(json.dumps({
 }))
 `;
 
+const revisionDriver = `
+import json, sqlite3, sys
+sys.path.insert(0, sys.argv[1]); sys.path.insert(0, sys.argv[2])
+import sheet, rotation
+
+con = sqlite3.connect(":memory:")
+con.executescript("""
+create table injury_teams(game_id, team_id, observed_state, available_at);
+create table injury_players(game_id, team_id, player_name, status, reason, observed_state, available_at, player_id);
+insert into injury_teams values
+  ('g1','T','players_listed','2030-01-01T10:00:00Z'),
+  ('g1','T','players_listed','2030-01-01T20:00:00Z'),
+  ('g1','T','players_listed','2030-01-02T01:00:00Z'),
+  ('g2','T','players_listed','2030-01-02T10:00:00Z'),
+  ('g2','T','players_listed','2030-01-02T20:00:00Z'),
+  ('g3','T','players_listed','2030-01-03T10:00:00Z'),
+  ('g3','T','no_injuries','2030-01-03T20:00:00Z'),
+  ('g4','T','players_listed','2030-01-04T10:00:00Z'),
+  ('g4','T','players_listed','2030-01-04T20:00:00Z');
+insert into injury_players values
+  ('g1','T','Able, Al','Out','Knee','players_listed','2030-01-01T10:00:00Z','1'),
+  ('g1','T','Able, Al','Available','Knee','players_listed','2030-01-01T20:00:00Z','1'),
+  ('g1','T','Able, Al','Out','Knee','players_listed','2030-01-02T01:00:00Z','1'),
+  ('g2','T','Able, Al','Out','Knee','players_listed','2030-01-02T10:00:00Z','1'),
+  ('g2','T','Baker, Bo','Questionable','Ankle','players_listed','2030-01-02T20:00:00Z','2'),
+  ('g3','T','Able, Al','Out','Knee','players_listed','2030-01-03T10:00:00Z','1'),
+  ('g4','T','Able, Al','Questionable','Knee','players_listed','2030-01-04T10:00:00Z','1'),
+  ('g4','T','Able, Al','Out','Knee','players_listed','2030-01-04T20:00:00Z','1');
+""")
+games = [
+    {"gameId": "g1", "tip": "2030-01-02T00:00:00.000Z"},
+    {"gameId": "g2", "tip": "2030-01-03T00:00:00.000Z"},
+    {"gameId": "g3", "tip": "2030-01-04T00:00:00.000Z"},
+    {"gameId": "g4", "tip": "2030-01-05T00:00:00.000Z"},
+]
+ctx = {
+    "teamId": "T",
+    "gameId": "g5",
+    "tip": "2030-01-06T00:00:00.000Z",
+    "referenceHistory": [
+        {"gameId": g["gameId"], "errors": [{"playerId": "1", "played": False, "started": False, "actual": {"minutes": 0}}]}
+        for g in games
+    ],
+}
+log = sheet.game_log(con, ctx, games)
+listed = {g["gameId"]: g["players"]["1"]["listed_out"] for g in log}
+usage = rotation._usage(log, "1")
+print(json.dumps({"listed": listed, "usage": usage}))
+`;
+
 test("the minutes-v6 system assembles into a valid package", () => {
   const { pkg } = systemPackage(dir);
   assert.deepEqual(Object.keys(pkg.agents), [
@@ -257,5 +307,28 @@ test(
     // A failed or unreadable projection: the reference.
     for (const r of [out.projection_failed, out.projection_unreadable])
       assert.deepEqual(r.finish.forecast, out.reference);
+  },
+);
+
+test(
+  "minutes-v6 resolves final pregame injury snapshots so revised Out reports stay in usage denominators",
+  { skip: !python && "python3 is not installed" },
+  () => {
+    const work = mkdtempSync(join(tmpdir(), "minutes-v6-rev-"));
+    writeFileSync(join(work, "nba_data.py"), fakeData);
+    writeFileSync(join(work, "rev.py"), revisionDriver);
+    const ran = spawnSync("python3", [join(work, "rev.py"), dir, work], {
+      encoding: "utf8",
+    });
+    assert.equal(ran.status, 0, ran.stderr);
+    const out = JSON.parse(ran.stdout);
+    assert.deepEqual(out.listed, {
+      g1: false,
+      g2: false,
+      g3: false,
+      g4: true,
+    });
+    assert.equal(out.usage.played_of_last_5_when_not_listed_out, "0 of 3");
+    assert.equal(out.usage.played_of_last_10_when_not_listed_out, "0 of 3");
   },
 );
