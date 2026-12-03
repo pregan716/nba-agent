@@ -243,6 +243,8 @@ Three architect trials under the expertise terms ended at or slightly worse than
 - **The fourth architecture (Nov 30, 2026, SPO-950).** `minutes-v3` without the role agent: the availability agent and the projection agent only, to see whether the score holds (`minutes-v4`).
 - **The fourth result.** On its full evaluation `minutes-v4` scored a minutes ratio of 0.979, with a 90% interval of 0.955 to 1.003, at about half the cost of `minutes-v3`. Its minutes loss was 1.8% above the third system's, a gap inside the noise. The user took it as the base for further inputs.
 - **The fifth architecture (Dec 1, 2026, SPO-951).** `minutes-v4` plus an absence-history agent. When a regular's absence or return is new tonight, it reads the team's earlier games and reports who gained minutes and starts when those players were missing, and how strong that evidence is. Code decides whether anything is new and counts the earlier games; the agent judges which of them are comparable to tonight (`minutes-v5`).
+- **The fifth result.** On its full evaluation `minutes-v5` scored a minutes ratio of 0.960, with a 90% interval of 0.927 to 0.992, at $0.57 per team-game. The players the absence agent named as taking minutes scored 0.976 against the reference, the same as under `minutes-v4` (0.977). The projection agent kept to the agent's ranges, but the ranges were no closer to the result than the reference, which already allows for players listed Out. The absence agent was dropped.
+- **The sixth architecture (Dec 1, 2026, SPO-953).** `minutes-v4` plus a rotation agent. In `minutes-v4` the projection agent's own calls on whether a fringe player gets into the game were no better than the reference. The rotation agent takes the available players the reference gives between a 10% and a 90% chance of playing, and returns the chance that the coach uses each one, from the team's game log, who is missing or back tonight, and the latest posts and coach's sessions. The projection agent is told to take that number and not redo the judgment (`minutes-v6`).
 - **Runs.** Each test run, full evaluation and final evaluation is started on the user's approval.
 
 ## Leakage
@@ -460,14 +462,15 @@ Carried in form. Added per iteration: the configuration and its hash, the review
 
 ### Agreed on Nov 30, 2026
 
-| Decision             | Resolution                                                                                                                           |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Second architecture  | The restriction agent is replaced by a role agent that keeps a list of players whose roles may be changing (SPO-948).                |
-| What an entry holds  | The evidence, what the role may turn into, and the triggers that would lead to more minutes.                                         |
-| The projection agent | Reads the role-change list as one input and checks its triggers against tonight.                                                     |
-| Third architecture   | An availability agent is added, and the projection agent sees a role entry only when a trigger is met tonight (SPO-949).             |
-| Fourth architecture  | The third without the role agent, to test whether its gain needs that agent (SPO-950).                                               |
-| Fifth architecture   | The fourth plus an absence-history agent, which reports who took the minutes in the games a missing player already missed (SPO-951). |
+| Decision             | Resolution                                                                                                                                                                                  |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Second architecture  | The restriction agent is replaced by a role agent that keeps a list of players whose roles may be changing (SPO-948).                                                                       |
+| What an entry holds  | The evidence, what the role may turn into, and the triggers that would lead to more minutes.                                                                                                |
+| The projection agent | Reads the role-change list as one input and checks its triggers against tonight.                                                                                                            |
+| Third architecture   | An availability agent is added, and the projection agent sees a role entry only when a trigger is met tonight (SPO-949).                                                                    |
+| Fourth architecture  | The third without the role agent, to test whether its gain needs that agent (SPO-950).                                                                                                      |
+| Fifth architecture   | The fourth plus an absence-history agent, which reports who took the minutes in the games a missing player already missed (SPO-951).                                                        |
+| Sixth architecture   | The fourth plus a rotation agent, which gives the chance that the coach uses each available player whose place in the rotation is in doubt. The absence-history agent is dropped (SPO-953). |
 
 ### Open
 
