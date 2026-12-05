@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "team": {
+    "teamId": "1610612758",
+    "name": "Sacramento Kings"
+  },
+  "season": "2025-26",
+  "openingAvailableFrom": "2025-10-21T23:29:59Z",
+  "openingRoster": [
+    {
+      "playerId": "1627734",
+      "name": "Domantas Sabonis"
+    },
+    {
+      "playerId": "1628370",
+      "name": "Malik Monk"
+    },
+    {
+      "playerId": "1629234",
+      "name": "Drew Eubanks"
+    },
+    {
+      "playerId": "1631099",
+      "name": "Keegan Murray"
+    },
+    {
+      "playerId": "1631165",
+      "name": "Keon Ellis"
+    },
+    {
+      "playerId": "1631342",
+      "name": "Daeqwon Plowden"
+    },
+    {
+      "playerId": "1641815",
+      "name": "Isaiah Stevens"
+    },
+    {
+      "playerId": "1642269",
+      "name": "Devin Carter"
+    },
+    {
+      "playerId": "1642363",
+      "name": "Nique Clifford"
+    },
+    {
+      "playerId": "1642403",
+      "name": "Isaac Jones"
+    },
+    {
+      "playerId": "1642875",
+      "name": "Maxime Raynaud"
+    },
+    {
+      "playerId": "1642928",
+      "name": "Dylan Cardwell"
+    },
+    {
+      "playerId": "201566",
+      "name": "Russell Westbrook"
+    },
+    {
+      "playerId": "201942",
+      "name": "DeMar DeRozan"
+    },
+    {
+      "playerId": "203471",
+      "name": "Dennis Schr\u00f6der"
+    },
+    {
+      "playerId": "203897",
+      "name": "Zach LaVine"
+    },
+    {
+      "playerId": "203926",
+      "name": "Doug McDermott"
+    },
+    {
+      "playerId": "203967",
+      "name": "Dario Saric"
+    }
+  ],
+  "players": [
+    {
+      "playerId": "1629610",
+      "name": "DaQuan Jeffries"
+    },
+    {
+      "playerId": "1629631",
+      "name": "De'Andre Hunter"
+    },
+    {
+      "playerId": "1630165",
+      "name": "Killian Hayes"
+    },
+    {
+      "playerId": "1630173",
+      "name": "Precious Achiuwa"
+    },
+    {
+      "playerId": "1631116",
+      "name": "Patrick Baldwin Jr."
+    },
+    {
+      "playerId": "1631165",
+      "name": "Keon Ellis"
+    },
+    {
+      "playerId": "1642403",
+      "name": "Isaac Jones"
+    },
+    {
+      "playerId": "203471",
+      "name": "Dennis Schr\u00f6der"
+    },
+    {
+      "playerId": "203967",
+      "name": "Dario Saric"
+    }
+  ],
+  "events": [
+    {
+      "id": "2025-11-04-achiuwa-isaac-jones",
+      "officialDate": "2025-11-04",
+      "kind": "signing_and_waive",
+      "description": "Sacramento Kings signed forward Precious Achiuwa to a Rest-of-Season Contract and waived forward Isaac Jones.",
+      "availableAt": "2025-11-05T05:00:00Z",
+      "basis": "defaultAvailability",
+      "sources": [
+        "official"
+      ],
+      "in": [
+        "1630173"
+      ],
+      "out": [
+        "1642403"
+      ]
+    },
+    {
+      "id": "2026-02-01-hunter-trade",
+      "officialDate": "2026-02-01",
+      "kind": "trade",
+      "description": "Sacramento Kings acquired forward De'Andre Hunter and traded Keon Ellis, Dennis Schroder, and Dario Saric.",
+      "availableAt": "2026-02-01T04:22:15Z",
+      "basis": "timestampedException",
+      "sources": [
+        "official",
+        "post-2017815738380390905"
+      ],
+      "in": [
+        "1629631"
+      ],
+      "out": [
+        "1631165",
+        "203471",
+        "203967"
+      ]
+    },
+    {
+      "id": "2026-02-22-baldwin-signing",
+      "officialDate": "2026-02-22",
+      "kind": "signing",
+      "description": "Sacramento Kings signed forward Patrick Baldwin Jr. to a Two-Way Contract.",
+      "availableAt": "2026-02-23T05:00:00Z",
+      "basis": "defaultAvailability",
+      "sources": [
+        "official"
+      ],
+      "in": [
+        "1631116"
+      ],
+      "out": []
+    },
+    {
+      "id": "2026-02-23-killian-hayes-signing",
+      "officialDate": "2026-02-23",
+      "kind": "signing",
+      "description": "Sacramento Kings signed guard Killian Hayes to a 10-Day Contract (followed by second 10-Day on 2026-03-05 and ROS on 2026-03-15).",
+      "availableAt": "2026-02-23T20:58:14Z",
+      "basis": "timestampedException",
+      "sources": [
+        "official",
+        "post-2026038916885938401"
+      ],
+      "in": [
+        "1630165"
+      ],
+      "out": []
+    },
+    {
+      "id": "2026-03-26-jeffries-10day",
+      "officialDate": "2026-03-26",
+      "kind": "signing",
+      "description": "Sacramento Kings signed guard DaQuan Jeffries to a 10-Day Contract.",
+      "availableAt": "2026-03-26T15:02:30Z",
+      "basis": "timestampedException",
+      "sources": [
+        "official",
+        "post-2037183415905378488"
+      ],
+      "in": [
+        "1629610"
+      ],
+      "out": []
+    },
+    {
+      "id": "2026-04-04-jeffries-10day-expiry",
+      "officialDate": "2026-04-04",
+      "kind": "tenDayExpiry",
+      "description": "DaQuan Jeffries 10-Day Contract expired after calendar day 10 (2026-04-04).",
+      "availableAt": "2026-04-05T04:00:00Z",
+      "basis": "tenDayContracts",
+      "sources": [
+        "official"
+      ],
+      "in": [],
+      "out": [
+        "1629610"
+      ]
+    }
+  ],
+  "sources": {
+    "openingRoster": {
+      "bucket": "sports-nba-data",
+      "key": "nba/player-reference/2025-26-opening/releases/15fef7276244e616b0817be4/manifest.json",
+      "sha256": "7d9e7802344e90852d55eee4895b305a24a4f59e46fd18d87915b17ecfd8837f",
+      "bytes": 648147
+    },
+    "official": {
+      "path": "docs/evidence/five-team/moves-SAC.json",
+      "fullDownloadSha256": "fbc9956e9f91b50ae32ab865154378f4efe7e393599c835e12eafa569b6183b7",
+      "url": "https://stats.nba.com/js/data/playermovement/NBA_Player_Movement.json",
+      "retrievedAt": "2026-12-05T18:24:00Z"
+    },
+    "post-2017815738380390905": {
+      "postId": "3179931794:2017815738380390905:x:2017815738380390905",
+      "publishedAt": "2026-02-01T04:22:15Z",
+      "quote": "The Sacramento Kings have traded Keon Ellis & Dennis Schroder to the Cleveland Cavaliers in exchange for De'Andre Hunter."
+    },
+    "post-2026038916885938401": {
+      "postId": "489120861:2026038916885938401:x:2026038916885938401",
+      "publishedAt": "2026-02-23T20:58:14Z",
+      "quote": "Kings make the Killian Hayes signing official."
+    },
+    "post-2037183415905378488": {
+      "postId": "489120861:2037183415905378488:x:2037183415905378488",
+      "publishedAt": "2026-03-26T15:02:30Z",
+      "quote": "The Sacramento Kings have signed guard DaQuan Jeffries to a hardship 10 Day contract."
+    }
+  },
+  "rules": {
+    "membership": "A player is on the roster for a game when scheduled tip falls in [availableFrom, availableUntil) of one of his intervals. A null availableUntil is open-ended.",
+    "defaultAvailability": "The official feed carries a date and no time. A move is available at the end of its official date in America/New_York (05:00Z in standard time, 04:00Z in daylight time).",
+    "timestampedException": "Where a game tips on the official date, a pinned pre-tip beat-reporter post establishes the exact UTC announcement timestamp. Every use is listed under boundaryCases.",
+    "tenDayContracts": "A 10-day contract is treated as running through the tenth calendar day in America/New_York, counting the signing date as day one.",
+    "neverUsed": "The replayed game's own box score or events. Box-score membership from already released games is a cross-check only (scripts/roster-crosscheck.py)."
+  },
+  "boundaryCases": [
+    {
+      "gameId": "0022500707",
+      "scheduledTip": "2026-02-01T23:00:00.000Z",
+      "source": "post-2017815738380390905",
+      "eventIds": [
+        "2026-02-01-hunter-trade"
+      ]
+    },
+    {
+      "gameId": "0022500829",
+      "scheduledTip": "2026-02-24T01:00:00.000Z",
+      "source": "post-2026038916885938401",
+      "eventIds": [
+        "2026-02-23-killian-hayes-signing"
+      ]
+    },
+    {
+      "gameId": "0022501065",
+      "scheduledTip": "2026-03-26T23:00:00.000Z",
+      "source": "post-2037183415905378488",
+      "eventIds": [
+        "2026-03-26-jeffries-10day"
+      ]
+    }
+  ]
+}

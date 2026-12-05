@@ -1,0 +1,265 @@
+{
+  "source": {
+    "url": "https://stats.nba.com/js/data/playermovement/NBA_Player_Movement.json",
+    "retrieved_at": "2026-12-05T18:24:00Z",
+    "sha256": "fbc9956e9f91b50ae32ab865154378f4efe7e393599c835e12eafa569b6183b7",
+    "bytes": 4293268,
+    "total_rows": 10160
+  },
+  "filter": "TEAM_ID == 1610612753 or \"Magic\" in TRANSACTION_DESCRIPTION (case-insensitive); 2025-07-01 <= TRANSACTION_DATE <= 2026-04-20",
+  "rows": [
+    {
+      "Transaction_Type": "Signing",
+      "TRANSACTION_DATE": "2026-03-20T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Orlando Magic re-signed forward Jamal Cain to a Rest-of-Season Contract.",
+      "TEAM_ID": 1610612753.0,
+      "TEAM_SLUG": "magic",
+      "PLAYER_ID": 1631288.0,
+      "PLAYER_SLUG": "jamal-cain",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Signing 1147389"
+    },
+    {
+      "Transaction_Type": "Signing",
+      "TRANSACTION_DATE": "2026-02-17T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Orlando Magic signed guard Alex Morales to a Two-Way Contract.",
+      "TEAM_ID": 1610612753.0,
+      "TEAM_SLUG": "magic",
+      "PLAYER_ID": 1631457.0,
+      "PLAYER_SLUG": "alex-morales",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Signing 1145418"
+    },
+    {
+      "Transaction_Type": "Waive",
+      "TRANSACTION_DATE": "2026-02-17T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Orlando Magic waived center Orlando Robinson.",
+      "TEAM_ID": 1610612753.0,
+      "TEAM_SLUG": "magic",
+      "PLAYER_ID": 1631115.0,
+      "PLAYER_SLUG": "orlando-robinson",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Waive 1145417"
+    },
+    {
+      "Transaction_Type": "Signing",
+      "TRANSACTION_DATE": "2026-02-06T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Orlando Magic signed guard Jevon Carter to a Rest-of-Season Contract.",
+      "TEAM_ID": 1610612753.0,
+      "TEAM_SLUG": "magic",
+      "PLAYER_ID": 1628975.0,
+      "PLAYER_SLUG": "jevon-carter",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Signing 1144957"
+    },
+    {
+      "Transaction_Type": "Trade",
+      "TRANSACTION_DATE": "2026-02-04T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Charlotte Hornets received guard Tyus Jones from Orlando Magic.",
+      "TEAM_ID": 1610612766.0,
+      "TEAM_SLUG": "hornets",
+      "PLAYER_ID": 1626145.0,
+      "PLAYER_SLUG": "tyus-jones",
+      "Additional_Sort": 1610612753.0,
+      "GroupSort": "Trade 2025029"
+    },
+    {
+      "Transaction_Type": "Trade",
+      "TRANSACTION_DATE": "2026-02-04T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Charlotte Hornets received draft consideration from Orlando Magic.",
+      "TEAM_ID": 1610612766.0,
+      "TEAM_SLUG": "hornets",
+      "PLAYER_ID": 0.0,
+      "PLAYER_SLUG": "",
+      "Additional_Sort": 1610612753.0,
+      "GroupSort": "Trade 2025029"
+    },
+    {
+      "Transaction_Type": "ContractConverted",
+      "TRANSACTION_DATE": "2025-10-18T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Orlando Magic converted the contract of center Colin Castleton to a Two-Way Contract.",
+      "TEAM_ID": 1610612753.0,
+      "TEAM_SLUG": "magic",
+      "PLAYER_ID": 1630658.0,
+      "PLAYER_SLUG": "colin-castleton",
+      "Additional_Sort": 0.0,
+      "GroupSort": "ContractConverted 1138079"
+    },
+    {
+      "Transaction_Type": "Waive",
+      "TRANSACTION_DATE": "2025-10-18T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Orlando Magic waived guard Reece Beekman.",
+      "TEAM_ID": 1610612753.0,
+      "TEAM_SLUG": "magic",
+      "PLAYER_ID": 1641736.0,
+      "PLAYER_SLUG": "reece-beekman",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Waive 1138154"
+    },
+    {
+      "Transaction_Type": "Waive",
+      "TRANSACTION_DATE": "2025-10-18T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Orlando Magic waived guard Lester Quinones.",
+      "TEAM_ID": 1610612753.0,
+      "TEAM_SLUG": "magic",
+      "PLAYER_ID": 1631311.0,
+      "PLAYER_SLUG": "lester-quinones",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Waive 1138155"
+    },
+    {
+      "Transaction_Type": "Waive",
+      "TRANSACTION_DATE": "2025-10-18T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Orlando Magic waived guard Javonte Smart.",
+      "TEAM_ID": 1610612753.0,
+      "TEAM_SLUG": "magic",
+      "PLAYER_ID": 1630606.0,
+      "PLAYER_SLUG": "javonte-smart",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Waive 1138156"
+    },
+    {
+      "Transaction_Type": "Waive",
+      "TRANSACTION_DATE": "2025-10-18T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Orlando Magic waived forward Phillip Wheeler.",
+      "TEAM_ID": 1610612753.0,
+      "TEAM_SLUG": "magic",
+      "PLAYER_ID": 1630762.0,
+      "PLAYER_SLUG": "phillip-wheeler",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Waive 1138157"
+    },
+    {
+      "Transaction_Type": "Waive",
+      "TRANSACTION_DATE": "2025-10-13T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Orlando Magic waived guard Jalen Crutcher.",
+      "TEAM_ID": 1610612753.0,
+      "TEAM_SLUG": "magic",
+      "PLAYER_ID": 1630622.0,
+      "PLAYER_SLUG": "jalen-crutcher",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Waive 1137306"
+    },
+    {
+      "Transaction_Type": "Waive",
+      "TRANSACTION_DATE": "2025-10-13T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Orlando Magic waived guard Alex Morales.",
+      "TEAM_ID": 1610612753.0,
+      "TEAM_SLUG": "magic",
+      "PLAYER_ID": 1631457.0,
+      "PLAYER_SLUG": "alex-morales",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Waive 1137307"
+    },
+    {
+      "Transaction_Type": "Waive",
+      "TRANSACTION_DATE": "2025-10-06T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Orlando Magic waived guard Johnell Davis.",
+      "TEAM_ID": 1610612753.0,
+      "TEAM_SLUG": "magic",
+      "PLAYER_ID": 1641785.0,
+      "PLAYER_SLUG": "johnell-davis",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Waive 1137038"
+    },
+    {
+      "Transaction_Type": "Waive",
+      "TRANSACTION_DATE": "2025-10-05T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Orlando Magic waived forward Justin Minaya.",
+      "TEAM_ID": 1610612753.0,
+      "TEAM_SLUG": "magic",
+      "PLAYER_ID": 1631303.0,
+      "PLAYER_SLUG": "justin-minaya",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Waive 1137034"
+    },
+    {
+      "Transaction_Type": "Signing",
+      "TRANSACTION_DATE": "2025-07-25T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Orlando Magic signed forward Jamal Cain to a Two-Way Contract.",
+      "TEAM_ID": 1610612753.0,
+      "TEAM_SLUG": "magic",
+      "PLAYER_ID": 1631288.0,
+      "PLAYER_SLUG": "jamal-cain",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Signing 1135998"
+    },
+    {
+      "Transaction_Type": "Waive",
+      "TRANSACTION_DATE": "2025-07-22T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Orlando Magic waived guard Ethan Thompson.",
+      "TEAM_ID": 1610612753.0,
+      "TEAM_SLUG": "magic",
+      "PLAYER_ID": 1630679.0,
+      "PLAYER_SLUG": "ethan-thompson",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Waive 1135973"
+    },
+    {
+      "Transaction_Type": "Signing",
+      "TRANSACTION_DATE": "2025-07-21T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Orlando Magic signed center Orlando Robinson to a Two-Way Contract.",
+      "TEAM_ID": 1610612753.0,
+      "TEAM_SLUG": "magic",
+      "PLAYER_ID": 1631115.0,
+      "PLAYER_SLUG": "orlando-robinson",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Signing 1135933"
+    },
+    {
+      "Transaction_Type": "Signing",
+      "TRANSACTION_DATE": "2025-07-07T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Orlando Magic re-signed forward Moritz Wagner to a Contract.",
+      "TEAM_ID": 1610612753.0,
+      "TEAM_SLUG": "magic",
+      "PLAYER_ID": 1629021.0,
+      "PLAYER_SLUG": "moritz-wagner",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Signing 1135628"
+    },
+    {
+      "Transaction_Type": "Signing",
+      "TRANSACTION_DATE": "2025-07-07T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Orlando Magic re-signed forward Paolo Banchero to a Rookie Scale Extension.",
+      "TEAM_ID": 1610612753.0,
+      "TEAM_SLUG": "magic",
+      "PLAYER_ID": 1631094.0,
+      "PLAYER_SLUG": "paolo-banchero",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Signing 1135681"
+    },
+    {
+      "Transaction_Type": "Signing",
+      "TRANSACTION_DATE": "2025-07-06T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Orlando Magic signed guard Tyus Jones to a Contract.",
+      "TEAM_ID": 1610612753.0,
+      "TEAM_SLUG": "magic",
+      "PLAYER_ID": 1626145.0,
+      "PLAYER_SLUG": "tyus-jones",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Signing 1135524"
+    },
+    {
+      "Transaction_Type": "Signing",
+      "TRANSACTION_DATE": "2025-07-04T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Orlando Magic re-signed guard Noah Penda to a Contract.",
+      "TEAM_ID": 1610612753.0,
+      "TEAM_SLUG": "magic",
+      "PLAYER_ID": 1642869.0,
+      "PLAYER_SLUG": "noah-penda",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Signing 1135473"
+    },
+    {
+      "Transaction_Type": "Signing",
+      "TRANSACTION_DATE": "2025-07-03T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Orlando Magic re-signed guard Jase Richardson to a Rookie Scale Contract.",
+      "TEAM_ID": 1610612753.0,
+      "TEAM_SLUG": "magic",
+      "PLAYER_ID": 1642859.0,
+      "PLAYER_SLUG": "jase-richardson",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Signing 1135441"
+    }
+  ]
+}

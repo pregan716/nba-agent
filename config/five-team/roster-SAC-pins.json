@@ -1,0 +1,12 @@
+{
+  "official": {
+    "path": "docs/evidence/five-team/moves-SAC.json",
+    "bytes": 14148,
+    "sha256": "977139d6862a14925b975ee4c688e75db1631e3a3c9fccc88df2f784d585d3dc"
+  },
+  "curated": {
+    "path": "config/five-team/roster-SAC.json",
+    "bytes": 7866,
+    "sha256": "dc937df8d6cd4e59cba1f95148b5769ceedbc102a29493b86bdb899709b252bb"
+  }
+}

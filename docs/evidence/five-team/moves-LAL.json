@@ -1,0 +1,342 @@
+{
+  "source": {
+    "url": "https://stats.nba.com/js/data/playermovement/NBA_Player_Movement.json",
+    "retrieved_at": "2026-12-05T18:24:00Z",
+    "sha256": "fbc9956e9f91b50ae32ab865154378f4efe7e393599c835e12eafa569b6183b7",
+    "bytes": 4293268,
+    "total_rows": 10160
+  },
+  "filter": "TEAM_ID == 1610612747 or \"Lakers\" in TRANSACTION_DESCRIPTION (case-insensitive); 2025-07-01 <= TRANSACTION_DATE <= 2026-04-20",
+  "rows": [
+    {
+      "Transaction_Type": "Signing",
+      "TRANSACTION_DATE": "2026-04-12T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Los Angeles Lakers re-signed guard Nick Smith Jr. to a Rest-of-Season Contract.",
+      "TEAM_ID": 1610612747.0,
+      "TEAM_SLUG": "lakers",
+      "PLAYER_ID": 1641733.0,
+      "PLAYER_SLUG": "nick-smith-jr",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Signing 1148584"
+    },
+    {
+      "Transaction_Type": "Waive",
+      "TRANSACTION_DATE": "2026-04-10T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Los Angeles Lakers waived guard Kobe Bufkin.",
+      "TEAM_ID": 1610612747.0,
+      "TEAM_SLUG": "lakers",
+      "PLAYER_ID": 1641723.0,
+      "PLAYER_SLUG": "kobe-bufkin",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Waive 1148503"
+    },
+    {
+      "Transaction_Type": "Signing",
+      "TRANSACTION_DATE": "2026-02-08T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Los Angeles Lakers signed guard Kobe Bufkin to a Rest-of-Season Contract.",
+      "TEAM_ID": 1610612747.0,
+      "TEAM_SLUG": "lakers",
+      "PLAYER_ID": 1641723.0,
+      "PLAYER_SLUG": "kobe-bufkin",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Signing 1145021"
+    },
+    {
+      "Transaction_Type": "Trade",
+      "TRANSACTION_DATE": "2026-02-05T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Atlanta Hawks received guard Gabe Vincent from Los Angeles Lakers.",
+      "TEAM_ID": 1610612737.0,
+      "TEAM_SLUG": "hawks",
+      "PLAYER_ID": 1629216.0,
+      "PLAYER_SLUG": "gabe-vincent",
+      "Additional_Sort": 1610612747.0,
+      "GroupSort": "Trade 2025041"
+    },
+    {
+      "Transaction_Type": "Trade",
+      "TRANSACTION_DATE": "2026-02-05T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Atlanta Hawks received draft consideration from Los Angeles Lakers.",
+      "TEAM_ID": 1610612737.0,
+      "TEAM_SLUG": "hawks",
+      "PLAYER_ID": 0.0,
+      "PLAYER_SLUG": "",
+      "Additional_Sort": 1610612747.0,
+      "GroupSort": "Trade 2025041"
+    },
+    {
+      "Transaction_Type": "Trade",
+      "TRANSACTION_DATE": "2026-02-05T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Los Angeles Lakers received guard Luke Kennard from Atlanta Hawks.",
+      "TEAM_ID": 1610612747.0,
+      "TEAM_SLUG": "lakers",
+      "PLAYER_ID": 1628379.0,
+      "PLAYER_SLUG": "luke-kennard",
+      "Additional_Sort": 1610612737.0,
+      "GroupSort": "Trade 2025041"
+    },
+    {
+      "Transaction_Type": "Signing",
+      "TRANSACTION_DATE": "2026-01-13T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Los Angeles Lakers signed guard Kobe Bufkin to a 10-Day Contract.",
+      "TEAM_ID": 1610612747.0,
+      "TEAM_SLUG": "lakers",
+      "PLAYER_ID": 1641723.0,
+      "PLAYER_SLUG": "kobe-bufkin",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Signing 1143617"
+    },
+    {
+      "Transaction_Type": "Signing",
+      "TRANSACTION_DATE": "2025-11-25T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Los Angeles Lakers signed forward Drew Timme to a Two-Way Contract.",
+      "TEAM_ID": 1610612747.0,
+      "TEAM_SLUG": "lakers",
+      "PLAYER_ID": 1631166.0,
+      "PLAYER_SLUG": "drew-timme",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Signing 1141402"
+    },
+    {
+      "Transaction_Type": "Waive",
+      "TRANSACTION_DATE": "2025-11-25T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Los Angeles Lakers waived center Christian Koloko.",
+      "TEAM_ID": 1610612747.0,
+      "TEAM_SLUG": "lakers",
+      "PLAYER_ID": 1631132.0,
+      "PLAYER_SLUG": "christian-koloko",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Waive 1141410"
+    },
+    {
+      "Transaction_Type": "Waive",
+      "TRANSACTION_DATE": "2025-10-18T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Los Angeles Lakers waived guard R.J. Davis.",
+      "TEAM_ID": 1610612747.0,
+      "TEAM_SLUG": "lakers",
+      "PLAYER_ID": 1642930.0,
+      "PLAYER_SLUG": "rj-davis",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Waive 1138131"
+    },
+    {
+      "Transaction_Type": "Waive",
+      "TRANSACTION_DATE": "2025-10-18T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Los Angeles Lakers waived guard Augustas Marciulionis.",
+      "TEAM_ID": 1610612747.0,
+      "TEAM_SLUG": "lakers",
+      "PLAYER_ID": 1643051.0,
+      "PLAYER_SLUG": "augustas-marciulionis",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Waive 1138132"
+    },
+    {
+      "Transaction_Type": "Waive",
+      "TRANSACTION_DATE": "2025-10-18T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Los Angeles Lakers waived forward Anton Watson.",
+      "TEAM_ID": 1610612747.0,
+      "TEAM_SLUG": "lakers",
+      "PLAYER_ID": 1641817.0,
+      "PLAYER_SLUG": "anton-watson",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Waive 1138133"
+    },
+    {
+      "Transaction_Type": "Waive",
+      "TRANSACTION_DATE": "2025-10-18T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Los Angeles Lakers waived guard Nate Williams.",
+      "TEAM_ID": 1610612747.0,
+      "TEAM_SLUG": "lakers",
+      "PLAYER_ID": 1631466.0,
+      "PLAYER_SLUG": "nate-williams",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Waive 1138134"
+    },
+    {
+      "Transaction_Type": "Signing",
+      "TRANSACTION_DATE": "2025-09-29T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Los Angeles Lakers signed guard Nick Smith Jr. to a Two-Way Contract.",
+      "TEAM_ID": 1610612747.0,
+      "TEAM_SLUG": "lakers",
+      "PLAYER_ID": 1641733.0,
+      "PLAYER_SLUG": "nick-smith-jr",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Signing 1136916"
+    },
+    {
+      "Transaction_Type": "Waive",
+      "TRANSACTION_DATE": "2025-09-28T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Los Angeles Lakers waived center Kylor Kelley.",
+      "TEAM_ID": 1610612747.0,
+      "TEAM_SLUG": "lakers",
+      "PLAYER_ID": 1630283.0,
+      "PLAYER_SLUG": "kylor-kelley",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Waive 1136901"
+    },
+    {
+      "Transaction_Type": "Waive",
+      "TRANSACTION_DATE": "2025-09-27T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Los Angeles Lakers waived forward Eric Dixon.",
+      "TEAM_ID": 1610612747.0,
+      "TEAM_SLUG": "lakers",
+      "PLAYER_ID": 1642915.0,
+      "PLAYER_SLUG": "eric-dixon",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Waive 1136899"
+    },
+    {
+      "Transaction_Type": "Waive",
+      "TRANSACTION_DATE": "2025-09-27T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Los Angeles Lakers waived guard Tevian Jones.",
+      "TEAM_ID": 1610612747.0,
+      "TEAM_SLUG": "lakers",
+      "PLAYER_ID": 1641856.0,
+      "PLAYER_SLUG": "tevian-jones",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Waive 1136900"
+    },
+    {
+      "Transaction_Type": "Waive",
+      "TRANSACTION_DATE": "2025-09-26T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Los Angeles Lakers waived guard Jarron Cumberland.",
+      "TEAM_ID": 1610612747.0,
+      "TEAM_SLUG": "lakers",
+      "PLAYER_ID": 1629600.0,
+      "PLAYER_SLUG": "jarron-cumberland",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Waive 1136884"
+    },
+    {
+      "Transaction_Type": "Waive",
+      "TRANSACTION_DATE": "2025-09-25T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Los Angeles Lakers waived forward Arthur Kaluma.",
+      "TEAM_ID": 1610612747.0,
+      "TEAM_SLUG": "lakers",
+      "PLAYER_ID": 1641751.0,
+      "PLAYER_SLUG": "arthur-kaluma",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Waive 1136851"
+    },
+    {
+      "Transaction_Type": "Signing",
+      "TRANSACTION_DATE": "2025-08-02T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Los Angeles Lakers re-signed forward Luka Doncic to a Veteran Extension.",
+      "TEAM_ID": 1610612747.0,
+      "TEAM_SLUG": "lakers",
+      "PLAYER_ID": 1629029.0,
+      "PLAYER_SLUG": "luka-doncic",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Signing 1136171"
+    },
+    {
+      "Transaction_Type": "Signing",
+      "TRANSACTION_DATE": "2025-07-24T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Los Angeles Lakers signed guard Chris Manon to a Two-Way Contract.",
+      "TEAM_ID": 1610612747.0,
+      "TEAM_SLUG": "lakers",
+      "PLAYER_ID": 1643024.0,
+      "PLAYER_SLUG": "chris-manon",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Signing 1135983"
+    },
+    {
+      "Transaction_Type": "Signing",
+      "TRANSACTION_DATE": "2025-07-22T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Los Angeles Lakers signed guard Marcus Smart to a Contract.",
+      "TEAM_ID": 1610612747.0,
+      "TEAM_SLUG": "lakers",
+      "PLAYER_ID": 203935.0,
+      "PLAYER_SLUG": "marcus-smart",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Signing 1135961"
+    },
+    {
+      "Transaction_Type": "Signing",
+      "TRANSACTION_DATE": "2025-07-22T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Los Angeles Lakers re-signed center Christian Koloko to a Two-Way Contract.",
+      "TEAM_ID": 1610612747.0,
+      "TEAM_SLUG": "lakers",
+      "PLAYER_ID": 1631132.0,
+      "PLAYER_SLUG": "christian-koloko",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Signing 1135963"
+    },
+    {
+      "Transaction_Type": "Waive",
+      "TRANSACTION_DATE": "2025-07-21T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Los Angeles Lakers waived center Trey Jemison III.",
+      "TEAM_ID": 1610612747.0,
+      "TEAM_SLUG": "lakers",
+      "PLAYER_ID": 1641998.0,
+      "PLAYER_SLUG": "trey-jemison-iii",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Waive 1135938"
+    },
+    {
+      "Transaction_Type": "Waive",
+      "TRANSACTION_DATE": "2025-07-20T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Los Angeles Lakers waived guard Shake Milton.",
+      "TEAM_ID": 1610612747.0,
+      "TEAM_SLUG": "lakers",
+      "PLAYER_ID": 1629003.0,
+      "PLAYER_SLUG": "shake-milton",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Waive 1135915"
+    },
+    {
+      "Transaction_Type": "Waive",
+      "TRANSACTION_DATE": "2025-07-20T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Los Angeles Lakers waived guard Jordan Goodwin.",
+      "TEAM_ID": 1610612747.0,
+      "TEAM_SLUG": "lakers",
+      "PLAYER_ID": 1630692.0,
+      "PLAYER_SLUG": "jordan-goodwin",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Waive 1135937"
+    },
+    {
+      "Transaction_Type": "Signing",
+      "TRANSACTION_DATE": "2025-07-06T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Los Angeles Lakers re-signed center Jaxson Hayes to a Contract.",
+      "TEAM_ID": 1610612747.0,
+      "TEAM_SLUG": "lakers",
+      "PLAYER_ID": 1629637.0,
+      "PLAYER_SLUG": "jaxson-hayes",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Signing 1135579"
+    },
+    {
+      "Transaction_Type": "Signing",
+      "TRANSACTION_DATE": "2025-07-06T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Los Angeles Lakers signed forward Jake LaRavia to a Contract.",
+      "TEAM_ID": 1610612747.0,
+      "TEAM_SLUG": "lakers",
+      "PLAYER_ID": 1631222.0,
+      "PLAYER_SLUG": "jake-laravia",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Signing 1135580"
+    },
+    {
+      "Transaction_Type": "Signing",
+      "TRANSACTION_DATE": "2025-07-06T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Los Angeles Lakers signed center Deandre Ayton to a Contract.",
+      "TEAM_ID": 1610612747.0,
+      "TEAM_SLUG": "lakers",
+      "PLAYER_ID": 1629028.0,
+      "PLAYER_SLUG": "deandre-ayton",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Signing 1135581"
+    },
+    {
+      "Transaction_Type": "Signing",
+      "TRANSACTION_DATE": "2025-07-06T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Los Angeles Lakers re-signed guard Adou Thiero to a Contract.",
+      "TEAM_ID": 1610612747.0,
+      "TEAM_SLUG": "lakers",
+      "PLAYER_ID": 1642876.0,
+      "PLAYER_SLUG": "adou-thiero",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Signing 1135582"
+    }
+  ]
+}

@@ -29,12 +29,16 @@ EXPLANATIONS = {
         "The box omits Julian Reese. Washington announced his two-way signing before tip.",
         "https://www.hoopsrumors.com/2026/02/wizards-sign-julian-reese-to-two-way-contract.html",
     ),
+    ("0022500622", ("196295686",), ("1641794",)): (
+        "The box lists G-League ID 196295686 (0 seconds played) instead of NBA ID 1641794 for Dillon Jones, whom New York signed to a two-way deal on 2026-01-20.",
+        "config/five-team/roster-NYK.json",
+    ),
 }
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("team", choices=["BOS", "DEN", "MEM", "OKC", "WAS"],
+    parser.add_argument("team", choices=["BOS", "DEN", "LAL", "MEM", "NYK", "OKC", "ORL", "SAC", "WAS"],
                         default="BOS", nargs="?")
     parser.add_argument("--allow-disagreements", action="store_true")
     args = parser.parse_args()

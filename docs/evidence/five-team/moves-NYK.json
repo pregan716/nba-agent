@@ -1,0 +1,287 @@
+{
+  "source": {
+    "url": "https://stats.nba.com/js/data/playermovement/NBA_Player_Movement.json",
+    "retrieved_at": "2026-12-05T18:24:00Z",
+    "sha256": "fbc9956e9f91b50ae32ab865154378f4efe7e393599c835e12eafa569b6183b7",
+    "bytes": 4293268,
+    "total_rows": 10160
+  },
+  "filter": "TEAM_ID == 1610612752 or \"Knicks\" in TRANSACTION_DESCRIPTION (case-insensitive); 2025-07-01 <= TRANSACTION_DATE <= 2026-04-20",
+  "rows": [
+    {
+      "Transaction_Type": "Signing",
+      "TRANSACTION_DATE": "2026-02-13T00:00:00",
+      "TRANSACTION_DESCRIPTION": "New York Knicks signed forward Jeremy Sochan to a Rest-of-Season Contract.",
+      "TEAM_ID": 1610612752.0,
+      "TEAM_SLUG": "knicks",
+      "PLAYER_ID": 1631110.0,
+      "PLAYER_SLUG": "jeremy-sochan",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Signing 1145151"
+    },
+    {
+      "Transaction_Type": "Trade",
+      "TRANSACTION_DATE": "2026-02-05T00:00:00",
+      "TRANSACTION_DESCRIPTION": "Chicago Bulls received forward Guerschon Yabusele from New York Knicks.",
+      "TEAM_ID": 1610612741.0,
+      "TEAM_SLUG": "bulls",
+      "PLAYER_ID": 1627824.0,
+      "PLAYER_SLUG": "guerschon-yabusele",
+      "Additional_Sort": 1610612752.0,
+      "GroupSort": "Trade 2025036"
+    },
+    {
+      "Transaction_Type": "Trade",
+      "TRANSACTION_DATE": "2026-02-05T00:00:00",
+      "TRANSACTION_DESCRIPTION": "New York Knicks received forward Dalen Terry from Chicago Bulls.",
+      "TEAM_ID": 1610612752.0,
+      "TEAM_SLUG": "knicks",
+      "PLAYER_ID": 1631207.0,
+      "PLAYER_SLUG": "dalen-terry",
+      "Additional_Sort": 1610612741.0,
+      "GroupSort": "Trade 2025036"
+    },
+    {
+      "Transaction_Type": "Trade",
+      "TRANSACTION_DATE": "2026-02-05T00:00:00",
+      "TRANSACTION_DESCRIPTION": "New Orleans Pelicans received forward Dalen Terry from New York Knicks.",
+      "TEAM_ID": 1610612740.0,
+      "TEAM_SLUG": "pelicans",
+      "PLAYER_ID": 1631207.0,
+      "PLAYER_SLUG": "dalen-terry",
+      "Additional_Sort": 1610612752.0,
+      "GroupSort": "Trade 2025044"
+    },
+    {
+      "Transaction_Type": "Trade",
+      "TRANSACTION_DATE": "2026-02-05T00:00:00",
+      "TRANSACTION_DESCRIPTION": "New Orleans Pelicans received draft consideration from New York Knicks.",
+      "TEAM_ID": 1610612740.0,
+      "TEAM_SLUG": "pelicans",
+      "PLAYER_ID": 0.0,
+      "PLAYER_SLUG": "",
+      "Additional_Sort": 1610612752.0,
+      "GroupSort": "Trade 2025044"
+    },
+    {
+      "Transaction_Type": "Trade",
+      "TRANSACTION_DATE": "2026-02-05T00:00:00",
+      "TRANSACTION_DESCRIPTION": "New York Knicks received guard Jose Alvarado from New Orleans Pelicans.",
+      "TEAM_ID": 1610612752.0,
+      "TEAM_SLUG": "knicks",
+      "PLAYER_ID": 1630631.0,
+      "PLAYER_SLUG": "jose-alvarado",
+      "Additional_Sort": 1610612740.0,
+      "GroupSort": "Trade 2025044"
+    },
+    {
+      "Transaction_Type": "Signing",
+      "TRANSACTION_DATE": "2026-01-20T00:00:00",
+      "TRANSACTION_DESCRIPTION": "New York Knicks signed forward Dillon Jones to a Two-Way Contract.",
+      "TEAM_ID": 1610612752.0,
+      "TEAM_SLUG": "knicks",
+      "PLAYER_ID": 1641794.0,
+      "PLAYER_SLUG": "dillon-jones",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Signing 1143996"
+    },
+    {
+      "Transaction_Type": "Waive",
+      "TRANSACTION_DATE": "2026-01-07T00:00:00",
+      "TRANSACTION_DESCRIPTION": "New York Knicks waived forward Tosan Evbuomwan.",
+      "TEAM_ID": 1610612752.0,
+      "TEAM_SLUG": "knicks",
+      "PLAYER_ID": 1641787.0,
+      "PLAYER_SLUG": "tosan-evbuomwan",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Waive 1143327"
+    },
+    {
+      "Transaction_Type": "Waive",
+      "TRANSACTION_DATE": "2025-10-18T00:00:00",
+      "TRANSACTION_DESCRIPTION": "New York Knicks waived guard Garrison Mathews.",
+      "TEAM_ID": 1610612752.0,
+      "TEAM_SLUG": "knicks",
+      "PLAYER_ID": 1629726.0,
+      "PLAYER_SLUG": "garrison-mathews",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Waive 1138148"
+    },
+    {
+      "Transaction_Type": "Waive",
+      "TRANSACTION_DATE": "2025-10-18T00:00:00",
+      "TRANSACTION_DESCRIPTION": "New York Knicks waived center Alex Len.",
+      "TEAM_ID": 1610612752.0,
+      "TEAM_SLUG": "knicks",
+      "PLAYER_ID": 203458.0,
+      "PLAYER_SLUG": "alex-len",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Waive 1138149"
+    },
+    {
+      "Transaction_Type": "Waive",
+      "TRANSACTION_DATE": "2025-10-18T00:00:00",
+      "TRANSACTION_DESCRIPTION": "New York Knicks waived forward Matt Ryan.",
+      "TEAM_ID": 1610612752.0,
+      "TEAM_SLUG": "knicks",
+      "PLAYER_ID": 1630346.0,
+      "PLAYER_SLUG": "matt-ryan",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Waive 1138150"
+    },
+    {
+      "Transaction_Type": "Waive",
+      "TRANSACTION_DATE": "2025-10-16T00:00:00",
+      "TRANSACTION_DESCRIPTION": "New York Knicks waived guard Malcolm Brogdon.",
+      "TEAM_ID": 1610612752.0,
+      "TEAM_SLUG": "knicks",
+      "PLAYER_ID": 1627763.0,
+      "PLAYER_SLUG": "malcolm-brogdon",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Waive 1137998"
+    },
+    {
+      "Transaction_Type": "Waive",
+      "TRANSACTION_DATE": "2025-10-16T00:00:00",
+      "TRANSACTION_DESCRIPTION": "New York Knicks waived center Ibrahima Diallo.",
+      "TEAM_ID": 1610612752.0,
+      "TEAM_SLUG": "knicks",
+      "PLAYER_ID": 1642496.0,
+      "PLAYER_SLUG": "ibrahima-diallo",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Waive 1137999"
+    },
+    {
+      "Transaction_Type": "Waive",
+      "TRANSACTION_DATE": "2025-10-16T00:00:00",
+      "TRANSACTION_DESCRIPTION": "New York Knicks waived guard Adama Bal.",
+      "TEAM_ID": 1610612752.0,
+      "TEAM_SLUG": "knicks",
+      "PLAYER_ID": 1642380.0,
+      "PLAYER_SLUG": "adama-bal",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Waive 1138000"
+    },
+    {
+      "Transaction_Type": "Waive",
+      "TRANSACTION_DATE": "2025-10-16T00:00:00",
+      "TRANSACTION_DESCRIPTION": "New York Knicks waived guard Romeo Langford.",
+      "TEAM_ID": 1610612752.0,
+      "TEAM_SLUG": "knicks",
+      "PLAYER_ID": 1629641.0,
+      "PLAYER_SLUG": "romeo-langford",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Waive 1138001"
+    },
+    {
+      "Transaction_Type": "Waive",
+      "TRANSACTION_DATE": "2025-10-16T00:00:00",
+      "TRANSACTION_DESCRIPTION": "New York Knicks waived forward Isaiah Roby.",
+      "TEAM_ID": 1610612752.0,
+      "TEAM_SLUG": "knicks",
+      "PLAYER_ID": 1629676.0,
+      "PLAYER_SLUG": "isaiah-roby",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Waive 1138002"
+    },
+    {
+      "Transaction_Type": "Waive",
+      "TRANSACTION_DATE": "2025-10-16T00:00:00",
+      "TRANSACTION_DESCRIPTION": "New York Knicks waived guard Donovan Williams.",
+      "TEAM_ID": 1610612752.0,
+      "TEAM_SLUG": "knicks",
+      "PLAYER_ID": 1631495.0,
+      "PLAYER_SLUG": "donovan-williams",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Waive 1138003"
+    },
+    {
+      "Transaction_Type": "Signing",
+      "TRANSACTION_DATE": "2025-09-16T00:00:00",
+      "TRANSACTION_DESCRIPTION": "New York Knicks signed forward Tosan Evbuomwan to a Two-Way Contract.",
+      "TEAM_ID": 1610612752.0,
+      "TEAM_SLUG": "knicks",
+      "PLAYER_ID": 1641787.0,
+      "PLAYER_SLUG": "tosan-evbuomwan",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Signing 1136589"
+    },
+    {
+      "Transaction_Type": "Signing",
+      "TRANSACTION_DATE": "2025-09-16T00:00:00",
+      "TRANSACTION_DESCRIPTION": "New York Knicks signed center Trey Jemison III to a Two-Way Contract.",
+      "TEAM_ID": 1610612752.0,
+      "TEAM_SLUG": "knicks",
+      "PLAYER_ID": 1641998.0,
+      "PLAYER_SLUG": "trey-jemison-iii",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Signing 1136590"
+    },
+    {
+      "Transaction_Type": "Signing",
+      "TRANSACTION_DATE": "2025-09-16T00:00:00",
+      "TRANSACTION_DESCRIPTION": "New York Knicks re-signed guard Kevin McCullar Jr. to a Two-Way Contract.",
+      "TEAM_ID": 1610612752.0,
+      "TEAM_SLUG": "knicks",
+      "PLAYER_ID": 1641755.0,
+      "PLAYER_SLUG": "kevin-mccullar-jr",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Signing 1136591"
+    },
+    {
+      "Transaction_Type": "Waive",
+      "TRANSACTION_DATE": "2025-09-15T00:00:00",
+      "TRANSACTION_DESCRIPTION": "New York Knicks waived guard Dink Pate.",
+      "TEAM_ID": 1610612752.0,
+      "TEAM_SLUG": "knicks",
+      "PLAYER_ID": 1641825.0,
+      "PLAYER_SLUG": "dink-pate",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Waive 1136587"
+    },
+    {
+      "Transaction_Type": "Waive",
+      "TRANSACTION_DATE": "2025-09-15T00:00:00",
+      "TRANSACTION_DESCRIPTION": "New York Knicks waived guard Bryson Warren.",
+      "TEAM_ID": 1610612752.0,
+      "TEAM_SLUG": "knicks",
+      "PLAYER_ID": 1641985.0,
+      "PLAYER_SLUG": "bryson-warren",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Waive 1136588"
+    },
+    {
+      "Transaction_Type": "Signing",
+      "TRANSACTION_DATE": "2025-08-01T00:00:00",
+      "TRANSACTION_DESCRIPTION": "New York Knicks re-signed guard Mikal Bridges to a Veteran Extension.",
+      "TEAM_ID": 1610612752.0,
+      "TEAM_SLUG": "knicks",
+      "PLAYER_ID": 1628969.0,
+      "PLAYER_SLUG": "mikal-bridges",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Signing 1136166"
+    },
+    {
+      "Transaction_Type": "Signing",
+      "TRANSACTION_DATE": "2025-07-07T00:00:00",
+      "TRANSACTION_DESCRIPTION": "New York Knicks signed guard Jordan Clarkson to a Contract.",
+      "TEAM_ID": 1610612752.0,
+      "TEAM_SLUG": "knicks",
+      "PLAYER_ID": 203903.0,
+      "PLAYER_SLUG": "jordan-clarkson",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Signing 1135648"
+    },
+    {
+      "Transaction_Type": "Signing",
+      "TRANSACTION_DATE": "2025-07-06T00:00:00",
+      "TRANSACTION_DESCRIPTION": "New York Knicks signed forward Guerschon Yabusele to a Contract.",
+      "TEAM_ID": 1610612752.0,
+      "TEAM_SLUG": "knicks",
+      "PLAYER_ID": 1627824.0,
+      "PLAYER_SLUG": "guerschon-yabusele",
+      "Additional_Sort": 0.0,
+      "GroupSort": "Signing 1135598"
+    }
+  ]
+}

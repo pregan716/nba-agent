@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "team": {
+    "teamId": "1610612747",
+    "name": "Los Angeles Lakers"
+  },
+  "season": "2025-26",
+  "openingAvailableFrom": "2025-10-21T23:29:59Z",
+  "openingRoster": [
+    {
+      "playerId": "1628467",
+      "name": "Maxi Kleber"
+    },
+    {
+      "playerId": "1629020",
+      "name": "Jarred Vanderbilt"
+    },
+    {
+      "playerId": "1629028",
+      "name": "Deandre Ayton"
+    },
+    {
+      "playerId": "1629029",
+      "name": "Luka Don\u010di\u0107"
+    },
+    {
+      "playerId": "1629060",
+      "name": "Rui Hachimura"
+    },
+    {
+      "playerId": "1629216",
+      "name": "Gabe Vincent"
+    },
+    {
+      "playerId": "1629637",
+      "name": "Jaxson Hayes"
+    },
+    {
+      "playerId": "1630559",
+      "name": "Austin Reaves"
+    },
+    {
+      "playerId": "1631132",
+      "name": "Christian Koloko"
+    },
+    {
+      "playerId": "1631222",
+      "name": "Jake LaRavia"
+    },
+    {
+      "playerId": "1641733",
+      "name": "Nick Smith Jr."
+    },
+    {
+      "playerId": "1642261",
+      "name": "Dalton Knecht"
+    },
+    {
+      "playerId": "1642355",
+      "name": "Bronny James"
+    },
+    {
+      "playerId": "1642876",
+      "name": "Adou Thiero"
+    },
+    {
+      "playerId": "1643024",
+      "name": "Chris Ma\u00f1on"
+    },
+    {
+      "playerId": "203935",
+      "name": "Marcus Smart"
+    },
+    {
+      "playerId": "2544",
+      "name": "LeBron James"
+    }
+  ],
+  "players": [
+    {
+      "playerId": "1628379",
+      "name": "Luke Kennard"
+    },
+    {
+      "playerId": "1629216",
+      "name": "Gabe Vincent"
+    },
+    {
+      "playerId": "1631132",
+      "name": "Christian Koloko"
+    },
+    {
+      "playerId": "1631166",
+      "name": "Drew Timme"
+    },
+    {
+      "playerId": "1641723",
+      "name": "Kobe Bufkin"
+    }
+  ],
+  "events": [
+    {
+      "id": "2025-11-25-timme-koloko",
+      "officialDate": "2025-11-25",
+      "kind": "signing_and_waive",
+      "description": "Los Angeles Lakers signed forward Drew Timme to a Two-Way Contract and waived center Christian Koloko.",
+      "availableAt": "2025-11-25T00:43:04Z",
+      "basis": "timestampedException",
+      "sources": [
+        "official",
+        "post-1993118204491898947"
+      ],
+      "in": [
+        "1631166"
+      ],
+      "out": [
+        "1631132"
+      ]
+    },
+    {
+      "id": "2026-01-13-bufkin-10day",
+      "officialDate": "2026-01-13",
+      "kind": "signing",
+      "description": "Los Angeles Lakers signed guard Kobe Bufkin to a 10-Day Contract.",
+      "availableAt": "2026-01-13T23:52:06Z",
+      "basis": "timestampedException",
+      "sources": [
+        "official",
+        "post-2011224768239038766"
+      ],
+      "in": [
+        "1641723"
+      ],
+      "out": []
+    },
+    {
+      "id": "2026-01-22-bufkin-10day-expiry",
+      "officialDate": "2026-01-22",
+      "kind": "tenDayExpiry",
+      "description": "Kobe Bufkin 10-Day Contract expired after calendar day 10 (2026-01-22).",
+      "availableAt": "2026-01-23T05:00:00Z",
+      "basis": "tenDayContracts",
+      "sources": [
+        "official"
+      ],
+      "in": [],
+      "out": [
+        "1641723"
+      ]
+    },
+    {
+      "id": "2026-02-05-kennard-vincent-trade",
+      "officialDate": "2026-02-05",
+      "kind": "trade",
+      "description": "Los Angeles Lakers acquired guard Luke Kennard from Atlanta Hawks for guard Gabe Vincent.",
+      "availableAt": "2026-02-06T05:00:00Z",
+      "basis": "defaultAvailability",
+      "sources": [
+        "official"
+      ],
+      "in": [
+        "1628379"
+      ],
+      "out": [
+        "1629216"
+      ]
+    },
+    {
+      "id": "2026-02-08-bufkin-ros",
+      "officialDate": "2026-02-08",
+      "kind": "signing",
+      "description": "Los Angeles Lakers signed guard Kobe Bufkin to a Rest-of-Season Contract.",
+      "availableAt": "2026-02-09T05:00:00Z",
+      "basis": "defaultAvailability",
+      "sources": [
+        "official"
+      ],
+      "in": [
+        "1641723"
+      ],
+      "out": []
+    },
+    {
+      "id": "2026-04-10-bufkin-waive",
+      "officialDate": "2026-04-10",
+      "kind": "waive",
+      "description": "Los Angeles Lakers waived guard Kobe Bufkin.",
+      "availableAt": "2026-04-10T17:24:56Z",
+      "basis": "timestampedException",
+      "sources": [
+        "official",
+        "post-2042655080223248866"
+      ],
+      "in": [],
+      "out": [
+        "1641723"
+      ]
+    }
+  ],
+  "sources": {
+    "openingRoster": {
+      "bucket": "sports-nba-data",
+      "key": "nba/player-reference/2025-26-opening/releases/15fef7276244e616b0817be4/manifest.json",
+      "sha256": "7d9e7802344e90852d55eee4895b305a24a4f59e46fd18d87915b17ecfd8837f",
+      "bytes": 648147
+    },
+    "official": {
+      "path": "docs/evidence/five-team/moves-LAL.json",
+      "fullDownloadSha256": "fbc9956e9f91b50ae32ab865154378f4efe7e393599c835e12eafa569b6183b7",
+      "url": "https://stats.nba.com/js/data/playermovement/NBA_Player_Movement.json",
+      "retrievedAt": "2026-12-05T18:24:00Z"
+    },
+    "post-1993118204491898947": {
+      "postId": "42820745:1993118204491898947:x:1993118204491898947",
+      "publishedAt": "2025-11-25T00:43:04Z",
+      "quote": "The Los Angeles Lakers are signing center Drew Timme to a two-way NBA deal and waiving Christian Koloko."
+    },
+    "post-2011224768239038766": {
+      "postId": "42820745:2011224768239038766:x:2011224768239038766",
+      "publishedAt": "2026-01-13T23:52:06Z",
+      "quote": "The Lakers officially announced they have signed Kobe Bufkin to a 10-day contract today."
+    },
+    "post-2042655080223248866": {
+      "postId": "42820745:2042655080223248866:x:2042655080223248866",
+      "publishedAt": "2026-04-10T17:24:56Z",
+      "quote": "The Los Angeles Lakers are waiving guard Kobe Bufkin, sources tell ESPN."
+    }
+  },
+  "rules": {
+    "membership": "A player is on the roster for a game when scheduled tip falls in [availableFrom, availableUntil) of one of his intervals. A null availableUntil is open-ended.",
+    "defaultAvailability": "The official feed carries a date and no time. A move is available at the end of its official date in America/New_York (05:00Z in standard time, 04:00Z in daylight time).",
+    "timestampedException": "Where a game tips on the official date, a pinned pre-tip beat-reporter post establishes the exact UTC announcement timestamp. Every use is listed under boundaryCases.",
+    "tenDayContracts": "A 10-day contract is treated as running through the tenth calendar day in America/New_York, counting the signing date as day one.",
+    "neverUsed": "The replayed game's own box score or events. Box-score membership from already released games is a cross-check only (scripts/roster-crosscheck.py)."
+  },
+  "boundaryCases": [
+    {
+      "gameId": "0022500059",
+      "scheduledTip": "2025-11-26T04:00:00.000Z",
+      "source": "post-1993118204491898947",
+      "eventIds": [
+        "2025-11-25-timme-koloko"
+      ]
+    },
+    {
+      "gameId": "0022500569",
+      "scheduledTip": "2026-01-14T03:30:00.000Z",
+      "source": "post-2011224768239038766",
+      "eventIds": [
+        "2026-01-13-bufkin-10day"
+      ]
+    },
+    {
+      "gameId": "0022501185",
+      "scheduledTip": "2026-04-11T02:30:00.000Z",
+      "source": "post-2042655080223248866",
+      "eventIds": [
+        "2026-04-10-bufkin-waive"
+      ]
+    }
+  ]
+}
