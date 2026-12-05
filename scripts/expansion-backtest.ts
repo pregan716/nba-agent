@@ -4,7 +4,13 @@
 //   npx tsx scripts/expansion-backtest.ts MODE SYSTEM_DIR OUT_DIR PINNED_SANDBOX PINNED_PROJECTION [--teams=LAL,NYK,SAC,ORL] [--models-pool=POOL_DIR]
 //
 // MODE: reference | agents-off | nominated | score
-import { existsSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  rmSync,
+  writeFileSync,
+  readFileSync,
+} from "node:fs";
 import { setDefaultAutoSelectFamilyAttemptTimeout } from "node:net";
 import { join, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
@@ -237,6 +243,7 @@ try {
   console.error(
     `Launching ${mode} replay for ${selectedTeams.join(", ")} in parallel...`,
   );
+  mkdirSync(join(outDir, mode), { recursive: true });
   const settled = await Promise.allSettled(
     selectedTeams.map(async (t) => {
       const root = join(outDir, mode, t);
@@ -244,7 +251,7 @@ try {
         console.error(`  [${mode} ${t}] already complete, skipping`);
         return { team: t, skipped: true };
       }
-      mkdirSync(root, { recursive: true });
+      if (existsSync(root)) rmSync(root, { recursive: true, force: true });
       await replay({
         root,
         config,
