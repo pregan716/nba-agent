@@ -24,6 +24,8 @@ import {
   summarize,
 } from "../src/evaluation/service/scores.js";
 import { seasonScanner } from "../src/evaluation/review/catalog.js";
+import { restoreAcceptance, review } from "../src/evaluation/review/index.js";
+import { reviewer } from "../src/evaluation/review/reviewer.js";
 import { systemPackage } from "./system-request.js";
 
 setDefaultAutoSelectFamilyAttemptTimeout(2000);
@@ -196,11 +198,19 @@ try {
     process.exit(0);
   }
 
-  const { pkg, hash } = systemPackage(systemDir);
-  const scan = await seasonScanner(data);
-  const findings = scan(pkg);
-  if (findings.length)
-    throw Error("Leakage scan failed: " + JSON.stringify(findings));
+  const { pkg: rawPkg, hash } = systemPackage(systemDir);
+  let pkg = rawPkg;
+  const reviewRoot = modelsPoolDir ? resolve(modelsPoolDir) : outDir;
+  if (existsSync(join(reviewRoot, "reviews.sqlite"))) {
+    pkg = restoreAcceptance(reviewRoot, rawPkg);
+    console.error(
+      `Restored recorded leakage-review acceptance for ${hash.slice(0, 12)}`,
+    );
+  } else {
+    const scan = await seasonScanner(data);
+    pkg = await review(outDir, { scan, reviewer: reviewer() }, rawPkg);
+    console.error(`Completed leakage review for ${hash.slice(0, 12)}`);
+  }
 
   let trainedModels: BuiltModels = {};
   if (pkg.training.length) {
