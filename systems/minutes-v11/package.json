@@ -1,0 +1,62 @@
+{
+  "version": "game-loop-v1",
+  "hypothesis": "Pairing the proven minutes-v10 two-pass ML minutes core and stateless Opus residual analyst with a pretrained 2024-25 DraftKings production engine (`train_production.py`) beats both Reference and SaberSim across minutes and DraftKings fantasy points. Replacing Reference's linear rate scaling with a pure-scikit-learn hybrid production ensemble (50% direct DK FP/min residual Ridge+HGBR3+HGBR4 + 50% component-wise PTS/3PM/REB/AST/STL/BLK/TOV rate models + HGBR3 DraftKings double-double/triple-double bonus model), trained with geometric sample weighting sqrt(actual_min * pred_min) on decomposed usage/TS% rates, teammate-absence usage/playmaking/rebounding vacuum, and chronological team/opponent pace and positional DvP, eliminates rate bias and captures usage redistribution whenever stars sit — including automatically re-evaluating production after Opus adjusts pre-tip minutes and play probabilities.",
+  "entry": "main.py",
+  "training": [
+    "train_minutes.py",
+    "train_production.py"
+  ],
+  "artifacts": {},
+  "agents": {
+    "analyst": {
+      "model": "claude-opus-4-6",
+      "prompt": "@prompts/analyst.md",
+      "skills": [],
+      "thinking": "medium",
+      "tools": {
+        "search_news": {
+          "file": "tool_news.py",
+          "description": "Search this team's beat-reporter posts and coach media transcripts before tipoff for keywords (player surnames, 'rotation', 'restriction', 'starting', 'minutes', etc.), up to 30 days back, newest first.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "One or more space-separated keywords (surnames or rotation/injury terms)."
+              },
+              "days": {
+                "type": "integer",
+                "description": "How many days back from tipoff to search (1 to 30, default 14)."
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "player_log": {
+          "file": "tool_log.py",
+          "description": "Return one player's recent game log across this season and the previous season, for any team, before tonight's tipoff.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "playerId": {
+                "type": "string",
+                "description": "The player's canonical playerId from the briefing."
+              },
+              "games": {
+                "type": "integer",
+                "description": "Maximum number of recent games to return (5 to 60, default 25)."
+              }
+            },
+            "required": [
+              "playerId"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  }
+}
