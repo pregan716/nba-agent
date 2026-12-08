@@ -121,6 +121,22 @@ tcon.commit()
 tcon.close()
 tgs = train_minutes.build_training_dataset(tmpdb.name)
 
+# 1b. Game-grouped OOF folds keep both sides of every game in the same fold
+six_sides = [
+    {"gid": "gA", "tid": "T1"}, {"gid": "gA", "tid": "T2"},
+    {"gid": "gB", "tid": "T3"}, {"gid": "gB", "tid": "T4"},
+    {"gid": "gC", "tid": "T5"}, {"gid": "gC", "tid": "T6"},
+]
+folds_six = train_minutes.assign_game_folds(six_sides, n_folds=3)
+assert folds_six[0] == folds_six[1]
+assert folds_six[2] == folds_six[3]
+assert folds_six[4] == folds_six[5]
+assert len(set(folds_six)) == 3
+for f_id in range(3):
+    tr_g = {x["gid"] for x, f in zip(six_sides, folds_six) if f != f_id}
+    va_g = {x["gid"] for x, f in zip(six_sides, folds_six) if f == f_id}
+    assert tr_g.isdisjoint(va_g)
+
 # 2. Clean April prior excludes post-March-15 tanking rows
 priors = F.clean_prior_from_prev_season(
     [

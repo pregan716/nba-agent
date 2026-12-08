@@ -16,7 +16,7 @@ All feature engineering and ML ablation work was conducted strictly on 2024–25
   - Stateless Opus analyst lift on top of the v10 ML core: paired minutes pinball **`0.9695`** (`95% CI 0.948–0.987`, `p = 100.0%`, `91/164` game wins).
 - **Head-to-head against SaberSim (232 matched team-games across all 5 teams):**
   - **BOS/OKC/WAS Dev (78 matched games):** `minutes-v10` beats SaberSim on **both** played minutes (`4.457` vs. `4.608` MAE, ratio `0.9674`, `90% CI 0.9365–0.9988`, `46/78` wins; RMSE `5.807` vs. `6.033`) **and** all-active minutes with `NULL → 0` (`4.310` vs. `4.404` MAE, ratio `0.9786`, `43/78` wins; mid-season `4.063` vs. `4.272`, `90% CI 0.9028–0.9997`).
-  - **Unseen DEN + MEM Final (154 matched games):** On **played players** (`n = 1,582`, removing SaberSim's jump-ball scratch hindsight), `minutes-v10` beats SaberSim on **both teams** (`4.025` vs. `4.064` MAE, ratio `0.9905`; **`5.387` vs. `5.485` RMSE, ratio `0.9647`**; DEN `4.455 vs. 4.497`; MEM `3.580 vs. 3.615`). On **all active players** (`n = 1,916`, `NULL → 0`), SaberSim leads slightly (`3.653` vs. `3.740` MAE, ratio `1.0240`, `74/154` wins) due to 82 late jump-ball scratches (`0/82` played) where SaberSim already had `projected_minutes = NULL`, while `minutes-v10` beats SaberSim on early-season active minutes (`3.615` vs. `3.706`, `17/28` wins).
+  - **Unseen DEN + MEM Final (154 matched games, unverified SaberSim snapshot timing):** On **conditional played-player minutes** (`n = 1,582`), `minutes-v10` beats SaberSim on **both teams** (`4.025` vs. `4.064` MAE, ratio `0.9905`; **`5.387` vs. `5.485` RMSE, RMSE ratio `0.9821` / MSE ratio `0.9647`**; DEN `4.455 vs. 4.497`; MEM `3.580 vs. 3.615`). On **all active players** (`n = 1,916`, `NULL → 0`), SaberSim leads slightly (`3.653` vs. `3.740` MAE, ratio `1.0240`, `74/154` wins) — one hypothesis is that SaberSim's untimestamped snapshots reflect later scratch resolution (`0/82` `Q`/`D`/`P` active rows with `projected_minutes = NULL` played), though snapshot availability times are unverified — while `minutes-v10` beats SaberSim on early-season active minutes (`3.615` vs. `3.706`, `17/28` wins).
   - **Strong orthogonal signal:** Blending `minutes-v10` (45%) with SaberSim (55%) cuts DEN + MEM played MAE from `4.064` to **`3.878`** (`-0.186` min), and blending 35% `v10` + 65% SaberSim cuts all-active MAE from `3.653` to **`3.592`**.
 
 ## Architecture (`systems/minutes-v10/`)
@@ -43,7 +43,7 @@ All feature engineering and ML ablation work was conducted strictly on 2024–25
 
 ## Unseen Denver and Memphis final evaluation (164 team-games)
 
-Run Dec 4, 2026 (UTC) on the cloud host (`c8g.4xlarge`, commit `97b5a6b`, `run=0 watch=0`, `0` missing forecasts, `0` fallbacks, `0` agent errors across all paid calls).
+Run Dec 4, 2026 (UTC) on the cloud host (`c8g.4xlarge`, commit `97b5a6b`, `run=0 watch=0`, `0` missing forecasts, `0` fallbacks, `0` agent errors across all paid calls; note: trained prior to the subsequent `assign_game_folds` OOF fix in `train_minutes.py`).
 
 | Mode                                    |         Minutes ratio (90% CI) | `withoutFive` |              FP ratio (90% CI) |            Play Brier (90% CI) |  Spend |
 | --------------------------------------- | -----------------------------: | ------------: | -----------------------------: | -----------------------------: | -----: |
@@ -62,7 +62,7 @@ Run Dec 4, 2026 (UTC) on the cloud host (`c8g.4xlarge`, commit `97b5a6b`, `run=0
 
 ## External SaberSim minutes benchmark
 
-Matched against historical 2025–26 SaberSim projections (`is_selected = TRUE`, latest pre-tip slate). Because SaberSim snapshots carry no timestamps and reflect final pre-lock scratch resolution (`0` of `82` `Q`/`D`/`P` players with `projected_minutes = NULL` played in DEN + MEM, and `Confirmed` matches `99.5%` of starters), we report **both** played players (`c50`, removing jump-ball scratch hindsight) and all active players (`u50` / `mean`, setting SaberSim `NULL → 0`).
+Matched against historical 2025–26 SaberSim projections (`is_selected = TRUE`, selected slate per game date; **snapshot timing is unverified** because the source snapshots carry no capture timestamps). One hypothesis for why `0` of `82` `Q`/`D`/`P` active rows with `projected_minutes = NULL` played in DEN + MEM (and why `Confirmed` status agrees with `99.5%` of starters) is that the archived SaberSim snapshots reflect later pre-lock updates than our corpus cutoff, though without timestamped source evidence this remains a hypothesis rather than established fact. Moreover, scratch information can also redistribute projected minutes for teammates who did play, so restricting to played players measures **conditional minutes accuracy** rather than eliminating any possible timing difference. We therefore report **both** conditional played-player accuracy (`c50`) and all-active accuracy (`u50` / `mean`, setting SaberSim `NULL → 0`).
 
 ### BOS / OKC / WAS Development (78 matched team-games: 38 Opening, 40 Mid-season)
 
