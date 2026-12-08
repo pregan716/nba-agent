@@ -422,6 +422,9 @@ def fit_production_bundle(train_rows):
         for fd in range(n_folds):
             tr = folds != fd
             va = folds == fd
+            assert {r["gid"] for r, m in zip(train_rows, tr) if m}.isdisjoint(
+                {r["gid"] for r, m in zip(train_rows, va) if m}
+            )
             sc_f = StandardScaler().fit(X[tr])
             rg_f = Ridge(alpha=2500.0).fit(
                 sc_f.transform(X[tr]), y_res[tr], sample_weight=w_geo[tr]

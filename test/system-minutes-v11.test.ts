@@ -80,10 +80,21 @@ const driver = `
 import json, sqlite3, sys, tempfile
 sys.path.insert(0, sys.argv[1]); sys.path.insert(0, sys.argv[2])
 import prod_features as PF
+import train_minutes as TM
 import train_production as TP
 import prod_model as PM
 import model as M
 import main
+
+# 0. Game-grouped OOF folds in train_minutes keep both sides of every game together
+six_sides = [
+    {"gid": "gA", "tid": "T1"}, {"gid": "gA", "tid": "T2"},
+    {"gid": "gB", "tid": "T3"}, {"gid": "gB", "tid": "T4"},
+    {"gid": "gC", "tid": "T5"}, {"gid": "gC", "tid": "T6"},
+]
+folds_six = TM.assign_game_folds(six_sides, n_folds=3)
+assert folds_six[0] == folds_six[1] and folds_six[2] == folds_six[3] and folds_six[4] == folds_six[5]
+assert len(set(folds_six)) == 3
 
 # 1. Exact DraftKings scoring parity (regular, DD, TD)
 tot_reg, base_reg, bon_reg, dd_reg, td_reg = PF.dk_score(18, 2, 5, 4, 1, 1, 2)

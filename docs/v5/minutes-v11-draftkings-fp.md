@@ -14,7 +14,7 @@ Dec 6, 2026 · Complete design, dev ablation (`BOS`, `OKC`, `WAS`), and frozen o
 
 ## Headline Out-of-Sample Results (All 6 Unseen Teams, Frozen)
 
-Zero unseen-team data was touched during feature engineering or model selection (all ablations were run strictly on 2024–25 5-fold CV and `BOS`/`OKC`/`WAS` dev).
+Zero unseen-team data was touched during feature engineering or model selection (all ablations were run strictly on 2024–25 5-fold CV and `BOS`/`OKC`/`WAS` dev). Because archived SaberSim snapshots carry no capture timestamps, SaberSim snapshot timing relative to tipoff is unverified; played-player metrics report conditional accuracy and do not eliminate possible timing differences.
 
 - **Beats SaberSim out-of-sample across 464 matched unseen games (`n = 4,948` played rows):**
   - **Played DK FP Mean RMSE:** **`9.413`** (bias **`-0.05`**) vs. SaberSim **`9.446`** (bias `-0.44`), down from `v10`'s `9.514` (`MSE ratio = 0.9929`; **`0.9860`** / `p = 87.0%` on the 4 expansion teams `9.491 vs. 9.558`). Beats SaberSim in **all 3 season phases** (early `9.123 vs. 9.208`, mid `9.610 vs. 9.612`, late `9.262 vs. 9.319`).

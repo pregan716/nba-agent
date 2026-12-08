@@ -311,6 +311,21 @@ def _fit_ensemble(X_m, y_m, X_p, y_p):
     return qm, clf
 
 
+def assign_game_folds(team_games, n_folds=3):
+    """Assign each team-game entry to a fold by unique game_id so both sides stay together."""
+    gid_fold = {}
+    for tg in team_games:
+        gid = str(tg["gid"])
+        if gid not in gid_fold:
+            gid_fold[gid] = len(gid_fold) % n_folds
+    folds = [gid_fold[str(tg["gid"])] for tg in team_games]
+    for fold in range(n_folds):
+        tr_gids = {str(tg["gid"]) for tg, f in zip(team_games, folds) if f != fold}
+        va_gids = {str(tg["gid"]) for tg, f in zip(team_games, folds) if f == fold}
+        assert tr_gids.isdisjoint(va_gids), f"Game-ID fold overlap in fold {fold}"
+    return folds
+
+
 def train(path):
     """Entry point called by the evaluation service with the 2024-25 SQLite path."""
     import numpy as np
@@ -327,10 +342,16 @@ def train(path):
 
     # 2. 3-fold game-grouped OOF Pass-1 predictions -> Pass-2 team features
     n_folds = 3
+    folds = assign_game_folds(team_games, n_folds=n_folds)
     oof_m, oof_pp = {}, {}
     for fold in range(n_folds):
-        tr_sub = [tg for i, tg in enumerate(team_games) if i % n_folds != fold]
-        va_sub = [(i, tg) for i, tg in enumerate(team_games) if i % n_folds == fold]
+        tr_sub = [tg for tg, f in zip(team_games, folds) if f != fold]
+        va_sub = [
+            (i, tg) for i, (tg, f) in enumerate(zip(team_games, folds)) if f == fold
+        ]
+        assert {str(tg["gid"]) for tg in tr_sub}.isdisjoint(
+            {str(tg["gid"]) for _, tg in va_sub}
+        )
         xmf, ymf, xpf, ypf = _extract_xy(tr_sub, F.FEATS_P1)
         m1 = HistGradientBoostingRegressor(
             loss="absolute_error",
