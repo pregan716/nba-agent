@@ -1,0 +1,61 @@
+{
+  "version": "game-loop-v1",
+  "hypothesis": "A two-pass stacked ML minutes core paired with a stateless residual analyst beats both single-pass ML systems and external pregame benchmarks. Pretrained on 2024-25 data with Q1-Q3 vs. garbage-time stint features, positional teammate-absence competition, clean pre-tanking prior-season and rookie/two-way/career profiles, a Pass-1 + 3-fold OOF Pass-2 team-aware ensemble (dual-depth HGBR + ExtraTrees + Ridge + 7 dual-depth quantile HGBRs + isotonic-calibrated play probability), starter-only Vegas blowout shifts, and spread-aware joint 241.5-minute allocation, the statistical core produces a sharp pregame forecast before any LLM runs. A stateless tool-equipped Opus analyst then applies bounded, guarded residual adjustments strictly from unstructured pre-tip beat posts, coach media transcripts, and multi-season logs without persistent state or online trust throttling.",
+  "entry": "main.py",
+  "training": [
+    "train_minutes.py"
+  ],
+  "artifacts": {},
+  "agents": {
+    "analyst": {
+      "model": "claude-opus-4-6",
+      "prompt": "@prompts/analyst.md",
+      "skills": [],
+      "thinking": "medium",
+      "tools": {
+        "search_news": {
+          "file": "tool_news.py",
+          "description": "Search this team's beat-reporter posts and coach media transcripts before tipoff for keywords (player surnames, 'rotation', 'restriction', 'starting', 'minutes', etc.), up to 30 days back, newest first.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "One or more space-separated keywords (surnames or rotation/injury terms)."
+              },
+              "days": {
+                "type": "integer",
+                "description": "How many days back from tipoff to search (1 to 30, default 14)."
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "player_log": {
+          "file": "tool_log.py",
+          "description": "Return one player's recent game log across this season and the previous season, for any team, before tonight's tipoff.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "playerId": {
+                "type": "string",
+                "description": "The player's canonical playerId from the briefing."
+              },
+              "games": {
+                "type": "integer",
+                "description": "Maximum number of recent games to return (5 to 60, default 25)."
+              }
+            },
+            "required": [
+              "playerId"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  }
+}
