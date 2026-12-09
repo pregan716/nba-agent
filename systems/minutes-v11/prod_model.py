@@ -283,35 +283,91 @@ def _load_prod_histories(nba_data, pids, team_id, opp_id, tips, cur_season, prev
             prev_cutoff = f"{end_yr}-03-15T00:00:00Z"
 
     pid_set = set(pid_list)
-    cur_by_pid = defaultdict(list)
-    opp_allowed_by_gid = defaultdict(list)
+    cur_by_pid_gp = defaultdict(dict)
+    prior_by_pid_gp = defaultdict(dict)
+    opp_allowed_by_gid_p = defaultdict(dict)
     for row in raw_pgs:
         rec = _parse_pgs_row(row, tips)
         if rec is None or rec["tip"] >= tip_cutoff:
             continue
         if rec["pid"] in pid_set:
-            if cur_season and rec["season"] == cur_season:
-                cur_by_pid[rec["pid"]].append(rec)
+            if not cur_season or rec["season"] == cur_season:
+                cur_by_pid_gp[rec["pid"]][rec["gid"]] = rec
             elif prev_season and rec["season"] == prev_season:
                 if prev_cutoff is None or rec["tip"] < prev_cutoff:
-                    if rec["played"] and rec["min"] > 0.0:
-                        a = prior_acc[rec["pid"]]
-                        a["min"] += rec["min"]
-                        a["g"] += 1.0
-                        for k in PF.STAT_KEYS:
-                            a[k] += rec[k]
-                        a["is_dd"] += rec["is_dd"]
-                        a["is_td"] += rec["is_td"]
-        if opp_id and rec["opp"] == str(opp_id) and cur_season and rec["season"] == cur_season:
-            opp_allowed_by_gid[rec["gid"]].append(rec)
+                    prior_by_pid_gp[rec["pid"]][rec["gid"]] = rec
+        if opp_id and rec["opp"] == str(opp_id) and (not cur_season or rec["season"] == cur_season):
+            opp_allowed_by_gid_p[rec["gid"]][rec["pid"]] = rec
 
-    for pid, rows_p in cur_by_pid.items():
-        rows_p.sort(key=lambda x: (x["tip"], x["gid"]))
+    opp_allowed_by_gid = {gid: list(pmap.values()) for gid, pmap in opp_allowed_by_gid_p.items()}
+
+    for pid, gmap in prior_by_pid_gp.items():
+        for rec in gmap.values():
+            if rec["played"] and rec["min"] > 0.0:
+                a = prior_acc[pid]
+                a["min"] += rec["min"]
+                a["g"] += 1.0
+                for k in PF.STAT_KEYS:
+                    a[k] += rec[k]
+                a["is_dd"] += rec["is_dd"]
+                a["is_td"] += rec["is_td"]
+
+    for pid, gmap in cur_by_pid_gp.items():
+        rows_p = sorted(gmap.values(), key=lambda x: (x["tip"], x["gid"]))
         for rec in rows_p:
             PF.update_acc(p_acc[pid], rec)
             if rec["played"] and rec["min"] > 0.0:
                 p_rec[pid].append(rec)
                 p_last_tip[pid] = PF.parse_tip(rec["tip"])
+
+    # Build chronological current-season histories for all players who previously faced
+    # tonight's opponent so opp_dvp_pos matches training accumulators and is invariant
+    # to tonight's forecast roster.
+    dvp_rows_by_gp = {}
+    if opp_id and opp_allowed_by_gid:
+        opp_contrib_pids = sorted(
+            {rec["pid"] for rows in opp_allowed_by_gid.values() for rec in rows}
+        )
+        opp_contrib_set = set(opp_contrib_pids)
+        for rows in opp_allowed_by_gid.values():
+            for rec in rows:
+                dvp_rows_by_gp[(rec["gid"], rec["pid"])] = rec
+        for pid in opp_contrib_pids:
+            if pid in cur_by_pid_gp:
+                for gid_r, rec in cur_by_pid_gp[pid].items():
+                    dvp_rows_by_gp[(gid_r, pid)] = rec
+        extra_pids = [p for p in opp_contrib_pids if p not in pid_set]
+        for i in range(0, len(extra_pids), 400):
+            chunk = extra_pids[i : i + 400]
+            c_marks = ",".join("?" for _ in chunk)
+            try:
+                if cur_season:
+                    extra_raw = _to_records(
+                        nba_data.query(
+                            f"SELECT {pgs_cols} FROM player_game_summary "
+                            f"WHERE season = ? AND player_id IN ({c_marks})",
+                            (cur_season,) + tuple(chunk),
+                        )
+                    )
+                else:
+                    extra_raw = _to_records(
+                        nba_data.query(
+                            f"SELECT {pgs_cols} FROM player_game_summary "
+                            f"WHERE player_id IN ({c_marks})",
+                            tuple(chunk),
+                        )
+                    )
+            except Exception as exc:
+                log("prod_pgs_opp_hist_err", repr(exc))
+                extra_raw = []
+            for row in extra_raw:
+                rec = _parse_pgs_row(row, tips)
+                if rec is None or rec["tip"] >= tip_cutoff:
+                    continue
+                if cur_season and rec["season"] != cur_season:
+                    continue
+                if rec["pid"] in opp_contrib_set:
+                    dvp_rows_by_gp[(rec["gid"], rec["pid"])] = rec
 
     prior_map = {}
     for pid, a in prior_acc.items():
@@ -422,18 +478,11 @@ def _load_prod_histories(nba_data, pids, team_id, opp_id, tips, cur_season, prev
                     "opp_stl": og.get("stl", 8.0),
                 }
             )
-            if tid == str(opp_id) and opp_pl:
-                gd = gm = wd = wm = bd = bm = 0.0
-                for x in opp_pl:
-                    if x["played"] and x["min"] > 0.0:
-                        xpv = PF.pos_vec_from_acc(p_acc[x["pid"]], profiles.get(x["pid"]))
-                        gd += xpv[0] * x["dk_tot"]
-                        gm += xpv[0] * x["min"]
-                        wd += xpv[1] * x["dk_tot"]
-                        wm += xpv[1] * x["min"]
-                        bd += xpv[2] * x["dk_tot"]
-                        bm += xpv[2] * x["min"]
-                t_dvp[tid].append((gd, gm, wd, wm, bd, bm))
+        if tid == str(opp_id) and dvp_rows_by_gp:
+            opp_game_order = [gid for _, gid, _ in games_t] if games_t else None
+            t_dvp[tid] = PF.build_opp_dvp_history(
+                opp_id, dvp_rows_by_gp.values(), game_order=opp_game_order
+            )
 
     return p_acc, p_rec, p_last_tip, prior_map, t_hist, t_dvp
 

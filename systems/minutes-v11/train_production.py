@@ -312,18 +312,9 @@ def build_training_dataset(path):
                     "opp_stl": og.get("stl", 8.0),
                 }
             )
-            gd = gm = wd = wm = bd = bm = 0.0
-            for x in opp_pl:
-                if x["played"] and x["min"] > 0.0:
-                    xpv = PF.pos_vec_from_acc(p_acc[x["pid"]], None)
-                    gd += xpv[0] * x["dk_tot"]
-                    gm += xpv[0] * x["min"]
-                    wd += xpv[1] * x["dk_tot"]
-                    wm += xpv[1] * x["min"]
-                    bd += xpv[2] * x["dk_tot"]
-                    bm += xpv[2] * x["min"]
-            t_dvp[tid].append((gd, gm, wd, wm, bd, bm))
+            t_dvp[tid].append(PF.dvp_game_bucket(opp_pl, p_acc, None))
             t_tips[tid].append(tip_dt)
+        for tid, plist in t_entries:
             for r in plist:
                 PF.update_acc(p_acc[r["pid"]], r)
                 p_all[r["pid"]].append(1 if r["played"] else 0)

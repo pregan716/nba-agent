@@ -150,12 +150,112 @@ assert all(k in rows[-1]["f"] for k in PF.PROD_FEATS)
 p1_tg1 = [r for r in rows if r["gid"] == "tg1" and r["y_pts"] == 24][0]
 assert abs(p1_tg1["y_bonus"] - 1.5) < 1e-9
 
-# 3. Quantile convolution calibration check
+# 3. Quantile convolution calibration check (high FP, low-count nonnegative, and exact zero)
 mq = [22.0, 25.0, 29.0, 33.0, 36.0, 39.0, 41.0]
 zg = {b: [-1.4, -1.0, -0.7, -0.4, -0.15, 0.0, 0.2, 0.45, 0.75, 1.1, 1.6] for b in ("b0","b1","b2","b3")}
 qs = PF.convolve_quantiles(mq, 42.0, 32.5, zg, 6.0, True)
 assert len(qs) == 7 and all(qs[i] <= qs[i+1] for i in range(6))
-assert abs(PF.dist_mean(qs, True) - 42.0) < 0.05
+assert abs(PF.dist_mean(qs, True) - 42.0) < 1e-6
+
+mq_low = [1.0, 2.0, 3.0, 4.0, 6.0, 8.0, 10.0]
+for target in (0.05, 0.2, 0.5, 2.0, 12.0):
+    q_low = PF.convolve_quantiles(mq_low, target, 4.0, zg, 1.5, False)
+    assert len(q_low) == 7 and all(q >= 0.0 for q in q_low)
+    assert all(q_low[i] <= q_low[i+1] for i in range(6))
+    assert abs(PF.dist_mean(q_low, False) - target) < 1e-6, (target, q_low, PF.dist_mean(q_low, False))
+
+q_zero = PF.convolve_quantiles(mq_low, 0.0, 4.0, zg, 1.5, False)
+assert q_zero == [0.0] * 7 and PF.dist_mean(q_zero, False) == 0.0
+q_neg = PF.convolve_quantiles(mq_low, -0.5, 4.0, zg, 1.5, False)
+assert q_neg == [0.0] * 7
+
+for target_fp in (-2.0, 0.0, 1.5):
+    q_fp = PF.convolve_quantiles(mq_low, target_fp, 4.0, zg, 6.0, True)
+    assert all(q >= -10.0 for q in q_fp) and all(q_fp[i] <= q_fp[i+1] for i in range(6))
+    assert abs(PF.dist_mean(q_fp, True) - target_fp) < 1e-6
+
+# 3b. Opponent positional DvP parity between training and runtime + invariance to forecast roster
+dvpdb = tempfile.NamedTemporaryFile(suffix=".sqlite", delete=False)
+dcon = sqlite3.connect(dvpdb.name)
+dcon.executescript("""
+create table schedule(game_id, season, home_team_id, away_team_id, scheduled_tipoff);
+create table team_game_summary(
+  game_id, season, team_id, opponent_team_id, official_points, official_field_goals_made,
+  official_field_goals_attempted, official_free_throws_attempted, official_three_pointers_made,
+  official_offensive_rebounds, official_rebounds, official_assists, official_steals,
+  official_blocks, official_turnovers
+);
+create table player_game_summary(
+  game_id, season, team_id, opponent_team_id, player_id, participation_status, starter,
+  official_minutes_seconds, official_points, official_field_goals_made,
+  official_field_goals_attempted, official_three_pointers_made, official_three_pointers_attempted,
+  official_free_throws_made, official_free_throws_attempted, official_offensive_rebounds,
+  official_rebounds, official_assists, official_steals, official_blocks, official_turnovers
+);
+insert into schedule values
+  ('dg1','2025-26','O','A','2025-11-01T00:00:00Z'),
+  ('dg2','2025-26','A','B','2025-11-03T00:00:00Z'),
+  ('dg3','2025-26','O','A','2025-11-05T00:00:00Z'),
+  ('dg4','2025-26','T','O','2025-11-07T00:00:00Z');
+insert into team_game_summary values
+  ('dg1','2025-26','O','A',105,38,85,20,12,9,42,24,7,4,14),
+  ('dg1','2025-26','A','O',112,41,88,22,14,10,44,27,8,5,13),
+  ('dg2','2025-26','A','B',115,42,88,22,15,10,45,28,8,5,13),
+  ('dg2','2025-26','B','A',108,40,86,20,12,9,41,24,7,4,15),
+  ('dg3','2025-26','O','A',104,38,84,19,11,9,41,23,7,4,15),
+  ('dg3','2025-26','A','O',116,43,89,23,15,10,45,29,9,5,12),
+  ('dg4','2025-26','T','O',110,40,86,20,13,9,43,25,8,5,14),
+  ('dg4','2025-26','O','T',107,39,85,20,12,9,42,24,7,4,14);
+insert into player_game_summary values
+  ('dg1','2025-26','A','O','x','played',1,1800,20,7,15,4,8,2,2,0,2,12,2,0,2),
+  ('dg1','2025-26','O','A','o1','played',1,1800,16,6,14,2,5,2,2,1,5,4,1,0,2),
+  ('dg2','2025-26','A','B','x','played',1,1800,22,8,16,4,9,2,2,0,2,12,2,0,2),
+  ('dg2','2025-26','B','A','b1','played',1,1800,15,6,13,1,4,2,2,2,8,2,1,1,2),
+  ('dg3','2025-26','A','O','x','played',1,1800,24,9,17,4,9,2,2,0,2,12,2,0,2),
+  ('dg3','2025-26','O','A','o1','played',1,1800,14,5,13,2,5,2,2,1,5,4,1,0,2),
+  ('dg4','2025-26','T','O','t1','played',1,1800,18,7,14,2,5,2,2,1,4,6,1,0,2),
+  ('dg4','2025-26','O','T','o1','played',1,1800,15,6,13,2,5,1,2,1,5,4,1,0,2);
+""")
+dcon.commit()
+
+class SqliteNbaData:
+    def __init__(self, con):
+        self.con = con
+    def query(self, sql, params=()):
+        cur = self.con.execute(sql, params)
+        cols = [d[0] for d in cur.description]
+        return [dict(zip(cols, row)) for row in cur.fetchall()]
+
+sql_nba = SqliteNbaData(dcon)
+tips_d = {
+    "dg1": "2025-11-01T00:00:00Z",
+    "dg2": "2025-11-03T00:00:00Z",
+    "dg3": "2025-11-05T00:00:00Z",
+    "dg4": "2025-11-07T00:00:00Z",
+}
+_, _, _, _, th_a, dvp_a = PM._load_prod_histories(
+    sql_nba, ["t1"], "T", "O", tips_d, "2025-26", "2024-25", "2025-11-07T00:00:00Z", {}
+)
+_, _, _, _, th_b, dvp_b = PM._load_prod_histories(
+    sql_nba, ["t1", "x"], "T", "O", tips_d, "2025-26", "2024-25", "2025-11-07T00:00:00Z", {}
+)
+# Invariance to tonight's forecast roster
+assert dvp_a["O"] == dvp_b["O"], (dvp_a["O"], dvp_b["O"])
+assert len(dvp_a["O"]) == 2
+# dg1 uses pre-game accumulator (0 min -> default 0.25 guard weight -> 7.5 guard min)
+assert abs(dvp_a["O"][0][1] - 7.5) < 1e-9, dvp_a["O"][0]
+# dg3 uses x's chronological 60 min of prior guard history (> 25 guard min) even when x is not on T's roster
+assert dvp_a["O"][1][1] > 25.0, dvp_a["O"][1]
+
+# Exact parity of opp_dvp_pos with train_production.build_training_dataset on the same SQLite DB
+dcon.close()
+dvp_train_rows = TP.build_training_dataset(dvpdb.name)
+t1_dg4 = [r for r in dvp_train_rows if r["gid"] == "dg4" and r["y_pts"] == 18][0]
+pv_t1 = PF.pos_vec_from_acc(PF.init_acc(), None)
+rt_env = PF.team_env_summary(th_a["T"], th_a["O"], dvp_a["O"], pv_t1)
+assert abs(t1_dg4["f"]["opp_dvp_pos"] - rt_env["opp_dvp_pos"]) < 1e-12, (
+    t1_dg4["f"]["opp_dvp_pos"], rt_env["opp_dvp_pos"]
+)
 
 # 4. Runtime prod_model.apply_production + main.run end-to-end with mock bundle
 class MockScaler:

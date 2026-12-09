@@ -18,6 +18,7 @@ Key upgrades over Reference's naive 60-min shrunk rate scaling:
 """
 
 import math
+from collections import defaultdict
 from datetime import datetime, timezone
 
 TAUS = (0.05, 0.10, 0.25, 0.50, 0.75, 0.90, 0.95)
@@ -729,11 +730,65 @@ def _pure_quantile(sorted_vals, tau):
     return sorted_vals[lo] + frac * (sorted_vals[hi] - sorted_vals[lo])
 
 
+def dvp_game_bucket(opp_players, p_acc, profiles=None):
+    """Compute positional DK-points and minutes allowed for one game from pre-game accumulators."""
+    gd = gm = wd = wm = bd = bm = 0.0
+    for x in opp_players:
+        if x["played"] and x["min"] > 0.0:
+            prof = profiles.get(x["pid"]) if profiles else None
+            xpv = pos_vec_from_acc(p_acc[x["pid"]], prof)
+            gd += xpv[0] * x["dk_tot"]
+            gm += xpv[0] * x["min"]
+            wd += xpv[1] * x["dk_tot"]
+            wm += xpv[1] * x["min"]
+            bd += xpv[2] * x["dk_tot"]
+            bm += xpv[2] * x["min"]
+    return (gd, gm, wd, wm, bd, bm)
+
+
+def build_opp_dvp_history(opp_id, current_season_rows, game_order=None):
+    """Build chronological opponent DvP history using strictly pre-game player accumulators.
+
+    Shared between training and runtime so `opp_dvp_pos` uses identical pre-game
+    positional weights and is invariant to the forecast team's active roster.
+    """
+    opp_id = str(opp_id)
+    by_game = defaultdict(list)
+    for rec in current_season_rows:
+        by_game[(rec["tip"], rec["gid"])].append(rec)
+
+    dvp_acc = defaultdict(init_acc)
+    dvp_by_gid = {}
+    for tip_g, gid in sorted(by_game):
+        g_rows = by_game[(tip_g, gid)]
+        opp_pl = [r for r in g_rows if str(r["opp"]) == opp_id]
+        if opp_pl:
+            dvp_by_gid[gid] = dvp_game_bucket(opp_pl, dvp_acc, None)
+        for r in g_rows:
+            update_acc(dvp_acc[r["pid"]], r)
+
+    if game_order is not None:
+        return [dvp_by_gid[gid] for gid in game_order if gid in dvp_by_gid]
+    return [dvp_by_gid[gid] for _, gid in sorted(by_game) if gid in dvp_by_gid]
+
+
 def convolve_quantiles(mq, mu, c_min_mean, zg_map, floor_v, is_fp):
-    """Convolve minutes distribution with empirical standardized production residuals."""
+    """Convolve minutes distribution with empirical standardized production residuals.
+
+    Recentering is solved after lower/upper quantile bounds so the final bounded
+    7-quantile distribution preserves `mu` (including low-count and zero means).
+    """
+    lo_clip = -10.0 if is_fp else 0.0
+    hi_clip = 1e6
+    target = min(hi_clip, max(lo_clip, float(mu)))
+    if (not is_fp and target <= 0.0) or target <= lo_clip:
+        return [lo_clip] * len(TAUS)
+    if target >= hi_clip:
+        return [hi_clip] * len(TAUS)
+
     m_pts = [max(0.0, dist_quantile(mq, p, False)) for p in M_GRID_PROBS]
     m_avg = max(0.5, sum(m_pts) / len(m_pts))
-    scale_r = mu / m_avg
+    scale_r = target / m_avg
     bname = (
         "b0"
         if c_min_mean < 12.0
@@ -748,6 +803,23 @@ def convolve_quantiles(mq, mu, c_min_mean, zg_map, floor_v, is_fp):
             vals.append(sm + sd * zv)
     vals.sort()
     qs = [_pure_quantile(vals, t) for t in TAUS]
-    shift = mu - dist_mean(qs, is_fp)
-    lo_clip = -10.0 if is_fp else 0.0
-    return ensure_monotone([q + shift for q in qs], lo=lo_clip, hi=1e6)
+
+    def bounded(shift):
+        return ensure_monotone([q + shift for q in qs], lo=lo_clip, hi=hi_clip)
+
+    # Every quantile carries a strictly positive weight in dist_mean for both
+    # is_fp=True and is_fp=False, so dist_mean(bounded(shift), is_fp) is
+    # continuous and monotonically non-decreasing in shift.
+    s_lo = lo_clip - qs[-1]
+    base_hi = (target / 0.975 if not is_fp else target) - qs[0]
+    s_hi = max(s_lo + 1.0, base_hi + 1.0)
+    while dist_mean(bounded(s_hi), is_fp) < target and s_hi < hi_clip - qs[0]:
+        s_hi = min(hi_clip - qs[0], s_lo + 2.0 * (s_hi - s_lo))
+
+    for _ in range(48):
+        s_mid = 0.5 * (s_lo + s_hi)
+        if dist_mean(bounded(s_mid), is_fp) < target:
+            s_lo = s_mid
+        else:
+            s_hi = s_mid
+    return bounded(0.5 * (s_lo + s_hi))
