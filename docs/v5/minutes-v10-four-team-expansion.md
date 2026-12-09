@@ -16,14 +16,17 @@ Dec 6, 2026 · Complete 328-game out-of-sample evaluation of `minutes-v10` (`sys
 
 ## Data pinning and roster verification
 
-Evidence pins (`config/five-team/{LAL,NYK,ORL,SAC}.json`) and official movement extracts + curated rosters (`docs/evidence/five-team/moves-*.json`, `config/five-team/roster-*.json`) were built from R2 (`pm-data-platform`, `sports-text` rev `69a31e36`, `sports-transcription` rev `0fe13463`) and `stats.nba.com` `NBA_Player_Movement.json` and verified via `scripts/roster-crosscheck.py`:
+Evidence pins (`config/five-team/{LAL,NYK,ORL,SAC}.json`) and official movement extracts + curated rosters (`docs/evidence/five-team/moves-*.json`, `config/five-team/roster-*.json`) were built from R2 (`pm-data-platform`, `sports-text` rev `69a31e36`, `sports-transcription` rev `0fe13463`) and `stats.nba.com` `NBA_Player_Movement.json`. Roster membership was verified via `scripts/roster-crosscheck.py` at two scopes:
 
-| Team  | Games | Spreads / Totals | Beat posts |                      Eligible transcripts | Lineup rows | Roster disagreements                                 |
-| ----- | ----: | ---------------: | ---------: | ----------------------------------------: | ----------: | ---------------------------------------------------- |
-| `LAL` |    82 |          82 / 82 |      3,029 |                                       104 |         215 | 0                                                    |
-| `NYK` |    82 |          82 / 82 |      2,876 |                                        77 |         184 | 0 unexplained (1 documented 0-sec G-League ID quirk) |
-| `ORL` |    82 |          82 / 82 |      3,774 | 2 (244 excluded `cutoff_requires_review`) |         352 | 0                                                    |
-| `SAC` |    82 |          82 / 82 |      5,146 |                                       167 |         254 | 0                                                    |
+- **Pre-holdout (`< 2026-03-23T00:00:00Z`, `283` games):** default holdout-gated reports committed in `docs/evidence/roster/crosscheck-{LAL,NYK,ORL,SAC}.json` (`71` LAL, `71` NYK, `70` ORL, `71` SAC).
+- **Full season (`328/328` evaluated games):** expansion-scoped `--full-season` reports committed in `docs/evidence/roster/crosscheck-{LAL,NYK,ORL,SAC}-full-season.json` (`82` games per team; `--full-season` is restricted to `LAL`, `NYK`, `ORL`, `SAC` so the original five-team development holdout gate remains intact).
+
+| Team  | Evaluated games | Pre-holdout / full-season verified | Spreads / Totals | Beat posts |                      Eligible transcripts | Lineup rows | Roster disagreements (pre-holdout & full-season)     |
+| ----- | --------------: | ---------------------------------: | ---------------: | ---------: | ----------------------------------------: | ----------: | ---------------------------------------------------- |
+| `LAL` |              82 |                            71 / 82 |          82 / 82 |      3,029 |                                       104 |         215 | 0                                                    |
+| `NYK` |              82 |                            71 / 82 |          82 / 82 |      2,876 |                                        77 |         184 | 0 unexplained (1 documented 0-sec G-League ID quirk) |
+| `ORL` |              82 |                            70 / 82 |          82 / 82 |      3,774 | 2 (244 excluded `cutoff_requires_review`) |         352 | 0                                                    |
+| `SAC` |              82 |                            71 / 82 |          82 / 82 |      5,146 |                                       167 |         254 | 0                                                    |
 
 ## Official results vs. Reference (328 team-games)
 
