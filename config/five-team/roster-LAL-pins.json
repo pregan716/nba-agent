@@ -1,0 +1,12 @@
+{
+  "official": {
+    "path": "docs/evidence/five-team/moves-LAL.json",
+    "bytes": 12024,
+    "sha256": "178912f6db00a6caa476f7c6a0fff7f16d07dcbe510e4446306303b89f013782"
+  },
+  "curated": {
+    "path": "config/five-team/roster-LAL.json",
+    "bytes": 7324,
+    "sha256": "96c500b0b62293c1a38a8e360f07d4bab8d2f9b022b53e6e0c0a4a86874d17e1"
+  }
+}

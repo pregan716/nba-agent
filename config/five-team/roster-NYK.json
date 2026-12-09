@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "team": {
+    "teamId": "1610612752",
+    "name": "New York Knicks"
+  },
+  "season": "2025-26",
+  "openingAvailableFrom": "2025-10-21T23:29:59Z",
+  "openingRoster": [
+    {
+      "playerId": "1626157",
+      "name": "Karl-Anthony Towns"
+    },
+    {
+      "playerId": "1627824",
+      "name": "Guerschon Yabusele"
+    },
+    {
+      "playerId": "1628384",
+      "name": "OG Anunoby"
+    },
+    {
+      "playerId": "1628404",
+      "name": "Josh Hart"
+    },
+    {
+      "playerId": "1628969",
+      "name": "Mikal Bridges"
+    },
+    {
+      "playerId": "1628973",
+      "name": "Jalen Brunson"
+    },
+    {
+      "playerId": "1629011",
+      "name": "Mitchell Robinson"
+    },
+    {
+      "playerId": "1629013",
+      "name": "Landry Shamet"
+    },
+    {
+      "playerId": "1630540",
+      "name": "Miles McBride"
+    },
+    {
+      "playerId": "1630574",
+      "name": "Ariel Hukporti"
+    },
+    {
+      "playerId": "1641755",
+      "name": "Kevin McCullar Jr."
+    },
+    {
+      "playerId": "1641787",
+      "name": "Tosan Evbuomwan"
+    },
+    {
+      "playerId": "1641998",
+      "name": "Trey Jemison III"
+    },
+    {
+      "playerId": "1642278",
+      "name": "Tyler Kolek"
+    },
+    {
+      "playerId": "1642359",
+      "name": "Pac\u00f4me Dadiet"
+    },
+    {
+      "playerId": "1642885",
+      "name": "Mohamed Diawara"
+    },
+    {
+      "playerId": "203903",
+      "name": "Jordan Clarkson"
+    }
+  ],
+  "players": [
+    {
+      "playerId": "1627824",
+      "name": "Guerschon Yabusele"
+    },
+    {
+      "playerId": "1630631",
+      "name": "Jose Alvarado"
+    },
+    {
+      "playerId": "1631110",
+      "name": "Jeremy Sochan"
+    },
+    {
+      "playerId": "1641787",
+      "name": "Tosan Evbuomwan"
+    },
+    {
+      "playerId": "1641794",
+      "name": "Dillon Jones"
+    }
+  ],
+  "events": [
+    {
+      "id": "2026-01-07-evbuomwan-waive",
+      "officialDate": "2026-01-07",
+      "kind": "waive",
+      "description": "New York Knicks waived forward Tosan Evbuomwan.",
+      "availableAt": "2026-01-07T22:20:34Z",
+      "basis": "timestampedException",
+      "sources": [
+        "official",
+        "post-2009027405629809032"
+      ],
+      "in": [],
+      "out": [
+        "1641787"
+      ]
+    },
+    {
+      "id": "2026-01-20-dillon-jones-signing",
+      "officialDate": "2026-01-20",
+      "kind": "signing",
+      "description": "New York Knicks signed forward Dillon Jones to a Two-Way Contract.",
+      "availableAt": "2026-01-20T23:20:03Z",
+      "basis": "timestampedException",
+      "sources": [
+        "official",
+        "post-2013753418452517132"
+      ],
+      "in": [
+        "1641794"
+      ],
+      "out": []
+    },
+    {
+      "id": "2026-02-05-alvarado-yabusele-trade",
+      "officialDate": "2026-02-05",
+      "kind": "trade",
+      "description": "New York Knicks traded forward Guerschon Yabusele and acquired guard Jose Alvarado.",
+      "availableAt": "2026-02-06T05:00:00Z",
+      "basis": "defaultAvailability",
+      "sources": [
+        "official"
+      ],
+      "in": [
+        "1630631"
+      ],
+      "out": [
+        "1627824"
+      ]
+    },
+    {
+      "id": "2026-02-13-sochan-signing",
+      "officialDate": "2026-02-13",
+      "kind": "signing",
+      "description": "New York Knicks signed forward Jeremy Sochan to a Rest-of-Season Contract.",
+      "availableAt": "2026-02-14T05:00:00Z",
+      "basis": "defaultAvailability",
+      "sources": [
+        "official"
+      ],
+      "in": [
+        "1631110"
+      ],
+      "out": []
+    }
+  ],
+  "sources": {
+    "openingRoster": {
+      "bucket": "sports-nba-data",
+      "key": "nba/player-reference/2025-26-opening/releases/15fef7276244e616b0817be4/manifest.json",
+      "sha256": "7d9e7802344e90852d55eee4895b305a24a4f59e46fd18d87915b17ecfd8837f",
+      "bytes": 648147
+    },
+    "official": {
+      "path": "docs/evidence/five-team/moves-NYK.json",
+      "fullDownloadSha256": "fbc9956e9f91b50ae32ab865154378f4efe7e393599c835e12eafa569b6183b7",
+      "url": "https://stats.nba.com/js/data/playermovement/NBA_Player_Movement.json",
+      "retrievedAt": "2026-12-05T18:24:00Z"
+    },
+    "post-2009027405629809032": {
+      "postId": "46791399:2009027405629809032:x:2009027405629809032",
+      "publishedAt": "2026-01-07T22:20:34Z",
+      "quote": "Knicks announce they have waived Tosan Evbuomwan."
+    },
+    "post-2013753418452517132": {
+      "postId": "46791399:2013753418452517132:x:2013753418452517132",
+      "publishedAt": "2026-01-20T23:20:03Z",
+      "quote": "Knicks make Dillon Jones signing to a two-way deal official."
+    }
+  },
+  "rules": {
+    "membership": "A player is on the roster for a game when scheduled tip falls in [availableFrom, availableUntil) of one of his intervals. A null availableUntil is open-ended.",
+    "defaultAvailability": "The official feed carries a date and no time. A move is available at the end of its official date in America/New_York (05:00Z in standard time, 04:00Z in daylight time).",
+    "timestampedException": "Where a game tips on the official date, a pinned pre-tip beat-reporter post establishes the exact UTC announcement timestamp. Every use is listed under boundaryCases.",
+    "tenDayContracts": "A 10-day contract is treated as running through the tenth calendar day in America/New_York, counting the signing date as day one.",
+    "neverUsed": "The replayed game's own box score or events. Box-score membership from already released games is a cross-check only (scripts/roster-crosscheck.py)."
+  },
+  "boundaryCases": [
+    {
+      "gameId": "0022500522",
+      "scheduledTip": "2026-01-08T00:30:00.000Z",
+      "source": "post-2009027405629809032",
+      "eventIds": [
+        "2026-01-07-evbuomwan-waive"
+      ]
+    },
+    {
+      "gameId": "0022500622",
+      "scheduledTip": "2026-01-22T00:30:00.000Z",
+      "source": "post-2013753418452517132",
+      "eventIds": [
+        "2026-01-20-dillon-jones-signing"
+      ]
+    }
+  ]
+}

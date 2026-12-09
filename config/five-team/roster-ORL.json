@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "team": {
+    "teamId": "1610612753",
+    "name": "Orlando Magic"
+  },
+  "season": "2025-26",
+  "openingAvailableFrom": "2025-10-21T23:29:59Z",
+  "openingRoster": [
+    {
+      "playerId": "1626145",
+      "name": "Tyus Jones"
+    },
+    {
+      "playerId": "1628371",
+      "name": "Jonathan Isaac"
+    },
+    {
+      "playerId": "1628976",
+      "name": "Wendell Carter Jr."
+    },
+    {
+      "playerId": "1629021",
+      "name": "Moritz Wagner"
+    },
+    {
+      "playerId": "1629048",
+      "name": "Goga Bitadze"
+    },
+    {
+      "playerId": "1630217",
+      "name": "Desmond Bane"
+    },
+    {
+      "playerId": "1630532",
+      "name": "Franz Wagner"
+    },
+    {
+      "playerId": "1630591",
+      "name": "Jalen Suggs"
+    },
+    {
+      "playerId": "1630658",
+      "name": "Colin Castleton"
+    },
+    {
+      "playerId": "1631094",
+      "name": "Paolo Banchero"
+    },
+    {
+      "playerId": "1631115",
+      "name": "Orlando Robinson"
+    },
+    {
+      "playerId": "1631288",
+      "name": "Jamal Cain"
+    },
+    {
+      "playerId": "1641710",
+      "name": "Anthony Black"
+    },
+    {
+      "playerId": "1641724",
+      "name": "Jett Howard"
+    },
+    {
+      "playerId": "1641783",
+      "name": "Tristan da Silva"
+    },
+    {
+      "playerId": "1642859",
+      "name": "Jase Richardson"
+    },
+    {
+      "playerId": "1642869",
+      "name": "Noah Penda"
+    }
+  ],
+  "players": [
+    {
+      "playerId": "1626145",
+      "name": "Tyus Jones"
+    },
+    {
+      "playerId": "1628975",
+      "name": "Jevon Carter"
+    },
+    {
+      "playerId": "1631115",
+      "name": "Orlando Robinson"
+    },
+    {
+      "playerId": "1631457",
+      "name": "Alex Morales"
+    }
+  ],
+  "events": [
+    {
+      "id": "2026-02-04-tyus-jones-trade",
+      "officialDate": "2026-02-04",
+      "kind": "trade",
+      "description": "Charlotte Hornets received guard Tyus Jones from Orlando Magic.",
+      "availableAt": "2026-02-05T05:00:00Z",
+      "basis": "defaultAvailability",
+      "sources": [
+        "official"
+      ],
+      "in": [],
+      "out": [
+        "1626145"
+      ]
+    },
+    {
+      "id": "2026-02-06-jevon-carter-signing",
+      "officialDate": "2026-02-06",
+      "kind": "signing",
+      "description": "Orlando Magic signed guard Jevon Carter to a Rest-of-Season Contract.",
+      "availableAt": "2026-02-07T05:00:00Z",
+      "basis": "defaultAvailability",
+      "sources": [
+        "official"
+      ],
+      "in": [
+        "1628975"
+      ],
+      "out": []
+    },
+    {
+      "id": "2026-02-17-morales-robinson",
+      "officialDate": "2026-02-17",
+      "kind": "signing_and_waive",
+      "description": "Orlando Magic signed guard Alex Morales to a Two-Way Contract and waived center Orlando Robinson.",
+      "availableAt": "2026-02-18T05:00:00Z",
+      "basis": "defaultAvailability",
+      "sources": [
+        "official"
+      ],
+      "in": [
+        "1631457"
+      ],
+      "out": [
+        "1631115"
+      ]
+    }
+  ],
+  "sources": {
+    "openingRoster": {
+      "bucket": "sports-nba-data",
+      "key": "nba/player-reference/2025-26-opening/releases/15fef7276244e616b0817be4/manifest.json",
+      "sha256": "7d9e7802344e90852d55eee4895b305a24a4f59e46fd18d87915b17ecfd8837f",
+      "bytes": 648147
+    },
+    "official": {
+      "path": "docs/evidence/five-team/moves-ORL.json",
+      "fullDownloadSha256": "fbc9956e9f91b50ae32ab865154378f4efe7e393599c835e12eafa569b6183b7",
+      "url": "https://stats.nba.com/js/data/playermovement/NBA_Player_Movement.json",
+      "retrievedAt": "2026-12-05T18:24:00Z"
+    }
+  },
+  "rules": {
+    "membership": "A player is on the roster for a game when scheduled tip falls in [availableFrom, availableUntil) of one of his intervals. A null availableUntil is open-ended.",
+    "defaultAvailability": "The official feed carries a date and no time. A move is available at the end of its official date in America/New_York (05:00Z in standard time, 04:00Z in daylight time).",
+    "timestampedException": "Where a game tips on the official date, a pinned pre-tip beat-reporter post establishes the exact UTC announcement timestamp. Every use is listed under boundaryCases.",
+    "tenDayContracts": "A 10-day contract is treated as running through the tenth calendar day in America/New_York, counting the signing date as day one.",
+    "neverUsed": "The replayed game's own box score or events. Box-score membership from already released games is a cross-check only (scripts/roster-crosscheck.py)."
+  },
+  "boundaryCases": []
+}

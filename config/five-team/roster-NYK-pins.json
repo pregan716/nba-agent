@@ -1,0 +1,12 @@
+{
+  "official": {
+    "path": "docs/evidence/five-team/moves-NYK.json",
+    "bytes": 10090,
+    "sha256": "3b7b7022862fb71e261636f8980df6c71072151983218d3ca77889cb6b8233ed"
+  },
+  "curated": {
+    "path": "config/five-team/roster-NYK.json",
+    "bytes": 5946,
+    "sha256": "72fde46a5fab569c8f08a81c537dac9ae818e61a957703ecc27b4fbb8f94de60"
+  }
+}

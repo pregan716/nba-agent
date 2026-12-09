@@ -1,0 +1,12 @@
+{
+  "official": {
+    "path": "docs/evidence/five-team/moves-ORL.json",
+    "bytes": 9284,
+    "sha256": "82dd4ae7cb97a6967efeec27ba8ee27617d49fc34a62f81c6a7b96629440afb5"
+  },
+  "curated": {
+    "path": "config/five-team/roster-ORL.json",
+    "bytes": 4537,
+    "sha256": "ba3d00986986803a791eeb1c666a54538e148ed6269645d4cfb82c1eec27d3b9"
+  }
+}

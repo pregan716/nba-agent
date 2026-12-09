@@ -88,11 +88,12 @@ export async function openTeamEvidence(
           },
         }));
     const { rows } = await c.verified.json(pins.lineups);
+    const espnTeam = team === "WAS" ? "WSH" : team === "NYK" ? "NY" : team;
     return (rows as Row[])
       .filter(
         (r) =>
           r.phase === "regular" &&
-          r.team === (team === "WAS" ? "WSH" : team) &&
+          r.team === espnTeam &&
           before(r.postedAt, cutoff),
       )
       .map((r) => {
